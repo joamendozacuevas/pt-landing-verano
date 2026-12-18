@@ -91,11 +91,12 @@
   --color-black: #000000;
 
   --color-green-500: #009739;       /* botón «Agregar», texto del botón claro del hero, íconos */
+  --color-green-700: #00702B;       /* hover del botón primario */
   --color-green-50: #E9F6F0;        /* fondo de los íconos del quiz (SVG) */
   --color-lime-400: #78D64B;        /* etiqueta «Oferta» */
   --color-green-900: #0B4D1E;       /* texto de «Oferta» */
   --color-teal-700: #00594D;        /* tab activo, precio, tag «Verano protegido» */
-  --color-teal-900: #063B34;        /* título del FAQ */
+  --color-teal-900: #063B34;        /* título del FAQ, anillo de foco */
   --color-teal-950: #03363A;        /* sombra del sello del hero */
 
   --color-ink-900: #102B26;         /* título de la vitrina, sombra de la card */
@@ -103,7 +104,7 @@
   --color-gray-700: #4B5652;        /* subtítulos, links del menú, tab inactivo, badge «Agotado» */
   --color-gray-600: #7A8580;        /* marca de la card */
   --color-gray-500: #8E9794;        /* precio de lista, precio agotado */
-  --color-gray-450: #A9B2AF;        /* trazo de icon-volver (SVG) */
+  --color-gray-450: #A9B2AF;        /* texto del secundario deshabilitado, trazo de icon-volver */
   --color-gray-400: #B8C0BD;        /* badge de descuento agotado */
   --color-gray-300: #C9D1CE;        /* borde del tab inactivo y de la opción del quiz */
   --color-gray-200: #E1E6E4;        /* borde de la card */
@@ -123,12 +124,15 @@
   --color-logo-yellow: #FFCD00;     /* logo-cruz-verde.svg */
 
   /* ---------- 1.2 Color · semánticos y degradados ----------------------- */
-  --color-page-bg: initial;         /* TODO figma: fondo de página (vitrina y marcas no tienen relleno propio) */
+  --color-page-bg: var(--color-white);     /* fondo del frame Desktop */
   --color-text: var(--color-ink-800);      /* decisión: el oscuro más usado en textos corridos */
   --color-text-muted: var(--color-gray-700);
   --color-heading: var(--color-ink-900);
   --color-border: var(--color-gray-300);
   --color-surface: var(--color-white);     /* color/surface/normal */
+  --color-primary: var(--color-green-500);
+  --color-primary-hover: var(--color-green-700);
+  --color-primary-soft: var(--color-green-50);   /* fondo de hover de tabs y botón secundario */
   --color-announcement-bg: var(--color-blue-500);
   --color-announcement-fg: initial; /* TODO figma: texto de la barra de anuncio (icon-cerrar viene en blanco) */
   /* Mismo degradado en el banner del hero (4:93) y en la sección del quiz (4:802).
@@ -158,11 +162,13 @@
   --layout-width: 1440px;
   --container-width: 1200px;
   --container-margin: 120px;
-  --grid-gap: initial;              /* TODO figma: gap entre cards (no leído; 20 px es del sitio cruzverde.cl) */
+  --grid-gap: 24px;                 /* cards en x = 0, 306, 612, 918; ancho 282 */
 
   --announcement-height: 40px;
   --header-height: 91px;
   --header-padding-x: 64px;
+  --header-sticky-height: 56px;     /* header compacto */
+  --header-sticky-padding-x: 24px;
 
   --hero-bg: var(--color-cream-50);
   --hero-padding-top: 120px;
@@ -177,15 +183,16 @@
 
   --brands-bg: transparent;         /* sin relleno */
   --brands-padding: 48px 48px 60px 48px;
-  --brands-gap: 23px;
+  --brands-gap: 23px;               /* vertical */
 
   --skin-banner-bg: var(--color-cream-50);
   --skin-banner-padding: 16px 48px 16px 48px;
-  --skin-banner-gap: 10px;
+  --skin-banner-gap: 10px;          /* vertical */
 
   --quiz-bg: var(--gradient-quiz);
   --quiz-height: 649px;
-  --quiz-padding: initial;          /* TODO figma: padding de la sección del quiz */
+  --quiz-padding-top: 88px;         /* el contenido empieza en y = 88 */
+  --quiz-padding-bottom: 88px;
 
   --faq-bg: var(--color-cream-50);
   --faq-padding-top: 80px;
@@ -209,17 +216,16 @@
   --radius-lg: 12px;                /* card */
   --radius-pill: 999px;             /* tabs, badge del hero */
   --shadow-announcement: 0 4px 8px rgb(0 0 0 / 4%);
-  --shadow-header: 0 2px 6px rgb(0 0 0 / 4%);
-  --shadow-header-sticky: initial;  /* TODO figma: sombra del header compacto (fase 3) */
+  --shadow-header: 0 2px 6px rgb(0 0 0 / 4%);      /* variable shadow/base */
+  --shadow-header-sticky: 0 6px 16px rgb(16 43 38 / 12%);  /* #102B26 al 12% */
   --shadow-card: 0 2px 10px rgb(16 43 38 / 7%);   /* #102B26 al 7% */
+  --shadow-card-hover: 0 10px 24px rgb(16 43 38 / 14%);  /* #102B26 al 14% */
 
   /* ---------- 1.7 Foco -------------------------------------------------- */
-  /* TODO figma: estilo de foco de la hoja de estados. Mientras tanto
-     `auto` = anillo de foco nativo del navegador. */
-  --focus-ring-style: auto;
-  --focus-ring-width: initial;      /* TODO figma */
-  --focus-ring-color: initial;      /* TODO figma */
-  --focus-ring-offset: initial;     /* TODO figma */
+  /* Hoja de estados: separación blanca de 2 px + anillo de 4 px #063B34.
+     En CSS: outline 2px + offset 2px. No cambia borde ni fondo. */
+  --focus-ring: 2px solid var(--color-teal-900);
+  --focus-ring-offset: 2px;
 
   /* ---------- 1.8 Movimiento (CLAUDE.md, criterios NN/g) ---------------- */
   --motion-feedback: 100ms;         /* hover, foco, pressed */
@@ -238,47 +244,51 @@
   /* Tamaño grande: hero y «Ver más productos» */
   --btn-height: 48px;
   --btn-padding-x: 28px;
-  --btn-font-size: 16px;            /* botón claro del hero. TODO figma: confirmar en «Ver más productos» */
+  --btn-font-size: 16px;            /* botones del hero y primario de la hoja de estados */
   /* Tamaño mediano: «Agregar» de la card (248 × 40) */
   --btn-md-height: 40px;
-  --btn-md-padding-x: initial;      /* TODO figma: el botón ocupa el ancho de la card; padding no leído */
+  --btn-md-padding-x: 0;            /* contenido centrado en 248: ícono 18 + gap 8 + texto */
   --btn-md-font-size: 15px;
 
   /* Primario (verde): «Agregar» */
-  --btn-primary-bg: var(--color-green-500);
+  --btn-primary-bg: var(--color-primary);
   --btn-primary-fg: var(--color-white);
   --btn-primary-border: transparent;
-  --btn-primary-bg-hover: var(--btn-primary-bg);         /* TODO figma: hover */
-  --btn-primary-fg-hover: var(--btn-primary-fg);         /* TODO figma: hover */
-  --btn-primary-border-hover: var(--btn-primary-border); /* TODO figma: hover */
+  --btn-primary-bg-hover: var(--color-primary-hover);
+  --btn-primary-fg-hover: var(--color-white);
+  --btn-primary-border-hover: transparent;
 
   /* Secundario (outline verde): «Ver más productos» */
+  --btn-secondary-font-size: 15px;
   --btn-secondary-bg: var(--color-white);
-  --btn-secondary-fg: initial;      /* TODO figma: texto de «Ver más productos» (su chevron es #009739) */
-  --btn-secondary-border: var(--color-green-500);
-  --btn-secondary-bg-hover: var(--btn-secondary-bg);         /* TODO figma: hover */
-  --btn-secondary-fg-hover: var(--btn-secondary-fg);         /* TODO figma: hover */
-  --btn-secondary-border-hover: var(--btn-secondary-border); /* TODO figma: hover */
+  --btn-secondary-fg: var(--color-primary);
+  --btn-secondary-border: var(--color-primary);
+  --btn-secondary-bg-hover: var(--color-primary-soft);
+  --btn-secondary-fg-hover: var(--color-primary);
+  --btn-secondary-border-hover: var(--color-primary);
+  --btn-secondary-disabled-fg: var(--color-gray-450);
+  --btn-secondary-disabled-bg: var(--btn-secondary-bg);         /* TODO figma: «por confirmar» en la hoja; por ahora igual al default */
+  --btn-secondary-disabled-border: var(--btn-secondary-border); /* TODO figma: «por confirmar» en la hoja; por ahora igual al default */
 
   /* Claro sobre color (hero, primario) */
   --btn-light-bg: var(--color-white);
   --btn-light-fg: var(--color-green-500);
-  --btn-light-bg-hover: var(--btn-light-bg);  /* TODO figma: hover */
-  --btn-light-fg-hover: var(--btn-light-fg);  /* TODO figma: hover */
+  --btn-light-bg-hover: var(--btn-light-bg);  /* TODO figma: hover (la hoja de estados no lo define; sin cambio) */
+  --btn-light-fg-hover: var(--btn-light-fg);  /* TODO figma: hover (la hoja de estados no lo define; sin cambio) */
 
   /* Outline claro sobre color (hero, secundario) */
   --btn-outline-light-fg: initial;  /* TODO figma: texto del botón secundario del hero */
   --btn-outline-light-border: var(--color-white);
-  --btn-outline-light-fg-hover: var(--btn-outline-light-fg);         /* TODO figma: hover */
-  --btn-outline-light-border-hover: var(--btn-outline-light-border); /* TODO figma: hover */
+  --btn-outline-light-fg-hover: var(--btn-outline-light-fg);         /* TODO figma: hover (la hoja no lo define; sin cambio) */
+  --btn-outline-light-border-hover: var(--btn-outline-light-border); /* TODO figma: hover (la hoja no lo define; sin cambio) */
 
-  /* Deshabilitado: fondo del botón «Sin stock» de la card agotada */
+  /* Deshabilitado (primario de la hoja de estados) */
   --btn-disabled-bg: var(--color-gray-150);
-  --btn-disabled-fg: initial;       /* TODO figma: texto de «Sin stock» (posible #8E9794, como icon-siguiente) */
-  --btn-disabled-border: transparent;  /* «Sin stock» no tiene borde en Figma */
+  --btn-disabled-fg: var(--color-gray-500);
+  --btn-disabled-border: transparent;
 
   /* ---------- 1.10 Tabs ------------------------------------------------- */
-  --tabs-gap: initial;              /* TODO figma: espacio entre tabs */
+  --tabs-gap: 12px;
   --tab-height: 44px;
   --tab-padding-x: 20px;
   --tab-gap: 8px;
@@ -289,9 +299,9 @@
   --tab-bg: var(--color-white);
   --tab-fg: var(--color-gray-700);
   --tab-border: var(--color-gray-300);
-  --tab-bg-hover: var(--tab-bg);         /* TODO figma: hover */
-  --tab-fg-hover: var(--tab-fg);         /* TODO figma: hover */
-  --tab-border-hover: var(--tab-border); /* TODO figma: hover */
+  --tab-bg-hover: var(--color-primary-soft);
+  --tab-fg-hover: var(--color-primary);
+  --tab-border-hover: var(--color-primary);
   --tab-bg-active: var(--color-teal-700);
   --tab-fg-active: var(--color-white);
   --tab-border-active: var(--color-teal-700);
@@ -299,11 +309,13 @@
   --tab-count-height: 20px;
   --tab-count-padding-x: 6px;
   --tab-count-radius: 10px;
-  --tab-count-font-size: initial;   /* TODO figma: tamaño y peso del número */
-  --tab-count-bg: var(--color-gray-100);
-  --tab-count-fg: initial;          /* TODO figma: color del número (hereda el del tab) */
+  --tab-count-font-size: 12px;
+  --tab-count-line: 20px;
+  --tab-count-font-weight: var(--font-weight-semibold);
+  --tab-count-bg: var(--color-gray-100);        /* default y hover */
+  --tab-count-fg: var(--color-gray-600);        /* default y hover */
   --tab-count-bg-active: rgb(255 255 255 / 20%);
-  --tab-count-fg-active: initial;   /* TODO figma: color del número activo (hereda el del tab) */
+  --tab-count-fg-active: var(--color-white);
 
   /* ---------- 1.11 Badges ----------------------------------------------- */
   /* «Agotado»: dentro del área de imagen, a 8 px arriba y a la izquierda */
@@ -322,14 +334,13 @@
   --badge-discount-bg-soldout: var(--color-gray-400);
   --badge-discount-fg: var(--color-white);
   /* «Nuevo» (sobre la imagen) */
-  --badge-new-padding: initial;     /* TODO figma */
-  --badge-new-radius: initial;      /* TODO figma */
-  --badge-new-font-size: initial;   /* TODO figma */
-  --badge-new-line: initial;        /* TODO figma */
-  --badge-new-bg: initial;          /* TODO figma */
-  --badge-new-fg: initial;          /* TODO figma */
-  --badge-new-inset: initial;       /* TODO figma: posición de «Nuevo» sobre la imagen */
-  --badge-media-inset: 8px;         /* «Agotado»: top 8, left 8 */
+  --badge-new-padding: 3px 8px;     /* 52 × 22 */
+  --badge-new-radius: var(--radius-sm);
+  --badge-new-font-size: 11px;
+  --badge-new-line: 16px;
+  --badge-new-bg: var(--color-teal-700);
+  --badge-new-fg: var(--color-white);
+  --badge-media-inset: 8px;         /* «Agotado» y «Nuevo»: top 8, left 8 sobre el área de imagen */
 
   /* ---------- 1.12 Card de producto (282 × 440) ------------------------- */
   /* Desglose vertical (suma 440): borde 1 + etiqueta 28 + imagen 184 +
@@ -341,8 +352,8 @@
   --card-border: var(--color-gray-200);
   --card-radius: var(--radius-lg);
   --card-shadow: var(--shadow-card);
-  --card-border-hover: var(--card-border);  /* TODO figma: «borde verde» del hover (hoja de estados) */
-  --card-shadow-hover: var(--card-shadow);  /* TODO figma: sombra del hover (hoja de estados) */
+  --card-border-hover: var(--color-primary);
+  --card-shadow-hover: var(--shadow-card-hover);
   --card-padding-x: 16px;
   --card-padding-top: 12px;         /* entre la imagen y la marca */
   --card-padding-bottom: 16px;
@@ -356,7 +367,7 @@
   --card-media-ratio: 31 / 22;
   --card-media-radius: 10px;
   --card-media-bg: var(--color-white);
-  --card-soldout-img-opacity: initial; /* TODO figma: opacidad de la imagen agotada */
+  --card-soldout-img-opacity: 0.45;
   /* Marca (16) */
   --card-brand-font-size: 11px;   --card-brand-line: 16px;   --card-brand-tracking: 0.66px;
   --card-brand-color: var(--color-gray-600);
@@ -369,8 +380,8 @@
   --card-delivery-padding-bottom: 8px;
   --card-delivery-font-size: 12px; --card-delivery-line: 16px;
   --card-delivery-color: var(--color-gray-700);
-  --card-delivery-gap: 90px;      /* separación entre «Despacho» y «Retiro» */
-  --card-delivery-icon-gap: initial; /* TODO figma: espacio ícono–texto */
+  --card-delivery-gap: 14px;      /* entre grupos: «Retiro» empieza en x = 90 y «Despacho» mide 76 */
+  --card-delivery-icon-gap: 6px;
   /* Precio de lista (18, siempre reservado) */
   --card-old-price-font-size: 13px; --card-old-price-line: 18px;
   --card-old-price-color: var(--color-gray-500);
@@ -381,7 +392,8 @@
   --card-price-font-size: 22px;   --card-price-line: 30px;
   --card-price-color: var(--color-teal-700);
   --card-price-soldout-color: var(--color-gray-500);
-  --card-price-gap: initial;      /* TODO figma: espacio horizontal precio–badge de descuento */
+  --card-cta-soldout-fg: var(--color-gray-600);  /* «Sin stock» en la card agotada (la hoja da #8E9794 al primario deshabilitado) */
+  --card-price-gap: 8px;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -436,13 +448,11 @@ button {
   border: 0;
 }
 
-/* Foco visible en todo lo interactivo; aparece al instante (sin transición).
-   Longhands por separado: si un token está pendiente, solo esa propiedad
-   cae a su valor inicial y el anillo sigue visible. */
+/* Foco visible en todo lo interactivo (tabs, botones, acordeón, enlaces).
+   Aparece al instante: `outline` no está en ninguna transición.
+   No cambia borde ni fondo del elemento. */
 :focus-visible {
-  outline-style: var(--focus-ring-style);
-  outline-width: var(--focus-ring-width);
-  outline-color: var(--focus-ring-color);
+  outline: var(--focus-ring);
   outline-offset: var(--focus-ring-offset);
 }
 
@@ -470,18 +480,24 @@ button {
 }
 
 .brands {
+  display: flex;
+  flex-direction: column;
+  gap: var(--brands-gap);
   padding: var(--brands-padding);
   background-color: var(--brands-bg);
 }
 
 .skin-banner {
+  display: flex;
+  flex-direction: column;
+  gap: var(--skin-banner-gap);
   padding: var(--skin-banner-padding);
   background-color: var(--skin-banner-bg);
 }
 
 .quiz {
   min-height: var(--quiz-height);
-  padding: var(--quiz-padding);
+  padding-block: var(--quiz-padding-top) var(--quiz-padding-bottom);
   background-image: var(--quiz-bg);
 }
 
@@ -542,6 +558,7 @@ button {
 }
 
 .btn--secondary {
+  font-size: var(--btn-secondary-font-size);
   background-color: var(--btn-secondary-bg);
   color: var(--btn-secondary-fg);
   border-color: var(--btn-secondary-border);
@@ -586,6 +603,12 @@ button {
   color: var(--btn-disabled-fg);
   border-color: var(--btn-disabled-border);
   cursor: not-allowed;
+}
+
+.btn--secondary:disabled {
+  background-color: var(--btn-secondary-disabled-bg);
+  color: var(--btn-secondary-disabled-fg);
+  border-color: var(--btn-secondary-disabled-border);
 }
 
 
@@ -633,6 +656,8 @@ button {
   background-color: var(--tab-count-bg);
   color: var(--tab-count-fg);
   font-size: var(--tab-count-font-size);
+  font-weight: var(--tab-count-font-weight);
+  line-height: var(--tab-count-line);
   transition:
     color var(--motion-feedback) var(--ease-out),
     background-color var(--motion-feedback) var(--ease-out);
@@ -694,6 +719,7 @@ button {
   background-color: var(--badge-new-bg);
   color: var(--badge-new-fg);
   font-size: var(--badge-new-font-size);
+  font-weight: var(--font-weight-semibold);
   line-height: var(--badge-new-line);
 }
 
@@ -784,16 +810,13 @@ button {
   object-fit: contain;
 }
 
-.card__media .badge--soldout {
+/* «Agotado» y «Nuevo»: arriba 8, izquierda 8.
+   Suposición: la posición de «Nuevo» se toma igual a la de «Agotado»
+   (Valores_Figma.md lo indica así; no se midió aparte en Figma). */
+.card__media .badge {
   position: absolute;
   top: var(--badge-media-inset);
   left: var(--badge-media-inset);
-}
-
-.card__media .badge--new {
-  position: absolute;
-  top: var(--badge-new-inset);
-  left: var(--badge-new-inset);
 }
 
 .card__body {
@@ -901,6 +924,10 @@ button {
 
 .card--soldout .card__price {
   color: var(--card-price-soldout-color);
+}
+
+.card--soldout .card__cta:disabled {
+  color: var(--card-cta-soldout-fg);
 }
 
 .card--soldout .badge--discount {

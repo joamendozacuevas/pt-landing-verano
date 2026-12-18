@@ -87,7 +87,7 @@ Dentro del borde de 1px (contenido de 280 × 438):
 | Padding superior del contenido | 12 | |
 | Marca | 16 | |
 | Nombre | 44 | texto con 4px arriba; 2 líneas de 20px = 40 |
-| Fila despacho/retiro | 34 | texto de 16px con 10px arriba y 8px abajo; separación de 90px entre «Despacho» y «Retiro» |
+| Fila despacho/retiro | 34 | texto de 16px con 10px arriba y 8px abajo; gap de 14px entre «Despacho» y «Retiro» (90px es de inicio a inicio) |
 | Precio lista | 18 | siempre reservado, con o sin descuento |
 | Fila precio + badge | 46 | precio (30px) a 2px del borde superior; badge a 7px |
 | Botón | 40 | |
@@ -118,3 +118,51 @@ Suma: 1 + 28 + 184 + 12 + 16 + 44 + 34 + 18 + 46 + 40 + 16 + 1 = 440. Padding ho
 - Ángulo del degradado del hero y del quiz.
 - Valores de las variables `dimension/*` y `font/height/lg`.
 - Colores de «Volver» y «Siguiente» del quiz en cada estado.
+
+## Estados (leídos de la «Hoja de estados»)
+
+### Tabs (alto 44, radio 999, borde 1, padding-x 20, gap 8)
+| Estado | Fondo | Borde | Texto | Extra |
+|---|---|---|---|---|
+| Default | `#FFFFFF` | `#C9D1CE` | `#4B5652` | |
+| Hover | `#E9F6F0` | `#009739` | `#009739` | contador sigue en default |
+| Activo | `#00594D` | `#00594D` | `#FFFFFF` | contador fondo `#FFFFFF` 20 % |
+| Foco | `#FFFFFF` | `#C9D1CE` | `#4B5652` | anillo de foco (ver abajo) |
+
+**Contador:** mín. 24×20, radio 10, padding-x 6, Poppins 600 12/20, centrado. Default y hover: fondo `#EEF2F0`, texto `#7A8580`. Activo: fondo `#FFFFFF` 20 %, texto `#FFFFFF`.
+
+### Anillo de foco (tabs y botones)
+Dos sombras sin desenfoque: `0 0 0 2px #FFFFFF` (separación) y `0 0 0 4px #063B34` (anillo). En CSS: `outline: 2px solid #063B34; outline-offset: 2px;` (el borde y el fondo del elemento no cambian).
+
+### Botón primario «Agregar al carro» (alto 48, radio 8, padding-x 28, gap 8)
+| Estado | Fondo | Texto |
+|---|---|---|
+| Default | `#009739` | `#FFFFFF` |
+| Hover | `#00702B` | `#FFFFFF` |
+| Foco | `#009739` + anillo | `#FFFFFF` |
+| Deshabilitado | `#E6EAE8` | `#8E9794` |
+
+En la hoja el texto mide 16 px; en las cards del Desktop mide 15 px (se mantiene lo de las cards).
+
+### Botón secundario «Ver más productos» (alto 48, radio 8, borde 1, padding-x 28, gap 8)
+Texto Poppins 600 **15px** (lh 100 %).
+| Estado | Fondo | Borde | Texto |
+|---|---|---|---|
+| Default | `#FFFFFF` | `#009739` | `#009739` |
+| Hover | `#E9F6F0` | `#009739` | `#009739` |
+| Foco | `#FFFFFF` + anillo | `#009739` | `#009739` |
+| Deshabilitado | (por confirmar) | (por confirmar) | `#A9B2AF` |
+
+### Card de producto
+- Hover: borde `#009739` (1px), sombra `0 10px 24px #102B26` al 14 %. Default: borde `#E1E6E4`, sombra `0 2px 10px #102B26` al 7 %.
+- Agotado: imagen con opacidad 45 %; «Sin stock» texto Poppins 600 15 `#7A8580`, fondo `#E6EAE8`.
+- Badge «Nuevo»: fondo `#00594D`, texto `#FFFFFF` Poppins 600 11/16, padding 3/8, radio 6 (52×22). Posición: igual que «Agotado» (arriba 8, izquierda 8 sobre el área de imagen).
+
+### Header compacto (sticky)
+Alto 56, padding-x 24, space-between, fondo `#FFFFFF`, sombra `0 6px 16px #102B26` al 12 %. Header inicial: sombra `0 2px 6px #000` al 4 % (variable `shadow/base`, fondo variable `color/surface/normal`).
+
+### Otros
+- Fondo de página (frame Desktop): `#FFFFFF`.
+
+### Sigue sin leer
+Ángulo de los degradados (hero y quiz), variables del Toast (`dimension/gap/lg`, `dimension/padding/sm`, `font/height/lg`), color de texto de la barra de anuncio, texto del botón secundario del hero y hover de los botones «claro» y «outline claro» del hero (la hoja de estados no los define).
