@@ -166,3 +166,22 @@ Alto 56, padding-x 24, space-between, fondo `#FFFFFF`, sombra `0 6px 16px #102B2
 
 ### Sigue sin leer
 Ángulo de los degradados (hero y quiz), variables del Toast (`dimension/gap/lg`, `dimension/padding/sm`, `font/height/lg`), color de texto de la barra de anuncio, texto del botón secundario del hero y hover de los botones «claro» y «outline claro» del hero (la hoja de estados no los define).
+
+## Productos de la vitrina (frame Desktop, leídos de Figma)
+
+La grilla de Figma tiene **1 fila × 4 columnas (gap 24), 4 cards en total**. Esas son las únicas cards diseñadas en Desktop. Los contadores de las tabs dicen Todos 12, Rostro 5, Cuerpo 3, Niños 2, Deportistas 2, pero Figma no dibuja esas otras cards ni dice qué card va en qué tab. No inventar productos.
+
+| # | Marca | Nombre | Precio | Precio de lista | Descuento | Estado | Cinta «Oferta» | Despacho / Retiro | Botón |
+|---|---|---|---|---|---|---|---|---|---|
+| 1 | NIVEA | Protector Solar Facial UV Stick 15g | $9.990 | $14.990 | −33 % | **Agotado**: badge «Agotado», imagen atenuada, precio y badge en gris | sí | sí / sí | «Sin stock» (deshabilitado) |
+| 2 | BANANA BOAT | Pack Protector Solar en Spray Aqua Sport + Aqua Kids | $15.990 | no tiene | no tiene | disponible | no (se reserva el espacio de 28px, sin texto) | sí / sí | «Agregar» |
+| 3 | ISDIN | Post Solar After Sun Spray | $10.990 | $15.890 | −30 % | disponible | sí | sí / sí | «Agregar» |
+| 4 | EUCERIN | Protector Solar Pigment Control FPS 50+ 50ml | $17.283 | $24.690 | −30 % | disponible | sí | sí / sí | «Agregar» |
+
+Descuento comprobado con `Math.floor(((lista − precio) * 100) / lista)`: 33, 30 y 30.
+Ninguna de las 4 cards del Desktop lleva badge «Nuevo» (solo aparece en una variante de la Hoja de estados).
+En las cards el botón dice «Agregar» (la Hoja de estados dice «Agregar al carro»; en la card se mantiene «Agregar»).
+
+### Pendiente de decidir (no está en Figma)
+- Qué tab contiene cada card. Lo único visible es que las 4 están en «Todos».
+- Qué hace «Ver más productos» y el carrusel, si ninguna tab tiene más de 4 cards.

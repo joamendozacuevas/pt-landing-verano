@@ -16,12 +16,14 @@
       1.10 Tabs
       1.11 Badges
       1.12 Card de producto
+      1.13 Vitrina y carrusel
    2. Base ........................... reset, body, .sr-only, foco
    3. Secciones ...................... fondos y paddings de cada sección
    4. Botón .......................... .btn
    5. Tabs ........................... .tabs, .tab
    6. Badge .......................... .badge
    7. Card de producto ............... .card
+   8. Vitrina ........................ .showcase, .carousel, «Ver más»
 
    Fuente de valores: docs/Valores_Figma.md (leído en Figma el 18-12-2026)
    y los SVG exportados de Figma (assets/img).
@@ -394,6 +396,29 @@
   --card-price-soldout-color: var(--color-gray-500);
   --card-cta-soldout-fg: var(--color-gray-600);  /* «Sin stock» en la card agotada (la hoja da #8E9794 al primario deshabilitado) */
   --card-price-gap: 8px;
+  /* ---------- 1.13 Vitrina y carrusel ---------------------------------- */
+  /* Separaciones verticales de la vitrina: no leídas. La sección mide 838 de alto
+     (guía): 56 + 72 de padding y 594 de bloques, así que reparten 116 px. */
+  --showcase-title-gap: initial;    /* TODO figma: título → subtítulo */
+  --showcase-header-gap: initial;   /* TODO figma: subtítulo → tabs */
+  --showcase-tabs-gap: initial;     /* TODO figma: tabs → cards */
+  --showcase-actions-gap: initial;  /* TODO figma: cards → «Ver más productos» */
+  --showcase-tabs-align: initial;   /* TODO figma: alineación horizontal de los tabs */
+  --showcase-actions-align: initial; /* TODO figma: alineación de «Ver más productos» */
+  --showcase-grid-row-gap: initial; /* TODO figma: separación entre filas al desplegar «Ver más» */
+  --showcase-columns: 4;
+  /* Flechas y steps: no existen en Figma (forma tomada de cruzverde.cl, guía) */
+  --carousel-arrow-size: initial;   /* TODO figma */
+  --carousel-arrow-offset: initial; /* TODO figma: distancia de la flecha al borde de la fila */
+  --carousel-arrow-bg: initial;     /* TODO figma */
+  --carousel-arrow-border: initial; /* TODO figma */
+  --carousel-arrow-disabled-opacity: initial; /* TODO figma: flecha sin acción al inicio y al final */
+  --carousel-steps-gap: initial;    /* TODO figma: fila de cards → steps y entre steps */
+  --carousel-step-size: initial;    /* TODO figma */
+  --carousel-step-active-width: initial; /* TODO figma: step activo alargado */
+  --carousel-step-color: initial;   /* TODO figma */
+  --carousel-step-active-color: initial; /* TODO figma */
+  --carousel-filter-shift: 8px;     /* entrada al filtrar: desplazamiento (guía, criterio NN/g) */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -433,6 +458,11 @@ svg {
 
 button {
   font: inherit;
+}
+
+/* `hidden` siempre oculta, aunque una regla de componente defina `display` */
+[hidden] {
+  display: none !important;
 }
 
 /* Texto solo para lectores de pantalla */
@@ -839,14 +869,11 @@ button {
   text-transform: uppercase;
 }
 
-/* Nombre (44 = 4 + 40). Regla 1: dos líneas máximo, alto de dos líneas siempre reservado */
+/* Nombre (44 = 4 + 40). Regla 1: dos líneas máximo, alto de dos líneas siempre reservado.
+   El corte va en el enlace: un elemento no recorta su propio outline,
+   así el anillo de foco queda completo. */
 .card__name {
-  display: -webkit-box;
-  -webkit-box-orient: vertical;
-  -webkit-line-clamp: 2;
-  line-clamp: 2;
   flex: none;
-  overflow: hidden;
   height: calc(2 * var(--card-name-line));
   margin: var(--card-name-offset) 0 0;
   color: var(--card-name-color);
@@ -854,6 +881,16 @@ button {
   font-size: var(--card-name-font-size);
   font-weight: var(--font-weight-regular);
   line-height: var(--card-name-line);
+}
+
+.card__link {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  color: inherit;
+  text-decoration: none;
 }
 
 /* Despacho / retiro (34 = 10 + 16 + 8) */
@@ -932,4 +969,177 @@ button {
 
 .card--soldout .badge--discount {
   background-color: var(--badge-discount-bg-soldout);
+}
+
+
+/* ==========================================================================
+   8. VITRINA · .showcase, .carousel, «Ver más»
+   - Tabs WAI-ARIA (teclado en javascript.js).
+   - Carrusel de una fila: solo con más de 4 cards (flechas y steps ocultos si no).
+   - «Ver más»: panel con grid-template-rows 0fr → 1fr (única animación de alto).
+   ========================================================================== */
+.showcase__inner {
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.showcase__header {
+  display: flex;
+  flex-direction: column;
+  gap: var(--showcase-title-gap);
+  margin-block-end: var(--showcase-header-gap);
+  text-align: center;
+}
+
+.showcase__title {
+  margin: 0;
+  color: var(--color-heading);
+  font-family: var(--font-display);
+  font-size: var(--text-h2-size);
+  font-weight: var(--font-weight-bold);
+  line-height: var(--text-h2-line);
+}
+
+.showcase__subtitle {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+.showcase__tabs {
+  justify-content: var(--showcase-tabs-align);
+  margin-block-end: var(--showcase-tabs-gap);
+}
+
+.showcase__item {
+  list-style: none;
+}
+
+/* ---- Carrusel ---- */
+.carousel {
+  position: relative;
+}
+
+/* Recorta solo en horizontal: la sombra del hover y el foco se ven abajo */
+.carousel__viewport {
+  overflow-x: clip;
+}
+
+.carousel__track {
+  display: flex;
+  gap: var(--grid-gap);
+  margin: 0;
+  padding: 0;
+  transition: transform var(--motion-carousel) var(--ease-out);
+}
+
+.carousel__track > .showcase__item {
+  flex: 0 0 calc((100% - (var(--showcase-columns) - 1) * var(--grid-gap)) / var(--showcase-columns));
+}
+
+.carousel__arrow {
+  position: absolute;
+  top: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--carousel-arrow-size);
+  height: var(--carousel-arrow-size);
+  padding: 0;
+  border: var(--btn-border-width) solid var(--carousel-arrow-border);
+  border-radius: var(--radius-pill);
+  background-color: var(--carousel-arrow-bg);
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition:
+    opacity var(--motion-feedback) var(--ease-out),
+    border-color var(--motion-feedback) var(--ease-out),
+    background-color var(--motion-feedback) var(--ease-out);
+}
+
+.carousel__arrow--prev {
+  right: calc(100% + var(--carousel-arrow-offset));
+}
+
+/* icon-chevron apunta hacia arriba: se gira hacia el lado de avance */
+.carousel__arrow--prev img {
+  transform: rotate(-90deg);
+}
+
+.carousel__arrow--next {
+  left: calc(100% + var(--carousel-arrow-offset));
+}
+
+.carousel__arrow--next img {
+  transform: rotate(90deg);
+}
+
+.carousel__arrow[aria-disabled="true"] {
+  cursor: default;
+  opacity: var(--carousel-arrow-disabled-opacity);
+}
+
+.carousel__steps {
+  display: flex;
+  justify-content: center;
+  gap: var(--carousel-steps-gap);
+  margin-block-start: var(--carousel-steps-gap);
+}
+
+.carousel__step {
+  width: var(--carousel-step-size);
+  height: var(--carousel-step-size);
+  border-radius: var(--radius-pill);
+  background-color: var(--carousel-step-color);
+  transition: background-color var(--motion-carousel) var(--ease-out);
+}
+
+.carousel__step[data-active] {
+  width: var(--carousel-step-active-width);
+  background-color: var(--carousel-step-active-color);
+}
+
+/* ---- «Ver más productos» ---- */
+.showcase__more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-enter) var(--ease-out),
+    opacity var(--motion-enter) var(--ease-out);
+}
+
+.showcase__more[data-open="true"] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.showcase__more-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.showcase__grid {
+  display: grid;
+  grid-template-columns: repeat(var(--showcase-columns), 1fr);
+  column-gap: var(--grid-gap);
+  row-gap: var(--showcase-grid-row-gap);
+  margin: 0;
+  padding: 0;
+  padding-block-start: var(--showcase-grid-row-gap);
+}
+
+.showcase__actions {
+  display: flex;
+  justify-content: var(--showcase-actions-align);
+  margin-block-start: var(--showcase-actions-gap);
+}
+
+.showcase__more-icon {
+  transition: transform var(--motion-exit) var(--ease-out);
+}
+
+.showcase__more-btn[aria-expanded="true"] .showcase__more-icon {
+  transform: rotate(180deg);
 }

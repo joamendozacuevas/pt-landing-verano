@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Verano protegido · Cruz Verde</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="javascript.js" defer></script>
+</head>
+<body>
+  <main id="contenido">
+
+    <!-- ================================================================
+         VITRINA «Protección para cada necesidad»
+         Textos: inventario de Figma (guía, sección 0).
+         Productos: las 4 cards del frame Desktop (PRODUCTS en javascript.js).
+         ================================================================ -->
+    <section class="showcase" id="mas-vendidos" aria-labelledby="showcase-title">
+      <div class="showcase__inner">
+
+        <header class="showcase__header">
+          <h2 class="showcase__title" id="showcase-title">Protección para cada necesidad</h2>
+          <p class="showcase__subtitle">Elige por zona del cuerpo o por tipo de uso. Precios exclusivos de la tienda online.</p>
+        </header>
+
+        <!-- Tabs WAI-ARIA: un solo panel, cuyo nombre es el tab activo.
+             Los números son texto del diseño de Figma, no se calculan. -->
+        <div class="tabs showcase__tabs" role="tablist" aria-label="Filtrar productos">
+          <button class="tab" type="button" role="tab" id="tab-todos" data-category="todos" data-label="Todos" aria-selected="true" aria-controls="showcase-panel" tabindex="0">Todos <span class="tab__count">12</span></button>
+          <button class="tab" type="button" role="tab" id="tab-rostro" data-category="rostro" data-label="Rostro" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Rostro <span class="tab__count">5</span></button>
+          <button class="tab" type="button" role="tab" id="tab-cuerpo" data-category="cuerpo" data-label="Cuerpo" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Cuerpo <span class="tab__count">3</span></button>
+          <button class="tab" type="button" role="tab" id="tab-ninos" data-category="ninos" data-label="Niños" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Niños <span class="tab__count">2</span></button>
+          <button class="tab" type="button" role="tab" id="tab-deportistas" data-category="deportistas" data-label="Deportistas" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Deportistas <span class="tab__count">2</span></button>
+        </div>
+
+        <div class="showcase__panel" id="showcase-panel" role="tabpanel" aria-labelledby="tab-todos">
+
+          <!-- Carrusel de una fila: solo se activa con más de 4 cards en la tab -->
+          <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Productos">
+            <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Productos anteriores" aria-controls="showcase-track" aria-disabled="true" hidden>
+              <img src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+            <div class="carousel__viewport">
+              <ul class="carousel__track" id="showcase-track"></ul>
+            </div>
+            <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Productos siguientes" aria-controls="showcase-track" aria-disabled="true" hidden>
+              <img src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+            <div class="carousel__steps" aria-hidden="true" hidden></div>
+          </div>
+
+          <!-- Panel «Ver más»: recibe las cards 5..N de la tab -->
+          <div class="showcase__more" id="showcase-more" data-open="false" inert>
+            <div class="showcase__more-inner">
+              <ul class="showcase__grid"></ul>
+            </div>
+          </div>
+        </div>
+
+        <div class="showcase__actions">
+          <button class="btn btn--secondary showcase__more-btn" type="button" aria-expanded="false" aria-controls="showcase-more">
+            Ver más productos
+            <img class="btn__icon showcase__more-icon" src="assets/img/icon-chevron-ver-mas.svg" alt="" width="18" height="18">
+          </button>
+        </div>
+
+        <p class="sr-only" id="showcase-status" aria-live="polite"></p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Card de producto: una sola markup para grilla, carrusel y quiz -->
+  <template id="card-template">
+    <li class="showcase__item">
+      <article class="card">
+        <div class="card__ribbon"></div>
+        <div class="card__media">
+          <img src="" alt="" width="1000" height="1000" loading="lazy" decoding="async">
+        </div>
+        <div class="card__body">
+          <p class="card__brand"></p>
+          <h3 class="card__name"><a class="card__link" href="#"></a></h3>
+          <ul class="card__delivery" aria-label="Opciones de entrega">
+            <li data-delivery="despacho"><img src="assets/img/icon-despacho.svg" alt="" width="14" height="14">Despacho</li>
+            <li data-delivery="retiro"><img src="assets/img/icon-retiro.svg" alt="" width="14" height="14">Retiro</li>
+          </ul>
+          <p class="card__old-price"></p>
+          <p class="card__price"></p>
+          <button class="btn btn--primary btn--md card__cta" type="button">
+            <img class="btn__icon" src="assets/img/icon-carro.svg" alt="" width="18" height="18">
+            <span class="card__cta-label">Agregar</span>
+          </button>
+        </div>
+      </article>
+    </li>
+  </template>
+</body>
+</html>

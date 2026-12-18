@@ -1,0 +1,387 @@
+/* ==========================================================================
+   Landing «Verano protegido» · Cruz Verde · javascript.js
+   Fase 2: vitrina (datos, card, tabs, carrusel, «Ver más», filtro)
+   ========================================================================== */
+'use strict';
+
+/* --------------------------------------------------------------------------
+   1. DATOS
+   Las 4 cards del frame Desktop de Figma (docs/Valores_Figma.md,
+   «Productos de la vitrina»), en el orden del diseño. No hay más productos.
+   Descuento: se calcula con Math.floor y coincide con Figma (33, 30, 30).
+
+   TODO figma: tabs de cada card. Figma solo muestra las 4 en «Todos»;
+   no dice cuáles van en Rostro, Cuerpo, Niños o Deportistas, así que
+   `categories` queda vacío y esas tabs no muestran cards.
+   -------------------------------------------------------------------------- */
+const PRODUCTS = [
+  {
+    id: 'nivea-protector-solar-facial-uv-stick-15g',
+    brand: 'NIVEA',
+    name: 'Protector Solar Facial UV Stick 15g',
+    price: 9990,
+    listPrice: 14990,
+    inStock: false,
+    isNew: false,
+    delivery: { despacho: true, retiro: true },
+    categories: [],
+    img: {
+      src: 'assets/img/products/nivea-protector-solar-facial-uv-stick-15g.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Nivea Protector Solar Facial UV Stick 15g',
+    },
+  },
+  {
+    id: 'banana-boat-pack-aqua-sport-aqua-kids',
+    brand: 'BANANA BOAT',
+    name: 'Pack Protector Solar en Spray Aqua Sport + Aqua Kids',
+    price: 15990,
+    listPrice: null,
+    inStock: true,
+    isNew: false,
+    delivery: { despacho: true, retiro: true },
+    categories: [],
+    img: {
+      src: 'assets/img/products/banana-boat-pack-protector-solar-spray-aqua-sport-aqua-kids.jpg',
+      width: 964,
+      height: 1000,
+      alt: 'Banana Boat Pack Protector Solar en Spray Aqua Sport y Aqua Kids',
+    },
+  },
+  {
+    id: 'isdin-post-solar-after-sun-spray',
+    brand: 'ISDIN',
+    name: 'Post Solar After Sun Spray',
+    price: 10990,
+    listPrice: 15890,
+    inStock: true,
+    isNew: false,
+    delivery: { despacho: true, retiro: true },
+    categories: [],
+    img: {
+      src: 'assets/img/products/isdin-post-solar-after-sun-spray.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'ISDIN Post Solar After Sun Spray',
+    },
+  },
+  {
+    id: 'eucerin-protector-solar-pigment-control-fps-50-50ml',
+    brand: 'EUCERIN',
+    name: 'Protector Solar Pigment Control FPS 50+ 50ml',
+    price: 17283,
+    listPrice: 24690,
+    inStock: true,
+    isNew: false,
+    delivery: { despacho: true, retiro: true },
+    categories: [],
+    img: {
+      src: 'assets/img/products/eucerin-protector-solar-pigment-control-fps-50-50ml.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Protector Solar Pigment Control FPS 50+ 50ml',
+    },
+  },
+];
+
+const VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
+
+
+/* --------------------------------------------------------------------------
+   2. UTILIDADES
+   -------------------------------------------------------------------------- */
+const clp = new Intl.NumberFormat('es-CL', {
+  style: 'currency',
+  currency: 'CLP',
+  maximumFractionDigits: 0,
+});
+
+/* Descuento con enteros (sin errores de flotante); redondeo hacia abajo */
+const discount = (listPrice, price) => Math.floor(((listPrice - price) * 100) / listPrice);
+
+const hasDiscount = (p) => typeof p.listPrice === 'number' && p.listPrice > p.price;
+
+const byCategory = (category) =>
+  category === 'todos' ? PRODUCTS : PRODUCTS.filter((p) => p.categories.includes(category));
+
+/* Duraciones y curvas salen de los tokens de :root (0 ms con reduced motion) */
+const rootStyle = () => getComputedStyle(document.documentElement);
+const motion = (name) => parseFloat(rootStyle().getPropertyValue(name)) || 0;
+const easing = (name) => rootStyle().getPropertyValue(name).trim();
+
+
+/* --------------------------------------------------------------------------
+   3. CARD (una sola markup: <template id="card-template">)
+   -------------------------------------------------------------------------- */
+function renderCard(product) {
+  const template = document.getElementById('card-template');
+  const item = template.content.firstElementChild.cloneNode(true);
+  const card = item.querySelector('.card');
+  const onSale = hasDiscount(product);
+
+  card.dataset.id = product.id;
+  card.classList.toggle('card--soldout', !product.inStock);
+
+  /* «Oferta»: la franja existe siempre; solo lleva texto si hay descuento */
+  const ribbon = card.querySelector('.card__ribbon');
+  if (onSale) {
+    const label = document.createElement('p');
+    label.className = 'card__ribbon card__ribbon--offer';
+    label.textContent = 'Oferta';
+    ribbon.replaceWith(label);
+  }
+
+  const img = card.querySelector('.card__media img');
+  img.src = product.img.src;
+  img.width = product.img.width;
+  img.height = product.img.height;
+  img.alt = product.img.alt;
+
+  const media = card.querySelector('.card__media');
+  if (!product.inStock) media.append(makeBadge('badge--soldout', 'Agotado'));
+  else if (product.isNew) media.append(makeBadge('badge--new', 'Nuevo'));
+
+  card.querySelector('.card__brand').textContent = product.brand;
+  card.querySelector('.card__link').textContent = product.name;
+
+  card.querySelectorAll('[data-delivery]').forEach((li) => {
+    li.hidden = !product.delivery[li.dataset.delivery];
+  });
+
+  /* Regla 2: la fila del precio de lista existe siempre */
+  const oldPrice = card.querySelector('.card__old-price');
+  if (onSale) {
+    const s = document.createElement('s');
+    s.append(srOnly('Precio normal: '), clp.format(product.listPrice));
+    oldPrice.append(s);
+  }
+
+  const price = card.querySelector('.card__price');
+  const value = document.createElement('span');
+  value.append(srOnly(onSale ? 'Precio oferta: ' : 'Precio: '), clp.format(product.price));
+  price.append(value);
+  if (onSale) {
+    const pct = discount(product.listPrice, product.price);
+    const badge = makeBadge('badge--discount', `−${pct}%`);
+    badge.setAttribute('aria-label', `${pct}% de descuento`);
+    price.append(badge);
+  }
+
+  /* Regla 3: agotado → botón deshabilitado «Sin stock» */
+  const cta = card.querySelector('.card__cta');
+  if (!product.inStock) {
+    cta.disabled = true;
+    cta.querySelector('.card__cta-label').textContent = 'Sin stock';
+    /* TODO figma: no consta si «Sin stock» lleva ícono; icon-carro es blanco
+       y no se ve sobre el fondo deshabilitado, así que se oculta. */
+    cta.querySelector('.btn__icon').hidden = true;
+  }
+
+  return item;
+}
+
+function makeBadge(modifier, text) {
+  const span = document.createElement('span');
+  span.className = `badge ${modifier}`;
+  span.textContent = text;
+  return span;
+}
+
+function srOnly(text) {
+  const span = document.createElement('span');
+  span.className = 'sr-only';
+  span.textContent = text;
+  return span;
+}
+
+
+/* --------------------------------------------------------------------------
+   4. VITRINA
+   -------------------------------------------------------------------------- */
+function initShowcase() {
+  const root = document.querySelector('.showcase');
+  if (!root) return;
+
+  const tabs = [...root.querySelectorAll('[role="tab"]')];
+  const panel = root.querySelector('#showcase-panel');
+  const track = root.querySelector('#showcase-track');
+  const prev = root.querySelector('.carousel__arrow--prev');
+  const next = root.querySelector('.carousel__arrow--next');
+  const steps = root.querySelector('.carousel__steps');
+  const more = root.querySelector('#showcase-more');
+  const moreGrid = more.querySelector('.showcase__grid');
+  const moreBtn = root.querySelector('.showcase__more-btn');
+  const status = root.querySelector('#showcase-status');
+
+  const state = { category: 'todos', index: 0, expanded: false, run: 0 };
+
+  /* Los números de los tabs son texto del diseño (index.html), no se calculan */
+
+  const current = () => byCategory(state.category);
+  const hasMore = () => current().length > VISIBLE;
+
+  /* ---- Carrusel ---- */
+  const stepSize = () => {
+    const first = track.firstElementChild;
+    if (!first) return 0;
+    return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
+  };
+
+  function updateCarousel() {
+    const items = [...track.children];
+    const active = items.length > VISIBLE;
+    const maxIndex = Math.max(0, items.length - VISIBLE);
+    state.index = Math.min(state.index, maxIndex);
+
+    prev.hidden = !active;
+    next.hidden = !active;
+    steps.hidden = !active;
+
+    track.style.transform = state.index ? `translateX(${-state.index * stepSize()}px)` : '';
+    prev.setAttribute('aria-disabled', String(state.index === 0));
+    next.setAttribute('aria-disabled', String(state.index === maxIndex));
+
+    /* Lo que no se ve no recibe foco */
+    items.forEach((item, i) => {
+      item.inert = i < state.index || i >= state.index + VISIBLE;
+    });
+
+    /* Steps: una posición por cada índice posible (N − 3) */
+    if (active) {
+      if (steps.children.length !== maxIndex + 1) {
+        steps.replaceChildren(...Array.from({ length: maxIndex + 1 }, () => {
+          const dot = document.createElement('span');
+          dot.className = 'carousel__step';
+          return dot;
+        }));
+      }
+      [...steps.children].forEach((dot, i) => dot.toggleAttribute('data-active', i === state.index));
+    } else {
+      steps.replaceChildren();
+    }
+  }
+
+  function move(delta) {
+    const maxIndex = Math.max(0, track.children.length - VISIBLE);
+    const target = Math.min(maxIndex, Math.max(0, state.index + delta));
+    if (target === state.index) return;
+    state.index = target;
+    updateCarousel();
+    const total = track.children.length;
+    status.textContent = `Productos ${state.index + 1} a ${state.index + VISIBLE} de ${total}`;
+  }
+
+  prev.addEventListener('click', () => move(-1));
+  next.addEventListener('click', () => move(1));
+
+  /* ---- Render de la tab activa ---- */
+  function render() {
+    const list = current();
+    const expanded = state.expanded && hasMore();
+    const inTrack = expanded ? list.slice(0, VISIBLE) : list;
+    const inMore = expanded ? list.slice(VISIBLE) : [];
+
+    track.replaceChildren(...inTrack.map(renderCard));
+    moreGrid.replaceChildren(...inMore.map(renderCard));
+    setMore(expanded);
+    updateCarousel();
+  }
+
+  /* ---- «Ver más productos» ----
+     Solo expande si la tab tiene más de 4 cards. Sin contenido extra el botón
+     se mantiene como en Figma y no hace nada (decisión pendiente). */
+  function setMore(open) {
+    more.dataset.open = String(open);
+    more.inert = !open;
+    moreBtn.setAttribute('aria-expanded', String(open));
+  }
+
+  moreBtn.addEventListener('click', () => {
+    if (!hasMore()) return;
+    state.expanded = !state.expanded;
+    state.index = 0;
+    render();
+    const extra = current().length - VISIBLE;
+    status.textContent = state.expanded
+      ? `Se muestran ${extra} ${extra === 1 ? 'producto' : 'productos'} más`
+      : 'Se ocultaron los productos adicionales';
+  });
+
+  /* ---- Tabs (WAI-ARIA) ---- */
+  function selectTab(tab, { focus = false } = {}) {
+    tabs.forEach((t) => {
+      const selected = t === tab;
+      t.setAttribute('aria-selected', String(selected));
+      t.tabIndex = selected ? 0 : -1;
+    });
+    panel.setAttribute('aria-labelledby', tab.id);
+    if (focus) tab.focus();
+    if (tab.dataset.category !== state.category) filter(tab);
+  }
+
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      const i = tabs.indexOf(tab);
+      const keys = {
+        ArrowRight: tabs[(i + 1) % tabs.length],
+        ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length],
+        Home: tabs[0],
+        End: tabs[tabs.length - 1],
+      };
+      const target = keys[event.key];
+      if (!target) return;
+      event.preventDefault();
+      selectTab(target, { focus: true });
+    });
+  });
+
+  /* ---- Zona abierta: transición al filtrar ----
+     Tab activa al instante; las cards salen (150 ms, ease-in) y entran
+     (250 ms, ease-out, --carousel-filter-shift). Sin stagger. Un clic rápido cancela la anterior. */
+  async function filter(tab) {
+    const run = ++state.run;
+    const exitMs = motion('--motion-exit');
+    const enterMs = motion('--motion-enter');
+    const cards = () => [...track.children, ...moreGrid.children];
+
+    cards().forEach((c) => c.getAnimations().forEach((a) => a.cancel()));
+    panel.style.minHeight = `${panel.offsetHeight}px`; // sin salto de layout
+
+    if (exitMs > 0 && cards().length) {
+      const exits = cards().map((c) => c.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: exitMs, easing: easing('--ease-in'), fill: 'forwards' },
+      ).finished.catch(() => {}));
+      /* Espera la salida o su duración, lo que ocurra antes: si el navegador
+         pausa las animaciones (pestaña en segundo plano), el filtro no se cuelga. */
+      await Promise.race([Promise.all(exits), new Promise((r) => setTimeout(r, exitMs))]);
+      if (run !== state.run) return;
+    }
+
+    state.category = tab.dataset.category;
+    state.index = 0;
+    state.expanded = false;
+    render();
+    panel.style.minHeight = '';
+
+    if (enterMs > 0) {
+      const shift = rootStyle().getPropertyValue('--carousel-filter-shift').trim();
+      cards().forEach((c) => c.animate(
+        [{ opacity: 0, transform: `translateY(${shift})` }, { opacity: 1, transform: 'none' }],
+        { duration: enterMs, easing: easing('--ease-out'), fill: 'both' },
+      ));
+    }
+
+    const n = current().length;
+    status.textContent = `Mostrando ${n} ${n === 1 ? 'producto' : 'productos'} de ${tab.dataset.label}`;
+  }
+
+  /* Si cambia el ancho, recalcula el desplazamiento del carrusel */
+  new ResizeObserver(() => updateCarousel()).observe(track.parentElement);
+
+  render();
+}
+
+document.addEventListener('DOMContentLoaded', initShowcase);
