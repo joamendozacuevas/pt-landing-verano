@@ -1,6 +1,27 @@
 /* ==========================================================================
-   Landing «Verano protegido» · Cruz Verde
-   style.css · Fase 1: tokens + átomos (botones, tabs, badges, card)
+   Landing «Verano protegido» · Cruz Verde · style.css
+
+   ÍNDICE
+   0. Fuentes ........................ @font-face (Poppins 400–700, Open Sans 400)
+   1. Tokens (:root)
+      1.1  Color · primitivos
+      1.2  Color · semánticos y degradados
+      1.3  Tipografía
+      1.4  Layout y secciones
+      1.5  Íconos
+      1.6  Radios y sombras
+      1.7  Foco
+      1.8  Movimiento
+      1.9  Botones
+      1.10 Tabs
+      1.11 Badges
+      1.12 Card de producto
+   2. Base ........................... reset, body, .sr-only, foco
+   3. Secciones ...................... fondos y paddings de cada sección
+   4. Botón .......................... .btn
+   5. Tabs ........................... .tabs, .tab
+   6. Badge .......................... .badge
+   7. Card de producto ............... .card
 
    Fuente de valores: docs/Valores_Figma.md (leído en Figma el 18-12-2026)
    y los SVG exportados de Figma (assets/img).
@@ -18,6 +39,14 @@
 /* ==========================================================================
    0. FUENTES (autoalojadas, subconjunto latin de Google Fonts)
    ========================================================================== */
+@font-face {
+  font-family: "Poppins";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("assets/fonts/poppins-400.woff2") format("woff2");
+}
+
 @font-face {
   font-family: "Poppins";
   font-style: normal;
@@ -82,9 +111,9 @@
   --color-gray-100: #EEF2F0;        /* contador del tab inactivo */
 
   --color-blue-500: #2774D3;        /* barra de anuncio */
-  --color-cream-50: #FFF9E6;        /* fondo del hero */
-  --color-peach-200: #F8DCC8;       /* degradado del banner del hero */
-  --color-periwinkle-400: #7F91E8;  /* degradado del banner del hero */
+  --color-cream-50: #FFF9E6;        /* fondo del hero, del banner Skin Analyzer y del FAQ */
+  --color-peach-200: #F8DCC8;       /* degradado del hero y del quiz */
+  --color-periwinkle-400: #7F91E8;  /* degradado del hero y del quiz */
   --color-sun-500: #FDC602;         /* badge «Temporada de verano», kicker del quiz, sol */
   --color-sun-200: #FFE680;         /* hero-sol (SVG) */
   --color-sun-ink: #4A3B00;         /* texto del badge «Temporada de verano» */
@@ -93,8 +122,8 @@
   --color-logo-green: #009639;      /* logo-cruz-verde.svg */
   --color-logo-yellow: #FFCD00;     /* logo-cruz-verde.svg */
 
-  /* ---------- 1.2 Color · semánticos ------------------------------------ */
-  --color-page-bg: initial;         /* TODO figma: fondo de página */
+  /* ---------- 1.2 Color · semánticos y degradados ----------------------- */
+  --color-page-bg: initial;         /* TODO figma: fondo de página (vitrina y marcas no tienen relleno propio) */
   --color-text: var(--color-ink-800);      /* decisión: el oscuro más usado en textos corridos */
   --color-text-muted: var(--color-gray-700);
   --color-heading: var(--color-ink-900);
@@ -102,9 +131,10 @@
   --color-surface: var(--color-white);     /* color/surface/normal */
   --color-announcement-bg: var(--color-blue-500);
   --color-announcement-fg: initial; /* TODO figma: texto de la barra de anuncio (icon-cerrar viene en blanco) */
-  --color-hero-bg: var(--color-cream-50);
-  --gradient-hero: initial;         /* TODO figma: ángulo y posiciones. Paradas: #F8DCC8, #7F91E8, #7F91E8, #F8DCC8 */
-  --gradient-quiz: initial;         /* TODO figma: el inventario de la guía lo da en el quiz y Valores_Figma.md en el hero; confirmar */
+  /* Mismo degradado en el banner del hero (4:93) y en la sección del quiz (4:802).
+     Paradas listadas por Figma: #F8DCC8, #7F91E8, #7F91E8, #F8DCC8. */
+  --gradient-hero: initial;         /* TODO figma: ángulo y posiciones de las paradas */
+  --gradient-quiz: initial;         /* TODO figma: ángulo y posiciones de las paradas */
 
   /* ---------- 1.3 Tipografía -------------------------------------------- */
   --font-display: "Poppins", sans-serif;   /* títulos, botones, etiquetas, precios */
@@ -122,22 +152,46 @@
   --text-small-size: 12px;  --text-small-line: 16px; /* nota del hero, despacho/retiro */
   --font-height-lg: initial;        /* TODO figma: variable `font/height/lg` (Toast) */
 
-  /* ---------- 1.4 Espaciado y layout ------------------------------------ */
+  /* ---------- 1.4 Layout y secciones ------------------------------------ */
   --dimension-gap-lg: initial;      /* TODO figma: variable `dimension/gap/lg` (Toast) */
   --dimension-padding-sm: initial;  /* TODO figma: variable `dimension/padding/sm` (Toast) */
   --layout-width: 1440px;
   --container-width: 1200px;
   --container-margin: 120px;
+  --grid-gap: initial;              /* TODO figma: gap entre cards (no leído; 20 px es del sitio cruzverde.cl) */
+
   --announcement-height: 40px;
   --header-height: 91px;
   --header-padding-x: 64px;
+
+  --hero-bg: var(--color-cream-50);
   --hero-padding-top: 120px;
   --hero-padding-bottom: 56px;
-  --quiz-height: 649px;             /* inventario de la guía */
+  --hero-banner-width: 1200px;
+  --hero-banner-height: 440px;
+  --hero-banner-radius: 24px;
+
+  --showcase-bg: transparent;       /* sin relleno */
+  --showcase-padding-top: 56px;
+  --showcase-padding-bottom: 72px;
+
+  --brands-bg: transparent;         /* sin relleno */
+  --brands-padding: 48px 48px 60px 48px;
+  --brands-gap: 23px;
+
+  --skin-banner-bg: var(--color-cream-50);
+  --skin-banner-padding: 16px 48px 16px 48px;
+  --skin-banner-gap: 10px;
+
+  --quiz-bg: var(--gradient-quiz);
+  --quiz-height: 649px;
+  --quiz-padding: initial;          /* TODO figma: padding de la sección del quiz */
+
+  --faq-bg: var(--color-cream-50);
+  --faq-padding-top: 80px;
+  --faq-padding-bottom: 80px;
+
   --footer-height: 50px;
-  --showcase-padding-top: 56px;     /* guía de la vitrina */
-  --showcase-padding-bottom: 72px;  /* guía de la vitrina */
-  --grid-gap: initial;              /* TODO figma: gap entre cards (no leído; 20 px es del sitio cruzverde.cl) */
 
   /* ---------- 1.5 Íconos (tamaño del SVG exportado) --------------------- */
   --icon-size-xs: 14px;             /* icon-despacho, icon-retiro */
@@ -252,7 +306,7 @@
   --tab-count-fg-active: initial;   /* TODO figma: color del número activo (hereda el del tab) */
 
   /* ---------- 1.11 Badges ----------------------------------------------- */
-  /* «Agotado» (sobre la imagen) */
+  /* «Agotado»: dentro del área de imagen, a 8 px arriba y a la izquierda */
   --badge-soldout-padding: 3px 8px;
   --badge-soldout-radius: var(--radius-sm);
   --badge-soldout-font-size: 11px;
@@ -274,10 +328,14 @@
   --badge-new-line: initial;        /* TODO figma */
   --badge-new-bg: initial;          /* TODO figma */
   --badge-new-fg: initial;          /* TODO figma */
-  --card-badge-inset: initial;      /* TODO figma: posición de «Agotado» y «Nuevo» sobre la imagen */
+  --badge-new-inset: initial;       /* TODO figma: posición de «Nuevo» sobre la imagen */
+  --badge-media-inset: 8px;         /* «Agotado»: top 8, left 8 */
 
   /* ---------- 1.12 Card de producto (282 × 440) ------------------------- */
-  --card-width: 282px;              /* columna de la grilla: 280 de contenido + 1 px de borde por lado */
+  /* Desglose vertical (suma 440): borde 1 + etiqueta 28 + imagen 184 +
+     padding 12 + marca 16 + nombre 44 + despacho 34 + precio lista 18 +
+     fila de precio 46 + botón 40 + padding 16 + borde 1. */
+  --card-width: 282px;              /* 280 de contenido + 1 px de borde por lado */
   --card-bg: var(--color-white);
   --card-border-width: 1px;
   --card-border: var(--color-gray-200);
@@ -285,34 +343,45 @@
   --card-shadow: var(--shadow-card);
   --card-border-hover: var(--card-border);  /* TODO figma: «borde verde» del hover (hoja de estados) */
   --card-shadow-hover: var(--card-shadow);  /* TODO figma: sombra del hover (hoja de estados) */
-  --card-padding-x: 16px;           /* márgenes laterales de la imagen; 280 − 248 = 32 */
-  --card-padding-bottom: initial;   /* TODO figma */
-  --card-gap: initial;              /* TODO figma: separación vertical entre marca, nombre, despacho, precios y botón */
-  /* «Oferta»: 28 px en todas las cards; con 1 px de borde, la imagen empieza en y=29 */
+  --card-padding-x: 16px;
+  --card-padding-top: 12px;         /* entre la imagen y la marca */
+  --card-padding-bottom: 16px;
+  /* «Oferta» */
   --card-ribbon-height: 28px;
   --card-ribbon-bg: var(--color-lime-400);
   --card-ribbon-fg: var(--color-green-900);
   --card-ribbon-font-size: 13px;
-  /* Imagen: 248 × 176 */
+  /* Imagen: bloque de 184 = padding 8 arriba + área de 248 × 176 */
+  --card-media-padding-top: 8px;
   --card-media-ratio: 31 / 22;
   --card-media-radius: 10px;
   --card-media-bg: var(--color-white);
-  --card-media-margin-top: 8px;
   --card-soldout-img-opacity: initial; /* TODO figma: opacidad de la imagen agotada */
-  /* Textos */
+  /* Marca (16) */
   --card-brand-font-size: 11px;   --card-brand-line: 16px;   --card-brand-tracking: 0.66px;
   --card-brand-color: var(--color-gray-600);
+  /* Nombre (44 = 4 arriba + 2 líneas de 20) */
+  --card-name-offset: 4px;
   --card-name-font-size: 14px;    --card-name-line: 20px;
   --card-name-color: var(--color-ink-800);
+  /* Despacho / retiro (34 = 10 arriba + 16 + 8 abajo) */
+  --card-delivery-padding-top: 10px;
+  --card-delivery-padding-bottom: 8px;
   --card-delivery-font-size: 12px; --card-delivery-line: 16px;
   --card-delivery-color: var(--color-gray-700);
-  --card-delivery-gap: initial;   /* TODO figma: espacio ícono–texto y entre «Despacho» y «Retiro» */
+  --card-delivery-gap: 90px;      /* separación entre «Despacho» y «Retiro» */
+  --card-delivery-icon-gap: initial; /* TODO figma: espacio ícono–texto */
+  /* Precio de lista (18, siempre reservado) */
   --card-old-price-font-size: 13px; --card-old-price-line: 18px;
   --card-old-price-color: var(--color-gray-500);
+  /* Fila de precio (46): precio a 2 px del borde superior, badge a 7 px */
+  --card-price-row-height: 46px;
+  --card-price-offset: 2px;
+  --card-price-badge-offset: 7px;
   --card-price-font-size: 22px;   --card-price-line: 30px;
   --card-price-color: var(--color-teal-700);
   --card-price-soldout-color: var(--color-gray-500);
-  --card-price-gap: initial;      /* TODO figma: espacio precio–badge de descuento */
+  --card-price-gap: initial;      /* TODO figma: espacio horizontal precio–badge de descuento */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -379,7 +448,51 @@ button {
 
 
 /* ==========================================================================
-   3. BOTONES
+   3. SECCIONES · fondos y paddings
+   (los anchos internos se resuelven con el contenedor de 1200 en cada fase)
+   ========================================================================== */
+.hero {
+  padding-block: var(--hero-padding-top) var(--hero-padding-bottom);
+  background-color: var(--hero-bg);
+}
+
+.hero__banner {
+  max-width: var(--hero-banner-width);
+  min-height: var(--hero-banner-height);
+  margin-inline: auto;
+  border-radius: var(--hero-banner-radius);
+  background-image: var(--gradient-hero);
+}
+
+.showcase {
+  padding-block: var(--showcase-padding-top) var(--showcase-padding-bottom);
+  background-color: var(--showcase-bg);
+}
+
+.brands {
+  padding: var(--brands-padding);
+  background-color: var(--brands-bg);
+}
+
+.skin-banner {
+  padding: var(--skin-banner-padding);
+  background-color: var(--skin-banner-bg);
+}
+
+.quiz {
+  min-height: var(--quiz-height);
+  padding: var(--quiz-padding);
+  background-image: var(--quiz-bg);
+}
+
+.faq {
+  padding-block: var(--faq-padding-top) var(--faq-padding-bottom);
+  background-color: var(--faq-bg);
+}
+
+
+/* ==========================================================================
+   4. BOTÓN · .btn
    .btn--primary (verde) · .btn--secondary (outline verde)
    .btn--light · .btn--outline-light (sobre fondos de color: hero, banner)
    Tamaño: .btn (48) · .btn--md (40, card)
@@ -477,7 +590,7 @@ button {
 
 
 /* ==========================================================================
-   4. TABS · .tab con chip de conteo
+   5. TABS · .tabs, .tab con chip de conteo
    Estados de la hoja: default, hover, activa, foco.
    Activa = aria-selected="true" (patrón WAI-ARIA; teclado en fase 2).
    ========================================================================== */
@@ -546,7 +659,7 @@ button {
 
 
 /* ==========================================================================
-   5. BADGES · Agotado, Nuevo, descuento
+   6. BADGE · .badge (Agotado, Nuevo, descuento)
    («Oferta» es la franja superior de la card: ver .card__ribbon)
    ========================================================================== */
 .badge {
@@ -586,15 +699,18 @@ button {
 
 
 /* ==========================================================================
-   6. CARD DE PRODUCTO · .card
+   7. CARD DE PRODUCTO · .card
    Una sola markup para grilla, carrusel y resultado del quiz:
 
    <article class="card [card--soldout]">
      <p class="card__ribbon card__ribbon--offer">Oferta</p>   ← sin oferta: <div class="card__ribbon"></div>
      <div class="card__media"><img …> [<span class="badge badge--soldout|new">…</span>]</div>
      <div class="card__body">
-       <p class="card__brand"> · <h3 class="card__name"> · <ul class="card__delivery">
-       <p class="card__old-price"> · <p class="card__price"> [badge--discount]
+       <p class="card__brand">…</p>
+       <h3 class="card__name">…</h3>
+       <ul class="card__delivery"><li>…Despacho</li><li>…Retiro</li></ul>
+       <p class="card__old-price">[<s>…</s>]</p>
+       <p class="card__price"><span>$…</span> [<span class="badge badge--discount">−30%</span>]</p>
        <button class="btn btn--primary btn--md card__cta">Agregar</button>
      </div>
    </article>
@@ -603,12 +719,13 @@ button {
    nombre largo, doble badge (Oferta + Nuevo), pack sin descuento.
    Reglas:
    1. Nombre: máx. 2 líneas con «…»; siempre reserva 2 líneas.
-   2. Precio normal tachado solo con descuento; su fila siempre existe.
-      Igual con «Oferta»: su franja de 28 px existe siempre (vacía si no hay
-      oferta, como en Figma, donde el texto está oculto).
+   2. Precio de lista: su fila (18) existe siempre, con o sin descuento.
+      «Oferta»: su franja (28) existe siempre (vacía si no hay oferta, como en
+      Figma, donde el texto está oculto).
    3. Agotado: imagen atenuada, badge «Agotado», botón deshabilitado «Sin stock».
    4. Imagen dentro de un área fija (248 × 176), sin deformarse.
    5. La card no define su ancho: lo define el contenedor (--card-width).
+   Todas las filas tienen alto fijo de Figma: la card suma 440 siempre.
    ========================================================================== */
 .card {
   position: relative;
@@ -631,7 +748,7 @@ button {
   }
 }
 
-/* Franja «Oferta»: reserva 28 px en todas las cards */
+/* Franja «Oferta» (28): reservada en todas las cards */
 .card__ribbon {
   flex: none;
   block-size: var(--card-ribbon-height);
@@ -650,12 +767,12 @@ button {
   text-align: center;
 }
 
-/* Regla 4: área fija; la imagen se ajusta sin deformarse */
+/* Imagen (184 = 8 + 176). Regla 4: área fija; la imagen se ajusta sin deformarse */
 .card__media {
   position: relative;
   flex: none;
   aspect-ratio: var(--card-media-ratio);
-  margin: var(--card-media-margin-top) var(--card-padding-x) 0;
+  margin: var(--card-media-padding-top) var(--card-padding-x) 0;
   overflow: hidden;
   border-radius: var(--card-media-radius);
   background-color: var(--card-media-bg);
@@ -667,21 +784,28 @@ button {
   object-fit: contain;
 }
 
-.card__media .badge {
+.card__media .badge--soldout {
   position: absolute;
-  inset-block-start: var(--card-badge-inset);
-  inset-inline-start: var(--card-badge-inset);
+  top: var(--badge-media-inset);
+  left: var(--badge-media-inset);
+}
+
+.card__media .badge--new {
+  position: absolute;
+  top: var(--badge-new-inset);
+  left: var(--badge-new-inset);
 }
 
 .card__body {
   display: flex;
   flex: 1;
   flex-direction: column;
-  gap: var(--card-gap);
-  padding: 0 var(--card-padding-x) var(--card-padding-bottom);
+  padding: var(--card-padding-top) var(--card-padding-x) var(--card-padding-bottom);
 }
 
+/* Marca (16) */
 .card__brand {
+  flex: none;
   margin: 0;
   color: var(--card-brand-color);
   font-family: var(--font-display);
@@ -692,15 +816,16 @@ button {
   text-transform: uppercase;
 }
 
-/* Regla 1: dos líneas máximo, con altura de dos líneas siempre reservada */
+/* Nombre (44 = 4 + 40). Regla 1: dos líneas máximo, alto de dos líneas siempre reservado */
 .card__name {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
+  flex: none;
   overflow: hidden;
-  min-height: calc(2 * var(--card-name-line));
-  margin: 0;
+  height: calc(2 * var(--card-name-line));
+  margin: var(--card-name-offset) 0 0;
   color: var(--card-name-color);
   font-family: var(--font-body);
   font-size: var(--card-name-font-size);
@@ -708,11 +833,14 @@ button {
   line-height: var(--card-name-line);
 }
 
+/* Despacho / retiro (34 = 10 + 16 + 8) */
 .card__delivery {
   display: flex;
+  flex: none;
   gap: var(--card-delivery-gap);
+  height: calc(var(--card-delivery-padding-top) + var(--card-delivery-line) + var(--card-delivery-padding-bottom));
   margin: 0;
-  padding: 0;
+  padding: var(--card-delivery-padding-top) 0 var(--card-delivery-padding-bottom);
   list-style: none;
   color: var(--card-delivery-color);
   font-size: var(--card-delivery-font-size);
@@ -722,7 +850,7 @@ button {
 .card__delivery li {
   display: inline-flex;
   align-items: center;
-  gap: var(--card-delivery-gap);
+  gap: var(--card-delivery-icon-gap);
 }
 
 .card__delivery img {
@@ -730,20 +858,25 @@ button {
   height: var(--icon-size-xs);
 }
 
-/* Regla 2: la fila existe siempre; vacía conserva su alto */
+/* Precio de lista (18). Regla 2: la fila existe siempre */
 .card__old-price {
-  min-height: var(--card-old-price-line);
+  flex: none;
+  height: var(--card-old-price-line);
   margin: 0;
   color: var(--card-old-price-color);
   font-size: var(--card-old-price-font-size);
   line-height: var(--card-old-price-line);
 }
 
+/* Fila de precio (46): precio a 2 px del borde superior, badge a 7 px */
 .card__price {
   display: flex;
-  align-items: center;
+  flex: none;
+  align-items: flex-start;
   gap: var(--card-price-gap);
+  height: var(--card-price-row-height);
   margin: 0;
+  padding-top: var(--card-price-offset);
   color: var(--card-price-color);
   font-family: var(--font-display);
   font-size: var(--card-price-font-size);
@@ -751,8 +884,13 @@ button {
   line-height: var(--card-price-line);
 }
 
-/* El botón queda siempre abajo y ocupa el ancho del contenido (248) */
+.card__price .badge--discount {
+  margin-top: calc(var(--card-price-badge-offset) - var(--card-price-offset));
+}
+
+/* Botón (40): siempre abajo y del ancho del contenido (248) */
 .card__cta {
+  flex: none;
   margin-top: auto;
 }
 

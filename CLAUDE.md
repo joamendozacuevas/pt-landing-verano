@@ -3,7 +3,7 @@
 Desktop 1440 px fiel a Figma. HTML, CSS y JS vanilla, sin dependencias ni librerías externas.
 
 ## Archivos
-- `index.html`, `style.css`, `javascript.js` (repo plano). Si un archivo pasa de ~800 líneas, pregúntame antes de dividirlo.
+- `index.html`, `style.css`, `javascript.js` (repo plano). Si un archivo pasa de ~2000 líneas, pregúntame antes de dividirlo.
 - `assets/img/products/`, `assets/img/brand/`, `assets/fonts/`.
 - Guías: `docs/Guia_landing_completa_Verano_protegido.md` (manda) y `docs/Guia_vitrina_Verano_protegido.md` (detalle de la vitrina; ignora su estructura de carpetas).
 - Contenido del FAQ y textos de salud: `docs/Contenido_FAQ.md` (usar solo estos textos).

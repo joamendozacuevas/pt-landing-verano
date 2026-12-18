@@ -3,7 +3,7 @@
 Archivo: `docs/Valores_Figma.md`. Fuente: panel de propiedades del archivo original «Prueba técnica Joaquín Mendoza», frame Desktop, el 18-12-2026. Cada valor se leyó en Figma; no hay estimaciones. Lo que no pude leer está en la sección «Pendiente».
 
 ## Fuentes
-- **Poppins**: pesos 500, 600 y 700 (títulos, botones, etiquetas, precios).
+- **Poppins**: pesos **400** (párrafo del hero), 500, 600 y 700 (títulos, botones, etiquetas, precios).
 - **Open Sans**: peso 400 (texto de párrafo, nombres de producto, FAQ).
 - Ambas están en Google Fonts. Descargarlas a `assets/fonts/` y cargarlas con `@font-face` (sin enlaces a terceros en tiempo de ejecución).
 
@@ -76,9 +76,43 @@ Archivo: `docs/Valores_Figma.md`. Fuente: panel de propiedades del archivo origi
 ## Footer
 - Alto 50. Sin más valores leídos.
 
+## Correcciones y datos añadidos (18-12-2026, 16:15)
+
+### Estructura vertical de la card (suma exacta 440)
+Dentro del borde de 1px (contenido de 280 × 438):
+| Bloque | Alto | Detalle |
+|---|---|---|
+| Etiqueta «Oferta» | 28 | siempre reservada |
+| Bloque de imagen | 184 | padding 8px 16px 0; imagen de 248 × 176 |
+| Padding superior del contenido | 12 | |
+| Marca | 16 | |
+| Nombre | 44 | texto con 4px arriba; 2 líneas de 20px = 40 |
+| Fila despacho/retiro | 34 | texto de 16px con 10px arriba y 8px abajo; separación de 90px entre «Despacho» y «Retiro» |
+| Precio lista | 18 | siempre reservado, con o sin descuento |
+| Fila precio + badge | 46 | precio (30px) a 2px del borde superior; badge a 7px |
+| Botón | 40 | |
+| Padding inferior | 16 | |
+Suma: 1 + 28 + 184 + 12 + 16 + 44 + 34 + 18 + 46 + 40 + 16 + 1 = 440. Padding horizontal del contenido: 16.
+
+### Badge «Agotado»
+- Va **dentro del área de imagen** (248 × 176), con `position: absolute; top: 8px; left: 8px`. El área de imagen debe ser `position: relative`.
+
+### Degradado `#F8DCC8 → #7F91E8`
+- Aparece en **dos lugares**: el banner interior del hero (4:93, radio 24) y la sección completa del quiz (4:802, 1440 × 649). Ángulo sin leer en ambos.
+
+### Fondos y paddings de sección
+| Sección | Fondo | Padding |
+|---|---|---|
+| Hero (exterior) | `#FFF9E6` | arriba 120, abajo 56 |
+| Vitrina | sin relleno (blanco de página) | arriba 56, abajo 72 |
+| Marcas | sin relleno | 48 / 48 / 60 / 48, gap 23 |
+| Banner Skin Analyzer («Virales») | `#FFF9E6` | 16 / 48 / 16 / 48, gap 10 |
+| Quiz | degradado (ver arriba) | por leer |
+| FAQ | `#FFF9E6` | arriba 80, abajo 80 |
+
 ## Pendiente (no pude leerlo)
 - Estados de la hoja de estados: hover, foco y deshabilitado de botones, tabs y acordeón; estilo del foco; opacidad de la imagen agotada.
-- Fondos de la página, de la vitrina, de las marcas, del banner Skin Analyzer y del FAQ; colores del footer.
+- Colores del footer y fondo de página (el de la vitrina y las marcas aparece sin relleno).
 - Tarjetas de marca (fondo, radio) y chips del quiz.
 - Texto de la barra de anuncio, del sello, del botón secundario del hero, de «Sin stock» y de «Ver más productos».
 - Ángulo del degradado del hero y del quiz.
