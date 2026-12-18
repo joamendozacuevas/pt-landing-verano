@@ -185,3 +185,18 @@ En las cards el botón dice «Agregar» (la Hoja de estados dice «Agregar al ca
 ### Pendiente de decidir (no está en Figma)
 - Qué tab contiene cada card. Lo único visible es que las 4 están en «Todos».
 - Qué hace «Ver más productos» y el carrusel, si ninguna tab tiene más de 4 cards.
+
+## Separaciones de la vitrina (leídas de Figma; se ignoran los recuadros magenta «Zona abierta», que son anotaciones y no van)
+
+Todo dentro de un contenedor de 1200px de ancho:
+
+| Tramo | Valor |
+|---|---|
+| Título → subtítulo | 8px (bloque de 70px = título 38 + 8 + subtítulo 24) |
+| Subtítulo → tabs | 40px |
+| Tabs (alto 44) | gap entre tabs 12px; fila centrada |
+| Tabs → grilla de cards | 32px |
+| Grilla | 4 columnas, gap de columnas 24px, gap de filas 24px (para las filas que se despliegan en «Ver más») |
+| Grilla → botón «Ver más productos» | 36px; botón centrado |
+
+Alturas de referencia: bloque título/subtítulo 70, fila de tabs 84 (40 + 44), grilla con su margen 472 (32 + 440), fila del botón 84 (36 + 48).

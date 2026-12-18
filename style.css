@@ -397,15 +397,15 @@
   --card-cta-soldout-fg: var(--color-gray-600);  /* «Sin stock» en la card agotada (la hoja da #8E9794 al primario deshabilitado) */
   --card-price-gap: 8px;
   /* ---------- 1.13 Vitrina y carrusel ---------------------------------- */
-  /* Separaciones verticales de la vitrina: no leídas. La sección mide 838 de alto
-     (guía): 56 + 72 de padding y 594 de bloques, así que reparten 116 px. */
-  --showcase-title-gap: initial;    /* TODO figma: título → subtítulo */
-  --showcase-header-gap: initial;   /* TODO figma: subtítulo → tabs */
-  --showcase-tabs-gap: initial;     /* TODO figma: tabs → cards */
-  --showcase-actions-gap: initial;  /* TODO figma: cards → «Ver más productos» */
-  --showcase-tabs-align: initial;   /* TODO figma: alineación horizontal de los tabs */
-  --showcase-actions-align: initial; /* TODO figma: alineación de «Ver más productos» */
-  --showcase-grid-row-gap: initial; /* TODO figma: separación entre filas al desplegar «Ver más» */
+  /* Separaciones de la vitrina (alto total 838 =
+     56 + título/subtítulo 70 + tabs 84 + grilla 472 + botón 84 + 72) */
+  --showcase-title-gap: 8px;        /* título 38 → subtítulo 24 */
+  --showcase-header-gap: 40px;      /* subtítulo → tabs */
+  --showcase-tabs-gap: 32px;        /* tabs → grilla de cards */
+  --showcase-actions-gap: 36px;     /* grilla → «Ver más productos» */
+  --showcase-tabs-align: center;    /* fila de tabs centrada */
+  --showcase-actions-align: center; /* botón centrado */
+  --showcase-grid-row-gap: 24px;    /* filas que se despliegan en «Ver más» */
   --showcase-columns: 4;
   /* Flechas y steps: no existen en Figma (forma tomada de cruzverde.cl, guía) */
   --carousel-arrow-size: initial;   /* TODO figma */
