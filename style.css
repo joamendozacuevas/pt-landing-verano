@@ -1,0 +1,550 @@
+/* ==========================================================================
+   Landing «Verano protegido» · Cruz Verde
+   style.css · Fase 1: tokens + átomos (botones, tabs, card de producto)
+
+   Convención para valores pendientes
+   - Un token sin valor exacto confirmado en Figma se declara `initial`.
+     En una custom property, `initial` es el «valor no válido garantizado»:
+     la propiedad que lo usa cae a su valor inicial o heredado. Así no se
+     inventa ningún valor y el pendiente queda a la vista.
+   - Cada pendiente lleva `TODO figma:`. Listado: grep -n "TODO figma" style.css
+   - «inferido»: hex exacto de un asset exportado de Figma, pero el rol
+     (p. ej. «texto del botón secundario») lo deduje yo. Confirmar.
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. TOKENS
+   ========================================================================== */
+:root {
+  /* ---------- 1.1 Color · primitivos ------------------------------------ */
+  /* TODO figma: renombrar con los nombres de las variables de Figma
+     (la guía indica que existen, p. ej. en el componente Toast). */
+
+  /* Fuente: inventario de la guía (sección 0) */
+  --color-blue-500: #2774D3;        /* barra de anuncio (Toast) */
+  --color-cream-50: #FFF9E6;        /* fondo del hero */
+  --color-peach-200: #F8DCC8;       /* quiz: inicio del degradado */
+  --color-periwinkle-400: #7F91E8;  /* quiz: fin del degradado */
+
+  /* Fuente: SVG exportados de Figma (assets/img) */
+  --color-green-600: #009739;       /* trazo de icon-chevron, icon-chevron-ver-mas, icon-despacho, icon-retiro, íconos del quiz */
+  --color-green-50: #E9F6F0;        /* fondo circular de los íconos de opción del quiz */
+  --color-logo-green: #009639;      /* logo-cruz-verde.svg */
+  --color-logo-yellow: #FFCD00;     /* logo-cruz-verde.svg */
+  --color-sun-500: #FDC602;         /* hero-sol, hero-sol-halo, icon-verano-protegido */
+  --color-sun-200: #FFE680;         /* hero-sol (segunda parada del degradado) */
+  --color-sun-ink: #4A3B00;         /* trazo de icon-sol e icon-verano-protegido */
+  --color-gray-500: #8E9794;        /* trazo de icon-siguiente */
+  --color-gray-400: #A9B2AF;        /* trazo de icon-volver */
+  --color-white: #FFFFFF;           /* icon-cerrar, icon-carro, destellos del hero */
+
+  /* ---------- 1.2 Color · semánticos ------------------------------------ */
+  --color-page-bg: initial;         /* TODO figma: fondo de página */
+  --color-text: initial;            /* TODO figma: texto principal */
+  --color-text-muted: initial;      /* TODO figma: texto secundario (bajadas, marca de la card) */
+  --color-border: initial;          /* TODO figma: borde neutro */
+  --color-announcement-bg: var(--color-blue-500);
+  --color-announcement-fg: var(--color-white);  /* inferido: icon-cerrar exportado en blanco. TODO figma: confirmar color del texto */
+  --color-hero-bg: var(--color-cream-50);
+  --gradient-quiz: initial;         /* TODO figma: ángulo y posiciones. Colores confirmados: --color-peach-200 → --color-periwinkle-400 */
+
+  /* ---------- 1.3 Tipografía -------------------------------------------- */
+  /* TODO figma: familias y pesos. No hay archivos en assets/fonts/. */
+  --font-family-base: initial;      /* TODO figma */
+  --font-family-display: initial;   /* TODO figma: títulos, si es otra familia */
+  --font-weight-regular: initial;   /* TODO figma */
+  --font-weight-medium: initial;    /* TODO figma */
+  --font-weight-bold: initial;      /* TODO figma */
+  /* Escala: TODO figma (tamaño / alto de línea de cada estilo de texto) */
+  --font-size-h1: initial;          /* TODO figma */
+  --font-size-h2: initial;          /* TODO figma */
+  --font-size-body: initial;        /* TODO figma */
+  --font-size-sm: initial;          /* TODO figma */
+  --font-size-xs: initial;          /* TODO figma */
+  --line-height-body: initial;      /* TODO figma */
+  --font-height-lg: initial;        /* TODO figma: variable `font/height/lg` (Toast) */
+
+  /* ---------- 1.4 Espaciado y layout ------------------------------------ */
+  --dimension-gap-lg: initial;      /* TODO figma: variable `dimension/gap/lg` (Toast) */
+  --layout-width: 1440px;           /* frame Desktop */
+  --container-width: 1200px;        /* contenedor interno de la vitrina */
+  --container-margin: 120px;        /* (1440 − 1200) / 2 */
+  --announcement-height: 40px;      /* Toast 1440×40 */
+  --hero-height: 616px;
+  --quiz-height: 649px;
+  --footer-height: 50px;            /* CV/Footer 1440×50 */
+  --showcase-padding-top: 56px;     /* vitrina */
+  --showcase-padding-bottom: 72px;  /* vitrina */
+  --grid-gap: initial;              /* TODO figma: gap entre cards (20 px es del sitio cruzverde.cl, no de Figma) */
+
+  /* ---------- 1.5 Íconos (tamaño del SVG exportado) --------------------- */
+  --icon-size-xs: 14px;             /* icon-despacho, icon-retiro */
+  --icon-size-sm: 16px;             /* icon-sol */
+  --icon-size-md: 18px;             /* icon-carro, icon-chevron-ver-mas, icon-siguiente, icon-volver */
+  --icon-size-lg: 20px;             /* icon-chevron */
+  --icon-size-xl: 24px;             /* icon-cerrar */
+  --icon-size-quiz: 44px;           /* icon-quiz-* */
+  --logo-width: 202px;              /* logo-cruz-verde.svg */
+  --logo-height: 28px;
+
+  /* ---------- 1.6 Radios y sombras -------------------------------------- */
+  --radius-sm: initial;             /* TODO figma */
+  --radius-md: initial;             /* TODO figma */
+  --radius-pill: initial;           /* TODO figma */
+  --shadow-card-hover: initial;     /* TODO figma: sombra de la card en hover */
+  --shadow-header-sticky: initial;  /* TODO figma: sombra del header compacto (fase 3) */
+
+  /* ---------- 1.7 Foco -------------------------------------------------- */
+  /* TODO figma: estilo de foco de la hoja de estados. Mientras tanto
+     `auto` = anillo de foco nativo del navegador (no es un valor inventado). */
+  --focus-ring-style: auto;
+  --focus-ring-width: initial;      /* TODO figma */
+  --focus-ring-color: initial;      /* TODO figma */
+  --focus-ring-offset: initial;     /* TODO figma */
+
+  /* ---------- 1.8 Movimiento (CLAUDE.md, criterios NN/g) ---------------- */
+  --motion-feedback: 100ms;         /* hover, foco, pressed */
+  --motion-enter: 250ms;
+  --motion-exit: 150ms;
+  --motion-carousel: 300ms;
+  --ease-out: cubic-bezier(0, 0, .2, 1);  /* entradas */
+  --ease-in: cubic-bezier(.4, 0, 1, 1);   /* salidas */
+
+  /* ---------- 1.9 Botones ----------------------------------------------- */
+  --btn-height: initial;            /* TODO figma */
+  --btn-padding-x: initial;         /* TODO figma */
+  --btn-gap: initial;               /* TODO figma: espacio texto–ícono */
+  --btn-radius: initial;            /* TODO figma */
+  --btn-border-width: initial;      /* TODO figma */
+  --btn-font-size: initial;         /* TODO figma */
+  --btn-font-weight: initial;       /* TODO figma */
+  --btn-icon-size: var(--icon-size-md);
+
+  --btn-primary-bg: initial;        /* TODO figma */
+  --btn-primary-fg: var(--color-white);  /* inferido: icon-carro («Agregar al carro») exportado en blanco. TODO figma: confirmar */
+  --btn-primary-border: initial;    /* TODO figma */
+  --btn-primary-bg-hover: initial;  /* TODO figma */
+  --btn-primary-fg-hover: initial;  /* TODO figma */
+  --btn-primary-border-hover: initial; /* TODO figma */
+
+  --btn-secondary-bg: initial;      /* TODO figma */
+  --btn-secondary-fg: var(--color-green-600);  /* inferido: chevron de «Ver más productos». TODO figma: confirmar color del texto */
+  --btn-secondary-border: initial;  /* TODO figma */
+  --btn-secondary-bg-hover: initial;     /* TODO figma */
+  --btn-secondary-fg-hover: initial;     /* TODO figma */
+  --btn-secondary-border-hover: initial; /* TODO figma */
+
+  --btn-disabled-bg: initial;       /* TODO figma */
+  --btn-disabled-fg: var(--color-gray-500);  /* inferido: icon-siguiente (botón «Siguiente» deshabilitado del quiz). TODO figma: confirmar */
+  --btn-disabled-border: initial;   /* TODO figma */
+
+  /* ---------- 1.10 Tabs ------------------------------------------------- */
+  --tabs-gap: initial;              /* TODO figma: espacio entre tabs */
+  --tab-height: initial;            /* TODO figma */
+  --tab-padding-x: initial;         /* TODO figma */
+  --tab-gap: initial;               /* TODO figma: espacio texto–chip */
+  --tab-radius: initial;            /* TODO figma */
+  --tab-border-width: initial;      /* TODO figma */
+  --tab-font-size: initial;         /* TODO figma */
+  --tab-font-weight: initial;       /* TODO figma */
+  --tab-bg: initial;                /* TODO figma */
+  --tab-fg: initial;                /* TODO figma */
+  --tab-border: initial;            /* TODO figma */
+  --tab-bg-hover: initial;          /* TODO figma */
+  --tab-fg-hover: initial;          /* TODO figma */
+  --tab-border-hover: initial;      /* TODO figma */
+  --tab-bg-active: initial;         /* TODO figma */
+  --tab-fg-active: initial;         /* TODO figma */
+  --tab-border-active: initial;     /* TODO figma */
+  --tab-count-min-width: initial;   /* TODO figma: chip de conteo */
+  --tab-count-padding-x: initial;   /* TODO figma */
+  --tab-count-radius: initial;      /* TODO figma */
+  --tab-count-font-size: initial;   /* TODO figma */
+  --tab-count-bg: initial;          /* TODO figma */
+  --tab-count-fg: initial;          /* TODO figma */
+  --tab-count-bg-active: initial;   /* TODO figma */
+  --tab-count-fg-active: initial;   /* TODO figma */
+
+  /* ---------- 1.11 Badges (Oferta, Nuevo, Agotado, descuento) ----------- */
+  --badge-padding-x: initial;       /* TODO figma */
+  --badge-padding-y: initial;       /* TODO figma */
+  --badge-radius: initial;          /* TODO figma */
+  --badge-font-size: initial;       /* TODO figma */
+  --badge-font-weight: initial;     /* TODO figma */
+  --badge-offer-bg: initial;        /* TODO figma: «Oferta» */
+  --badge-offer-fg: initial;        /* TODO figma */
+  --badge-new-bg: initial;          /* TODO figma: «Nuevo» */
+  --badge-new-fg: initial;          /* TODO figma */
+  --badge-soldout-bg: initial;      /* TODO figma: «Agotado» */
+  --badge-soldout-fg: initial;      /* TODO figma */
+  --badge-discount-bg: initial;     /* TODO figma: «−30%» */
+  --badge-discount-fg: initial;     /* TODO figma */
+
+  /* ---------- 1.12 Card de producto ------------------------------------- */
+  --card-padding: initial;          /* TODO figma */
+  --card-gap: initial;              /* TODO figma: espacio vertical entre bloques */
+  --card-radius: initial;           /* TODO figma */
+  --card-bg: initial;               /* TODO figma */
+  --card-border-width: initial;     /* TODO figma */
+  --card-border: initial;           /* TODO figma */
+  --card-border-hover: initial;     /* TODO figma: «borde verde» de la hoja (¿--color-green-600?) */
+  --card-shadow-hover: var(--shadow-card-hover);
+  --card-media-ratio: initial;      /* TODO figma: proporción del área fija de imagen */
+  --card-media-bg: initial;         /* TODO figma */
+  --card-badge-inset: initial;      /* TODO figma: posición del badge sobre la imagen */
+  --card-soldout-img-opacity: initial; /* TODO figma: opacidad de la imagen agotada */
+  --card-brand-font-size: initial;  /* TODO figma */
+  --card-brand-color: initial;      /* TODO figma */
+  --card-name-font-size: initial;   /* TODO figma */
+  --card-name-line-height: initial; /* TODO figma */
+  --card-name-color: initial;       /* TODO figma */
+  --card-delivery-gap: initial;     /* TODO figma */
+  --card-delivery-font-size: initial; /* TODO figma */
+  --card-delivery-color: initial;   /* TODO figma */
+  --card-old-price-font-size: initial; /* TODO figma */
+  --card-old-price-color: initial;  /* TODO figma */
+  --card-price-font-size: initial;  /* TODO figma */
+  --card-price-color: initial;      /* TODO figma */
+  --card-price-gap: initial;        /* TODO figma: espacio precio–badge de descuento */
+  --card-price-soldout-color: initial; /* TODO figma: precio en gris cuando está agotado */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-feedback: 0ms;
+    --motion-enter: 0ms;
+    --motion-exit: 0ms;
+    --motion-carousel: 0ms;
+  }
+}
+
+
+/* ==========================================================================
+   2. BASE
+   ========================================================================== */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: var(--color-page-bg);
+  color: var(--color-text);
+  font-family: var(--font-family-base);
+  font-size: var(--font-size-body);
+  line-height: var(--line-height-body);
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button {
+  font: inherit;
+}
+
+/* Texto solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Foco visible en todo lo interactivo; aparece al instante (sin transición) */
+:focus-visible {
+  outline: var(--focus-ring-width) var(--focus-ring-style) var(--focus-ring-color);
+  outline-offset: var(--focus-ring-offset);
+}
+
+
+/* ==========================================================================
+   3. BOTONES · .btn--primary / .btn--secondary
+   Estados de la hoja: default, hover, foco, deshabilitado.
+   - Hover solo con @media (hover: hover).
+   - Deshabilitado con el atributo `disabled` real, no con una clase.
+   - Transición solo de color, border-color y box-shadow (CLAUDE.md);
+     el fondo cambia sin transición.
+   ========================================================================== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--btn-gap);
+  min-height: var(--btn-height);
+  padding-inline: var(--btn-padding-x);
+  border: var(--btn-border-width) solid transparent;
+  border-radius: var(--btn-radius);
+  font-size: var(--btn-font-size);
+  font-weight: var(--btn-font-weight);
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    color var(--motion-feedback) var(--ease-out),
+    border-color var(--motion-feedback) var(--ease-out),
+    box-shadow var(--motion-feedback) var(--ease-out);
+}
+
+.btn__icon {
+  flex: none;
+  width: var(--btn-icon-size);
+  height: var(--btn-icon-size);
+}
+
+.btn--primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+  border-color: var(--btn-primary-border);
+}
+
+.btn--secondary {
+  background-color: var(--btn-secondary-bg);
+  color: var(--btn-secondary-fg);
+  border-color: var(--btn-secondary-border);
+}
+
+@media (hover: hover) {
+  .btn--primary:hover:not(:disabled) {
+    background-color: var(--btn-primary-bg-hover);
+    color: var(--btn-primary-fg-hover);
+    border-color: var(--btn-primary-border-hover);
+  }
+
+  .btn--secondary:hover:not(:disabled) {
+    background-color: var(--btn-secondary-bg-hover);
+    color: var(--btn-secondary-fg-hover);
+    border-color: var(--btn-secondary-border-hover);
+  }
+}
+
+.btn:disabled {
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-fg);
+  border-color: var(--btn-disabled-border);
+  cursor: not-allowed;
+}
+
+
+/* ==========================================================================
+   4. TABS · .tab con chip de conteo
+   Estados de la hoja: default, hover, activa, foco.
+   Activa = aria-selected="true" (patrón WAI-ARIA; teclado en fase 2).
+   ========================================================================== */
+.tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--tabs-gap);
+}
+
+.tab {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--tab-gap);
+  min-height: var(--tab-height);
+  padding-inline: var(--tab-padding-x);
+  border: var(--tab-border-width) solid var(--tab-border);
+  border-radius: var(--tab-radius);
+  background-color: var(--tab-bg);
+  color: var(--tab-fg);
+  font-size: var(--tab-font-size);
+  font-weight: var(--tab-font-weight);
+  cursor: pointer;
+  transition:
+    color var(--motion-feedback) var(--ease-out),
+    border-color var(--motion-feedback) var(--ease-out),
+    box-shadow var(--motion-feedback) var(--ease-out);
+}
+
+.tab__count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tab-count-min-width);
+  padding-inline: var(--tab-count-padding-x);
+  border-radius: var(--tab-count-radius);
+  background-color: var(--tab-count-bg);
+  color: var(--tab-count-fg);
+  font-size: var(--tab-count-font-size);
+  transition: color var(--motion-feedback) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .tab:hover:not([aria-selected="true"]) {
+    background-color: var(--tab-bg-hover);
+    color: var(--tab-fg-hover);
+    border-color: var(--tab-border-hover);
+  }
+}
+
+.tab[aria-selected="true"] {
+  background-color: var(--tab-bg-active);
+  color: var(--tab-fg-active);
+  border-color: var(--tab-border-active);
+}
+
+.tab[aria-selected="true"] .tab__count {
+  background-color: var(--tab-count-bg-active);
+  color: var(--tab-count-fg-active);
+}
+
+
+/* ==========================================================================
+   5. BADGES · Oferta, Nuevo, Agotado, descuento
+   ========================================================================== */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: var(--badge-padding-y) var(--badge-padding-x);
+  border-radius: var(--badge-radius);
+  font-size: var(--badge-font-size);
+  font-weight: var(--badge-font-weight);
+}
+
+.badge--offer    { background-color: var(--badge-offer-bg);    color: var(--badge-offer-fg); }
+.badge--new      { background-color: var(--badge-new-bg);      color: var(--badge-new-fg); }
+.badge--soldout  { background-color: var(--badge-soldout-bg);  color: var(--badge-soldout-fg); }
+.badge--discount { background-color: var(--badge-discount-bg); color: var(--badge-discount-fg); }
+
+
+/* ==========================================================================
+   6. CARD DE PRODUCTO · .card
+   Una sola markup para grilla, carrusel y resultado del quiz.
+   Variantes de la hoja: con descuento (+ hover), sin descuento, agotado,
+   nombre largo, doble badge (Oferta + Nuevo), pack sin descuento.
+   Reglas:
+   1. Nombre: máx. 2 líneas con «…»; siempre reserva 2 líneas.
+   2. Precio normal tachado solo con descuento; su fila siempre existe
+      y conserva la altura, para alinear la grilla.
+   3. Agotado: imagen atenuada, badge «Agotado», botón deshabilitado «Sin stock».
+   4. Imagen dentro de un área fija, sin deformarse.
+   5. La card no define su ancho: lo define el contenedor.
+   ========================================================================== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--card-gap);
+  height: 100%;
+  padding: var(--card-padding);
+  border: var(--card-border-width) solid var(--card-border);
+  border-radius: var(--card-radius);
+  background-color: var(--card-bg);
+  transition:
+    border-color var(--motion-feedback) var(--ease-out),
+    box-shadow var(--motion-feedback) var(--ease-out);
+}
+
+@media (hover: hover) {
+  .card:hover {
+    border-color: var(--card-border-hover);
+    box-shadow: var(--card-shadow-hover);
+  }
+}
+
+/* Regla 4: área fija; la imagen se ajusta sin deformarse */
+.card__media {
+  position: relative;
+  aspect-ratio: var(--card-media-ratio);
+  background-color: var(--card-media-bg);
+}
+
+.card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Badge sobre la imagen («Nuevo» / «Agotado») */
+.card__media .badge {
+  position: absolute;
+  inset-block-start: var(--card-badge-inset);
+  inset-inline-start: var(--card-badge-inset);
+}
+
+.card__ribbon {
+  align-self: flex-start;
+  margin: 0;
+}
+
+.card__brand {
+  margin: 0;
+  color: var(--card-brand-color);
+  font-size: var(--card-brand-font-size);
+}
+
+/* Regla 1: dos líneas máximo, con altura de dos líneas siempre reservada */
+.card__name {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  min-height: 2lh;
+  margin: 0;
+  color: var(--card-name-color);
+  font-size: var(--card-name-font-size);
+  line-height: var(--card-name-line-height);
+}
+
+.card__delivery {
+  display: flex;
+  gap: var(--card-delivery-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--card-delivery-color);
+  font-size: var(--card-delivery-font-size);
+}
+
+.card__delivery li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--card-delivery-gap);
+}
+
+.card__delivery img {
+  width: var(--icon-size-xs);
+  height: var(--icon-size-xs);
+}
+
+/* Regla 2: la fila existe siempre; vacía conserva una línea de alto */
+.card__old-price {
+  min-height: 1lh;
+  margin: 0;
+  color: var(--card-old-price-color);
+  font-size: var(--card-old-price-font-size);
+}
+
+.card__price {
+  display: flex;
+  align-items: center;
+  gap: var(--card-price-gap);
+  margin: 0;
+  color: var(--card-price-color);
+  font-size: var(--card-price-font-size);
+  font-weight: var(--font-weight-bold);
+}
+
+/* El botón queda siempre abajo, alineado entre cards */
+.card__cta {
+  margin-top: auto;
+}
+
+/* Regla 3: agotado */
+.card--soldout .card__media img {
+  opacity: var(--card-soldout-img-opacity);
+}
+
+.card--soldout .card__price {
+  color: var(--card-price-soldout-color);
+}
