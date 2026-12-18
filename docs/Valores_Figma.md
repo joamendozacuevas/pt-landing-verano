@@ -1,0 +1,86 @@
+# Valores leídos de Figma · Landing «Verano protegido»
+
+Archivo: `docs/Valores_Figma.md`. Fuente: panel de propiedades del archivo original «Prueba técnica Joaquín Mendoza», frame Desktop, el 18-12-2026. Cada valor se leyó en Figma; no hay estimaciones. Lo que no pude leer está en la sección «Pendiente».
+
+## Fuentes
+- **Poppins**: pesos 500, 600 y 700 (títulos, botones, etiquetas, precios).
+- **Open Sans**: peso 400 (texto de párrafo, nombres de producto, FAQ).
+- Ambas están en Google Fonts. Descargarlas a `assets/fonts/` y cargarlas con `@font-face` (sin enlaces a terceros en tiempo de ejecución).
+
+## Medidas generales
+- Ancho 1440; contenedor de contenido 1200 con márgenes de 120.
+- Barra de anuncio: alto 40.
+- Header: alto 91, padding horizontal 64.
+
+## Barra de anuncio (`Toast`, 5:2830)
+- Fondo `#2774D3`. Sombra `0 4px 8px #000000 4%`.
+- Padding y gap usan variables de Figma (`dimension/padding/sm`, `font/height/lg`, `dimension/gap/lg`) cuyo valor no pude leer.
+
+## Header (9:7533)
+- Fondo `#FFFFFF` (`color/surface/normal`). Sombra `0 2px 6px #000000 4%`.
+- Link de menú: Poppins 500, 14px, interlineado 100%, `#4B5652`.
+- Texto del tag «Verano protegido»: Poppins 600, 16px, interlineado 100%, `#00594D`.
+
+## Hero
+- Contenedor exterior (4:90): fondo `#FFF9E6`, padding superior 120 e inferior 56.
+- Banner interior (4:93): 1200 × 440, radio 24, degradado lineal con `#F8DCC8` y `#7F91E8` (Figma lista las paradas como `#F8DCC8, #7F91E8, #7F91E8, #F8DCC8`; ángulo sin leer).
+- Badge «Temporada de verano» (4:142): píldora, radio 999, padding 6 / 14 / 6 / 10, gap 8, fondo `#FDC602`. Texto Poppins 600, 13px, interlineado 18px, `#4A3B00`.
+- H1 (4:155): Poppins 700, 48px, interlineado 56px, espaciado -0,48px, `#FFFFFF`.
+- Párrafo (4:158): Poppins 400, 18px, interlineado 28px, `#FFFFFF`.
+- Botón primario (4:160): alto 48, radio 8, padding horizontal 28, gap 8, fondo `#FFFFFF`. Texto Poppins 600, 16px, interlineado 100%, `#009739`.
+- Botón secundario (4:162): alto 48, radio 8, borde 1px `#FFFFFF`, padding horizontal 28, gap 8, sin relleno.
+- Nota de validez (4:166): Open Sans 400, 12px, interlineado 16px, `#FFFFFF`.
+- Sello «Hasta 30% DCTO» (4:134): círculo de 124 × 124 (radio 62), fondo `#FF2E2E`, borde 4px `#FFFFFF`, rotación 8°, sombra `0 8px 20px #03363A 25%`. Los 140 px del inventario son el recuadro rotado.
+
+## Vitrina
+- Título (9:7673): Poppins 700, 30px, interlineado 38px, centrado, `#102B26`.
+- Subtítulo (9:7675): Open Sans 400, 16px, interlineado 24px, centrado, `#4B5652`.
+
+### Tabs (alto 44, radio 999, borde 1px, padding horizontal 20, gap 8)
+| Estado | Fondo | Borde | Texto | Contador |
+|---|---|---|---|---|
+| Activo | `#00594D` | `#00594D` | `#FFFFFF` | fondo `#FFFFFF` al 20% |
+| Inactivo | `#FFFFFF` | `#C9D1CE` | `#4B5652` | fondo `#EEF2F0` |
+- Texto del tab: Poppins 500, 15px, interlineado 100%.
+- Contador: mínimo 24 × 20, radio 10, padding horizontal 6.
+
+### Card (282 × 440)
+- Fondo `#FFFFFF`, borde 1px `#E1E6E4`, radio 12, sombra `0 2px 10px #102B26 7%`.
+- Contenido de 280 de ancho dentro del borde.
+- Etiqueta «Oferta»: alto 28, fondo `#78D64B`. Texto Poppins 700, 13px, interlineado 28px, centrado, `#0B4D1E`.
+- Área de imagen: 248 × 176 (proporción 31:22), radio 10, fondo `#FFFFFF`, 8px de margen superior y 16px a los lados.
+- Badge «Agotado»: radio 6, padding 3 / 8, fondo `#4B5652`. Texto Poppins 600, 11px, interlineado 16px, `#FFFFFF`.
+- Marca: Poppins 600, 11px, interlineado 16px, espaciado 0,66px, mayúsculas, `#7A8580`.
+- Nombre: Open Sans 400, 14px, interlineado 20px, `#1C2B28`.
+- «Despacho» y «Retiro»: Open Sans 400, 12px, interlineado 16px, `#4B5652`; íconos `#009739`.
+- Precio lista: Open Sans 400, 13px, interlineado 18px, tachado, `#8E9794`.
+- Precio: Poppins 700, 22px, interlineado 30px, `#00594D`.
+- Badge de descuento: radio 6, padding 1 / 7, fondo `#E4002B`. Texto Poppins 700, 12px, interlineado 18px, `#FFFFFF`.
+- Botón «Agregar»: 248 × 40, radio 8, gap 8, fondo `#009739`. Texto Poppins 600, 15px, interlineado 100%, `#FFFFFF`.
+- **Card agotada**: precio `#8E9794`, badge de descuento `#B8C0BD`, botón «Sin stock» con fondo `#E6EAE8` (248 × 40, radio 8).
+- Botón «Ver más productos» (9:8015): 230 × 48, radio 8, borde 1px `#009739`, fondo `#FFFFFF`, padding horizontal 28, gap 8.
+
+## Quiz
+- «Test de 1 minuto»: Poppins 600, 13px, interlineado 18px, espaciado 1,04px, mayúsculas, `#FDC602`.
+- Título: Poppins 700, 38px, interlineado 46px, `#FFFFFF`.
+- Párrafo: Open Sans 400, 17px, interlineado 27px, `#FFFFFF`.
+- Tarjeta de preguntas (4:857): fondo `#FFFFFF`, radio 20, padding 40, sombra `0 24px 48px #000000 22%`.
+- Opción (4:866): radio 14, borde 1px `#C9D1CE`, padding 18, gap 14, fondo `#FFFFFF`. Título Poppins 600, 16px, interlineado 22px, `#1C2B28`.
+
+## FAQ
+- Título: Poppins 700, 30px, interlineado 38px, centrado, `#063B34`.
+- Cabecera de pregunta: alto 64, padding horizontal 24, contenido con `space-between`.
+- Pregunta: Poppins 600, 16px, interlineado 100%, `#1C2B28`.
+- Respuesta: Open Sans 400, 15px, interlineado 24px, `#4B5652`.
+
+## Footer
+- Alto 50. Sin más valores leídos.
+
+## Pendiente (no pude leerlo)
+- Estados de la hoja de estados: hover, foco y deshabilitado de botones, tabs y acordeón; estilo del foco; opacidad de la imagen agotada.
+- Fondos de la página, de la vitrina, de las marcas, del banner Skin Analyzer y del FAQ; colores del footer.
+- Tarjetas de marca (fondo, radio) y chips del quiz.
+- Texto de la barra de anuncio, del sello, del botón secundario del hero, de «Sin stock» y de «Ver más productos».
+- Ángulo del degradado del hero y del quiz.
+- Valores de las variables `dimension/*` y `font/height/lg`.
+- Colores de «Volver» y «Siguiente» del quiz en cada estado.

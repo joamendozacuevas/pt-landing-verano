@@ -17,8 +17,10 @@ Los textos están redactados con palabras propias, no copiados de las fuentes.
 ---
 
 ## P1 · ¿Qué FPS necesito?
-- Estado: **YA EXISTE EN FIGMA. No modificar.**
-- Respuesta: copiar exacta del acordeón abierto en Figma.
+- Estado: **tomada de Figma (nodo 4:951).**
+- Respuesta:
+
+Usa al menos FPS 30 todos los días. Si vas a estar al aire libre o tienes la piel clara, elige FPS 50 o más. Revisa también que el envase indique protección UVA.
 
 ## P2 · ¿Cada cuánto tengo que volver a aplicarlo?
 - Estado: BORRADOR (fuente: blog Cruz Verde)

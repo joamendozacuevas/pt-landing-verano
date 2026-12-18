@@ -22,7 +22,7 @@ Desktop 1440 px fiel a Figma. HTML, CSS y JS vanilla, sin dependencias ni librer
 - Solo en zonas abiertas y feedback de interacción.
 - Feedback simple (hover, foco, pressed): 100 ms. Entrada: 250 ms. Salida: 150 ms. Carrusel: 300 ms.
 - Entrada con `cubic-bezier(0, 0, .2, 1)`; salida con `cubic-bezier(.4, 0, 1, 1)`. Nunca lineal.
-- Animar solo `opacity`, `transform`, `color`, `border-color`, `box-shadow`. Única excepción: `grid-template-rows` en paneles que se despliegan (Ver más, FAQ).
+- Animar solo `opacity`, `transform`, `color`,  `background-color` `border-color`, `box-shadow`. Única excepción: `grid-template-rows` en paneles que se despliegan (Ver más, FAQ).
 - Respetar `prefers-reduced-motion`. Sin parallax, scroll-jacking ni auto-avance de carruseles.
 
 ## Accesibilidad y calidad
