@@ -9,7 +9,54 @@
   <script src="javascript.js" defer></script>
 </head>
 <body>
-  <main id="contenido">
+  <a class="skip-link btn btn--secondary" href="#contenido">Ir al contenido</a>
+
+  <!-- ================================================================
+       BARRA DE ANUNCIO (Toast 5:2830)
+       Texto: inventario de Figma (guía, sección 0). Se cierra con la X;
+       el cierre no se guarda entre visitas.
+       ================================================================ -->
+  <div class="announcement" id="announcement" role="region" aria-label="Aviso de despacho">
+    <p class="announcement__text"><span class="announcement__emoji" aria-hidden="true">🛵</span> Entregamos en 2 horas si compras hasta las 17:00 horas - Envío gratis en compras por sobre $45.000</p>
+    <button class="announcement__close" type="button" aria-label="Cerrar aviso">
+      <img src="assets/img/icon-cerrar.svg" alt="" width="24" height="24">
+    </button>
+  </div>
+
+  <!-- ================================================================
+       HEADER (CV/Header 9:7533)
+       Inicial: en el flujo, alto 91. Compacto: fijo arriba, alto 56,
+       con sombra y scroll-spy. El contenedor reserva los 91 px para
+       que la página no salte al fijarse.
+       Menú: textos del inventario de Figma (guía, sección 0).
+       ================================================================ -->
+  <div class="site-header-slot">
+    <header class="site-header" id="site-header">
+      <div class="site-header__row">
+        <div class="site-header__brand">
+          <img class="site-header__logo" src="assets/img/logo-cruz-verde.svg" alt="Cruz Verde" width="202" height="28">
+          <p class="site-header__tag">
+            <img src="assets/img/icon-verano-protegido.svg" alt="" width="32" height="32">
+            Verano protegido
+          </p>
+        </div>
+        <nav class="site-nav" aria-label="Principal">
+          <ul class="site-nav__list">
+            <li><a class="site-nav__link" href="#">Productos</a></li>              <!-- TODO: sección «Marcas» (fase 5) -->
+            <li><a class="site-nav__link" href="#mas-vendidos">Más vendidos</a></li>
+            <li><a class="site-nav__link" href="#">Encuentra tu protector</a></li> <!-- TODO: sección «Quiz» (fase 6) -->
+            <li><a class="site-nav__link" href="#">Preguntas frecuentes</a></li>   <!-- TODO: sección «FAQ» (fase 7) -->
+          </ul>
+        </nav>
+      </div>
+    </header>
+  </div>
+
+  <!-- Centinela: cuando sale de la pantalla por arriba, el header se compacta.
+       Fase 4: moverlo al final del hero («al pasar el hero», hoja de estados). -->
+  <div class="header-sentinel" id="header-sentinel" aria-hidden="true"></div>
+
+  <main id="contenido" tabindex="-1">
 
     <!-- ================================================================
          VITRINA «Protección para cada necesidad»

@@ -2,7 +2,7 @@
    Landing «Verano protegido» · Cruz Verde · style.css
 
    ÍNDICE
-   0. Fuentes ........................ @font-face (Poppins 400–700, Open Sans 400)
+   0. Fuentes ........................ @font-face (Poppins 400–700, Open Sans 400 y 600)
    1. Tokens (:root)
       1.1  Color · primitivos
       1.2  Color · semánticos y degradados
@@ -17,6 +17,7 @@
       1.11 Badges
       1.12 Card de producto
       1.13 Vitrina y carrusel
+      1.14 Barra de anuncio y header
    2. Base ........................... reset, body, .sr-only, foco
    3. Secciones ...................... fondos y paddings de cada sección
    4. Botón .......................... .btn
@@ -24,6 +25,7 @@
    6. Badge .......................... .badge
    7. Card de producto ............... .card
    8. Vitrina ........................ .showcase, .carousel, «Ver más»
+   9. Barra de anuncio y header ...... .skip-link, .announcement, .site-header, .site-nav
 
    Fuente de valores: docs/Valores_Figma.md (leído en Figma el 18-12-2026)
    y los SVG exportados de Figma (assets/img).
@@ -81,6 +83,14 @@
   src: url("assets/fonts/open-sans-400.woff2") format("woff2");
 }
 
+@font-face {
+  font-family: "Open Sans";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("assets/fonts/open-sans-600.woff2") format("woff2");
+}
+
 
 /* ==========================================================================
    1. TOKENS
@@ -132,11 +142,13 @@
   --color-heading: var(--color-ink-900);
   --color-border: var(--color-gray-300);
   --color-surface: var(--color-white);     /* color/surface/normal */
+  --color-text-inverse: var(--color-white);  /* color/text/inverse */
+  --color-icon-inverse: var(--color-white);  /* color/icon/inverse */
   --color-primary: var(--color-green-500);
   --color-primary-hover: var(--color-green-700);
   --color-primary-soft: var(--color-green-50);   /* fondo de hover de tabs y botón secundario */
   --color-announcement-bg: var(--color-blue-500);
-  --color-announcement-fg: initial; /* TODO figma: texto de la barra de anuncio (icon-cerrar viene en blanco) */
+  --color-announcement-fg: var(--color-text-inverse);
   /* Mismo degradado en el banner del hero (4:93) y en la sección del quiz (4:802).
      Paradas listadas por Figma: #F8DCC8, #7F91E8, #7F91E8, #F8DCC8. */
   --gradient-hero: initial;         /* TODO figma: ángulo y posiciones de las paradas */
@@ -156,11 +168,11 @@
   --text-h2-size: 30px;     --text-h2-line: 38px;   /* vitrina, FAQ */
   --text-body-size: 16px;   --text-body-line: 24px; /* subtítulo de la vitrina */
   --text-small-size: 12px;  --text-small-line: 16px; /* nota del hero, despacho/retiro */
-  --font-height-lg: initial;        /* TODO figma: variable `font/height/lg` (Toast) */
+  --font-height-lg: 48px;           /* variable `font/height/lg`: deducido de la geometría del frame (padding izquierdo y derecho del Toast) */
 
   /* ---------- 1.4 Layout y secciones ------------------------------------ */
-  --dimension-gap-lg: initial;      /* TODO figma: variable `dimension/gap/lg` (Toast) */
-  --dimension-padding-sm: initial;  /* TODO figma: variable `dimension/padding/sm` (Toast) */
+  --dimension-gap-lg: 16px;         /* variable `dimension/gap/lg`: deducido de la geometría del frame (texto → X del Toast) */
+  --dimension-padding-sm: 8px;      /* variable `dimension/padding/sm`: deducido de la geometría del frame (40 = 8 + 24 + 8) */
   --layout-width: 1440px;
   --container-width: 1200px;
   --container-margin: 120px;
@@ -217,7 +229,7 @@
   --radius-md: 8px;                 /* botones */
   --radius-lg: 12px;                /* card */
   --radius-pill: 999px;             /* tabs, badge del hero */
-  --shadow-announcement: 0 4px 8px rgb(0 0 0 / 4%);
+  --shadow-announcement: var(--shadow-header);    /* «la misma del header» (shadow/base) */
   --shadow-header: 0 2px 6px rgb(0 0 0 / 4%);      /* variable shadow/base */
   --shadow-header-sticky: 0 6px 16px rgb(16 43 38 / 12%);  /* #102B26 al 12% */
   --shadow-card: 0 2px 10px rgb(16 43 38 / 7%);   /* #102B26 al 7% */
@@ -419,6 +431,39 @@
   --carousel-step-color: initial;   /* TODO figma */
   --carousel-step-active-color: initial; /* TODO figma */
   --carousel-filter-shift: 8px;     /* entrada al filtrar: desplazamiento (guía, criterio NN/g) */
+
+  /* ---------- 1.14 Barra de anuncio y header ---------------------------- */
+  /* Barra de anuncio (Toast): 1440 × 40; texto de 1304 centrado + gap 16 + X de 24 */
+  --announcement-padding-y: var(--dimension-padding-sm);  /* 8 */
+  --announcement-padding-x: var(--font-height-lg);        /* 48 */
+  --announcement-gap: var(--dimension-gap-lg);            /* 16 */
+  --announcement-font-family: var(--font-body);           /* Open Sans */
+  --announcement-font-size: 16px;
+  --announcement-font-weight: var(--font-weight-semibold);
+  --announcement-line: 22px;
+  --announcement-close-size: 24px;  /* caja de la X; el trazo de 12 × 12 ya viene en icon-cerrar.svg */
+
+  /* Header: inicial 91 / padding 64 (en el flujo); compacto 56 / padding 24 (fijo) */
+  --header-bg: var(--color-surface);       /* color/surface/normal */
+  --header-row-max-width: 1300px;   /* fila interior */
+  --header-row-border-width: 6px;   /* borde superior de la fila */
+  --header-row-border-color: transparent; /* TODO figma: color del borde superior de 6 px (no leído); transparente para no inventarlo */
+  --header-row-padding-y: 13px;     /* deducido: 91 − 6 − 59 = 26 → 13 + 13 */
+  --header-sticky-row-border-width: 0; /* TODO figma: borde de la fila en el compacto (no leído); sin borde para que quepa en 56 */
+  --header-sticky-row-padding-y: 0; /* TODO figma: padding de la fila en el compacto (no leído) */
+  --header-brand-gap: 8px;          /* logo → «Verano protegido» */
+  --header-tag-gap: initial;        /* TODO figma: ícono → texto del tag */
+  --header-tag-icon-size: 32px;     /* icon-verano-protegido.svg */
+  --header-tag-font-size: 16px;
+  --header-tag-color: var(--color-teal-700);
+  --nav-gap: 36px;
+  --nav-font-size: 14px;
+  --nav-color: var(--color-gray-700);
+  /* Ítem activo (compacto): «subrayado verde» de la hoja de estados */
+  --nav-active-color: initial;      /* TODO figma: color del subrayado */
+  --nav-active-thickness: initial;  /* TODO figma: grosor del subrayado */
+  --nav-active-offset: initial;     /* TODO figma: distancia texto → subrayado */
+  --z-header: 10;                   /* sobre el contenido al fijarse (no es un valor visual) */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1142,4 +1187,187 @@ button {
 
 .showcase__more-btn[aria-expanded="true"] .showcase__more-icon {
   transform: rotate(180deg);
+}
+
+
+/* ==========================================================================
+   9. BARRA DE ANUNCIO Y HEADER
+   - Barra (Toast): se cierra con la X (fade de salida 150 ms y se quita).
+     CLAUDE.md solo permite animar el alto en «Ver más» y el FAQ, así que no
+     se colapsa animando; el cierre no se recuerda entre visitas.
+   - Header inicial: en el flujo (alto 91, padding 64). Al pasar el
+     centinela se fija arriba, compacto (alto 56, padding 24, sombra) y entra
+     con translateY (250 ms, ease-out). El contenedor reserva los 91 px:
+     la página no salta.
+   - Scroll-spy: aria-current="true" en el enlace de la sección visible,
+     solo en el header compacto (la hoja no subraya en el estado inicial).
+   ========================================================================== */
+.skip-link {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: calc(var(--z-header) + 1);
+  transform: translateY(-100%);
+}
+
+.skip-link:focus-visible {
+  transform: none;
+}
+
+html {
+  scroll-padding-top: var(--header-sticky-height);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* ---- Barra de anuncio ---- */
+.announcement {
+  display: flex;
+  align-items: center;
+  gap: var(--announcement-gap);
+  min-height: var(--announcement-height);
+  padding: var(--announcement-padding-y) var(--announcement-padding-x);
+  background-color: var(--color-announcement-bg);
+  box-shadow: var(--shadow-announcement);
+  color: var(--color-announcement-fg);
+  font-family: var(--announcement-font-family);
+  font-size: var(--announcement-font-size);
+  font-weight: var(--announcement-font-weight);
+  line-height: var(--announcement-line);
+}
+
+.announcement__text {
+  flex: 1;
+  margin: 0;
+  text-align: center;
+}
+
+.announcement__close {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: var(--announcement-close-size);
+  height: var(--announcement-close-size);
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.announcement__close img {
+  width: var(--icon-size-xl);
+  height: var(--icon-size-xl);
+}
+
+/* ---- Header ---- */
+.site-header-slot {
+  min-height: var(--header-height);
+}
+
+.site-header {
+  height: var(--header-height);
+  padding-inline: var(--header-padding-x);
+  background-color: var(--header-bg);
+  box-shadow: var(--shadow-header);
+}
+
+.site-header.is-compact {
+  position: fixed;
+  top: 0;
+  right: 0;
+  left: 0;
+  z-index: var(--z-header);
+  height: var(--header-sticky-height);
+  padding-inline: var(--header-sticky-padding-x);
+  box-shadow: var(--shadow-header-sticky);
+  animation: header-enter var(--motion-enter) var(--ease-out);
+}
+
+@keyframes header-enter {
+  from { transform: translateY(-100%); }
+  to   { transform: none; }
+}
+
+.site-header__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: var(--header-row-max-width);
+  height: 100%;
+  margin-inline: auto;
+  padding-block: var(--header-row-padding-y);
+  border-top: var(--header-row-border-width) solid var(--header-row-border-color);
+}
+
+.site-header.is-compact .site-header__row {
+  padding-block: var(--header-sticky-row-padding-y);
+  border-top-width: var(--header-sticky-row-border-width);
+}
+
+.site-header__brand {
+  display: flex;
+  align-items: center;
+  gap: var(--header-brand-gap);
+}
+
+.site-header__logo {
+  width: var(--logo-width);
+  height: var(--logo-height);
+}
+
+.site-header__tag {
+  display: flex;
+  align-items: center;
+  gap: var(--header-tag-gap);
+  margin: 0;
+  color: var(--header-tag-color);
+  font-family: var(--font-display);
+  font-size: var(--header-tag-font-size);
+  font-weight: var(--font-weight-semibold);
+  line-height: var(--line-height-none);
+}
+
+.site-header__tag img {
+  width: var(--header-tag-icon-size);
+  height: var(--header-tag-icon-size);
+}
+
+/* ---- Navegación ---- */
+.site-nav,
+.site-nav__list {
+  height: 100%;
+}
+
+.site-nav__list {
+  display: flex;
+  align-items: stretch;
+  gap: var(--nav-gap);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.site-nav__link {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  color: var(--nav-color);
+  font-family: var(--font-display);
+  font-size: var(--nav-font-size);
+  font-weight: var(--font-weight-medium);
+  line-height: var(--line-height-none);
+  text-decoration: none;
+  transition: color var(--motion-feedback) var(--ease-out);
+}
+
+.site-header.is-compact .site-nav__link[aria-current="true"] {
+  text-decoration-line: underline;
+  text-decoration-color: var(--nav-active-color);
+  text-decoration-thickness: var(--nav-active-thickness);
+  text-underline-offset: var(--nav-active-offset);
 }

@@ -200,3 +200,65 @@ Todo dentro de un contenedor de 1200px de ancho:
 | Grilla → botón «Ver más productos» | 36px; botón centrado |
 
 Alturas de referencia: bloque título/subtítulo 70, fila de tabs 84 (40 + 44), grilla con su margen 472 (32 + 440), fila del botón 84 (36 + 48).
+
+## Productos adicionales para las tabs (fuente: páginas de cruzverde.cl, consultadas el 18-12-2026)
+
+Figma dibuja 4 cards, pero los contadores dicen Todos 12 = Rostro 5 + Cuerpo 3 + Niños 2 + Deportistas 2. Las otras 8 cards se toman de las 4 páginas que indicó Joaquín, siguiendo el orden de cada página y sin repetir productos. **Los precios son los de la tienda ese día y cambian; no son de Figma.**
+
+### Cards de Figma asignadas a una tab (asignación propuesta, no está en Figma)
+| Card de Figma | Tab propuesta | Motivo |
+|---|---|---|
+| EUCERIN Protector Solar Pigment Control FPS 50+ 50ml | Rostro | está en la página Rostro (1.º) |
+| ISDIN Post Solar After Sun Spray | Cuerpo | after sun corporal |
+| BANANA BOAT Pack Aqua Sport + Aqua Kids | Niños | pack para niños (también serviría en Deportistas) |
+| NIVEA Protector Solar Facial UV Stick 15g | Deportistas | stick de uso deportivo (agotado) |
+
+Estas 3 últimas no aparecen hoy en ninguna de las 4 páginas; por eso la asignación es una propuesta.
+
+### 8 productos tomados de las páginas
+Marca / nombre / precio / precio de lista / descuento (todos con Despacho y Retiro, botón «Agregar», cinta «Oferta»):
+
+**Rostro (+4)**, página `/dermocosmetica/proteccion-solar/rostro/`
+1. EUCERIN · Protector Solar Facial Gel Crema Oil Control FPS 50+ 50ml · $14.990 · $21.990 · −31 %
+2. AVENE · Solar Reflexe SPF 50+ con TriasorB 30ml · $7.203 · $10.290 · −30 %
+3. LA ROCHE POSAY · Anthelios Uv Mune 400 Fluido Anti-Manchas Spf 50+ 50 ml · $18.790 · $25.290 · −25 %
+4. EUCERIN · Sun Oil Control Tinted Facial Tono Medio FPS50+ 50ml · $14.990 · $23.990 · −37 %
+
+**Cuerpo (+2)**, página `/dermocosmetica/proteccion-solar/cuerpo/` (se omiten los productos infantiles y faciales que esa página mezcla)
+5. EUCERIN · Protector Solar Corporal Oil Control FPS50 200ml · $16.373 · $23.390 · −30 %
+6. ISDIN · Fotoprotector Gel Cream SPF50 250ml · $16.933 · $24.190 · −30 %
+
+**Niños (+1)**, página `/dermocosmetica/proteccion-solar/infantil/`
+7. EUCERIN · Protector Solar Para Niños Spray Sun Trigger 250Ml · $16.093 · $22.990 · −30 %
+
+**Deportistas (+1)**, página `/rutinas-dermo/dermosolar/cuidado-corporal/deportistas/`
+8. EUCERIN · Protector Solar Sun Face Hydro Protect Ultra-Light Fluid SPF 50+ · $16.793 · $23.990 · −30 %
+
+Descuentos verificados con `Math.floor`. Los textos de nombre se copian tal cual de la tienda.
+
+### Resultado por tab
+- Todos (12): las 4 de Figma primero, en su orden, y las 8 de arriba al desplegar «Ver más productos».
+- Rostro (5): Eucerin Pigment Control + 1–4. Cuerpo (3): After Sun ISDIN + 5–6. Niños (2): Banana Boat + 7. Deportistas (2): Nivea UV Stick + 8.
+
+### Imágenes que faltan (guardarlas a mano en `assets/img/products/`)
+Las 8 imágenes de los productos 1–8 no existen en el proyecto; hay que guardarlas desde las páginas de la tienda.
+
+## Toast (barra de anuncio) y header (leídos de Figma el 18-12-2026)
+
+### Toast (componente «Toast», 1440 × 40 hug, fondo `#2774D3`, variante Desktop, 1 línea, con X)
+- Layout horizontal, ancho completo, alto 40, sombra `shadow/base`-estilo «Header» (la misma del header).
+- Variables que usa: `dimension/padding/sm` (arriba y abajo), `font/height/lg` (izquierda y derecha), `dimension/gap/lg` (separación). Figma no muestra su número; **valores deducidos de la geometría medida** (coinciden al píxel con las medidas del frame):
+  - `dimension/padding/sm` = **8px** (alto 40 = 24 del texto/X + 8 + 8).
+  - `font/height/lg` = **48px** (padding izquierdo y derecho).
+  - `dimension/gap/lg` = **16px** (entre el texto y la X).
+- Texto: 🛵 + «Entregamos en 2 horas si compras hasta las 17:00 horas - Envío gratis en compras por sobre $45.000». Open Sans 600, 16px, interlineado 22px, centrado, color `#FFFFFF` (variable `color/text/inverse`). Caja del texto 1304 × 24.
+- Botón X: caja de 24 × 24, ícono de 12 × 12 con trazo de 1,5px, color `#FFFFFF` (`color/icon/inverse`), centrado en su caja.
+
+### Header inicial (CV/Header, 1440 × 91 hug, fondo `#FFFFFF` = `color/surface/normal`, sombra `shadow/base` 0 2 6 #000 4 %)
+- Padding horizontal 64px. Fila interior: ancho máximo 1300px, `space-between`, borde superior de 6px (color no leído), padding arriba y abajo con variable `dimension/padding/...` (≈ 13px: 91 − 6 − 59 = 26).
+- Grupo izquierdo (logo + «Verano protegido»): gap 8px, alto 32px.
+- Navegación: 4 enlaces, gap 36px entre enlaces, ancho 589px, alto de cada enlace 59px. Enlace «Productos» mide 72px de ancho.
+- Textos de los enlaces: Poppins 500, 14px, `#4B5652` (ya registrado arriba). Etiqueta «Verano protegido»: Poppins 600 16px `#00594D`.
+
+### Nombres de variables de color/sombra vistos en Figma
+`color/surface/normal` = `#FFFFFF`, `color/text/inverse` = `#FFFFFF`, `color/icon/inverse` = `#FFFFFF`, `shadow/base` = `0 2 6 #000000 4 %`.

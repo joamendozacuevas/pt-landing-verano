@@ -384,4 +384,87 @@ function initShowcase() {
   render();
 }
 
-document.addEventListener('DOMContentLoaded', initShowcase);
+/* --------------------------------------------------------------------------
+   5. BARRA DE ANUNCIO
+   La X la cierra: fade de salida (150 ms, ease-in) y se quita del flujo.
+   El cierre no se guarda entre visitas. El foco pasa al primer enlace del menú.
+   -------------------------------------------------------------------------- */
+function initAnnouncement() {
+  const bar = document.getElementById('announcement');
+  if (!bar) return;
+  const close = bar.querySelector('.announcement__close');
+
+  close.addEventListener('click', async () => {
+    const exitMs = motion('--motion-exit');
+    if (exitMs > 0) {
+      const fade = bar.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: exitMs, easing: easing('--ease-in'), fill: 'forwards',
+      });
+      await Promise.race([fade.finished.catch(() => {}), new Promise((r) => setTimeout(r, exitMs))]);
+    }
+    bar.hidden = true;
+    document.querySelector('.site-nav__link')?.focus();
+  });
+}
+
+
+/* --------------------------------------------------------------------------
+   6. HEADER: COMPACTO AL HACER SCROLL + SCROLL-SPY
+   - Centinela (IntersectionObserver): cuando sale por arriba, el header se
+     fija y se compacta (.is-compact). El contenedor reserva los 91 px.
+   - Scroll-spy (IntersectionObserver): marca con aria-current="true" el
+     enlace de la sección visible, solo con el header compacto.
+     Una sección «está visible» si cruza la franja entre el borde inferior
+     del header compacto y la mitad de la pantalla.
+   -------------------------------------------------------------------------- */
+function initHeader() {
+  const header = document.getElementById('site-header');
+  const sentinel = document.getElementById('header-sentinel');
+  if (!header || !sentinel) return;
+
+  const links = [...header.querySelectorAll('.site-nav__link')];
+  const targets = links
+    .map((link) => {
+      const id = link.getAttribute('href').slice(1);
+      const section = id ? document.getElementById(id) : null;
+      return section ? { link, section } : null;
+    })
+    .filter(Boolean);
+
+  const visible = new Set();
+  let compact = false;
+
+  function markActive() {
+    const current = compact
+      ? targets.find(({ section }) => visible.has(section))  // la primera en el orden de la página
+      : null;
+    links.forEach((link) => {
+      if (current && link === current.link) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  new IntersectionObserver(([entry]) => {
+    compact = !entry.isIntersecting && entry.boundingClientRect.top < 0;
+    header.classList.toggle('is-compact', compact);
+    markActive();
+  }).observe(sentinel);
+
+  const stickyHeight = parseFloat(rootStyle().getPropertyValue('--header-sticky-height')) || 0;
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) visible.add(entry.target);
+      else visible.delete(entry.target);
+    });
+    markActive();
+  }, { rootMargin: `-${stickyHeight}px 0px -50% 0px` });
+
+  targets.forEach(({ section }) => spy.observe(section));
+}
+
+
+document.addEventListener('DOMContentLoaded', () => {
+  initAnnouncement();
+  initHeader();
+  initShowcase();
+});
