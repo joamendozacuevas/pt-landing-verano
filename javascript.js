@@ -5,14 +5,13 @@
 'use strict';
 
 /* --------------------------------------------------------------------------
-   1. DATOS
-   Las 4 cards del frame Desktop de Figma (docs/Valores_Figma.md,
-   «Productos de la vitrina»), en el orden del diseño. No hay más productos.
-   Descuento: se calcula con Math.floor y coincide con Figma (33, 30, 30).
-
-   TODO figma: tabs de cada card. Figma solo muestra las 4 en «Todos»;
-   no dice cuáles van en Rostro, Cuerpo, Niños o Deportistas, así que
-   `categories` queda vacío y esas tabs no muestran cards.
+   1. DATOS (docs/Valores_Figma.md)
+   - 1 a 4: las cards del frame Desktop de Figma, en su orden.
+   - 5 a 12: productos de cruzverde.cl (consultados el 18-12-2026) para
+     completar los contadores de las tabs. Precios de la tienda, no de Figma.
+   - Tabs: la asignación de las 4 cards de Figma es una propuesta del
+     documento (Figma no la define).
+   Descuento: Math.floor; coincide con todos los valores del documento.
    -------------------------------------------------------------------------- */
 const PRODUCTS = [
   {
@@ -23,14 +22,19 @@ const PRODUCTS = [
     listPrice: 14990,
     inStock: false,
     isNew: false,
-    delivery: { despacho: true, retiro: true },
-    categories: [],
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'deportistas'
+    ],
     img: {
       src: 'assets/img/products/nivea-protector-solar-facial-uv-stick-15g.jpg',
       width: 1000,
       height: 1000,
-      alt: 'Nivea Protector Solar Facial UV Stick 15g',
-    },
+      alt: 'Nivea Protector Solar Facial UV Stick 15g'
+    }
   },
   {
     id: 'banana-boat-pack-aqua-sport-aqua-kids',
@@ -40,14 +44,19 @@ const PRODUCTS = [
     listPrice: null,
     inStock: true,
     isNew: false,
-    delivery: { despacho: true, retiro: true },
-    categories: [],
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'ninos'
+    ],
     img: {
       src: 'assets/img/products/banana-boat-pack-protector-solar-spray-aqua-sport-aqua-kids.jpg',
       width: 964,
       height: 1000,
-      alt: 'Banana Boat Pack Protector Solar en Spray Aqua Sport y Aqua Kids',
-    },
+      alt: 'Banana Boat Pack Protector Solar en Spray Aqua Sport y Aqua Kids'
+    }
   },
   {
     id: 'isdin-post-solar-after-sun-spray',
@@ -57,14 +66,19 @@ const PRODUCTS = [
     listPrice: 15890,
     inStock: true,
     isNew: false,
-    delivery: { despacho: true, retiro: true },
-    categories: [],
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'cuerpo'
+    ],
     img: {
       src: 'assets/img/products/isdin-post-solar-after-sun-spray.jpg',
       width: 1000,
       height: 1000,
-      alt: 'ISDIN Post Solar After Sun Spray',
-    },
+      alt: 'ISDIN Post Solar After Sun Spray'
+    }
   },
   {
     id: 'eucerin-protector-solar-pigment-control-fps-50-50ml',
@@ -74,15 +88,196 @@ const PRODUCTS = [
     listPrice: 24690,
     inStock: true,
     isNew: false,
-    delivery: { despacho: true, retiro: true },
-    categories: [],
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'rostro'
+    ],
     img: {
       src: 'assets/img/products/eucerin-protector-solar-pigment-control-fps-50-50ml.jpg',
       width: 1000,
       height: 1000,
-      alt: 'Eucerin Protector Solar Pigment Control FPS 50+ 50ml',
-    },
+      alt: 'Eucerin Protector Solar Pigment Control FPS 50+ 50ml'
+    }
   },
+  {
+    id: 'eucerin-oil-control-facial',
+    brand: 'EUCERIN',
+    name: 'Protector Solar Facial Gel Crema Oil Control FPS 50+ 50ml',
+    price: 14990,
+    listPrice: 21990,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'rostro'
+    ],
+    img: {
+      src: 'assets/img/products/eucerin-oil-control-facial.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Protector Solar Facial Gel Crema Oil Control FPS 50+ 50ml'
+    }
+  },
+  {
+    id: 'isdin-fusion-water-magic-repair',
+    brand: 'ISDIN',
+    name: 'Fotoprotector Fusion Water Magic Repair Spf50 50ml',
+    price: 17493,
+    listPrice: 24990,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'rostro'
+    ],
+    img: {
+      src: 'assets/img/products/isdin-fusion-water-magic-repair.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'ISDIN Fotoprotector Fusion Water Magic Repair SPF50 50ml'
+    }
+  },
+  {
+    id: 'lrp-uvmune-anti-manchas',
+    brand: 'LA ROCHE POSAY',
+    name: 'Anthelios Uv Mune 400 Fluido Anti-Manchas Spf 50+ 50 ml',
+    price: 18790,
+    listPrice: 25290,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'rostro'
+    ],
+    img: {
+      src: 'assets/img/products/lrp-uvmune-anti-manchas.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'La Roche-Posay Anthelios UVMune 400 Fluido Anti-Manchas SPF 50+ 50 ml'
+    }
+  },
+  {
+    id: 'eucerin-oil-control-tinted',
+    brand: 'EUCERIN',
+    name: 'Sun Oil Control Tinted Facial Tono Medio FPS50+ 50ml',
+    price: 14990,
+    listPrice: 23990,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'rostro'
+    ],
+    img: {
+      src: 'assets/img/products/eucerin-oil-control-tinted.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Sun Oil Control Tinted Facial Tono Medio FPS50+ 50ml'
+    }
+  },
+  {
+    id: 'eucerin-oil-control-corporal',
+    brand: 'EUCERIN',
+    name: 'Protector Solar Corporal Oil Control FPS50 200ml',
+    price: 16373,
+    listPrice: 23390,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'cuerpo'
+    ],
+    img: {
+      src: 'assets/img/products/eucerin-oil-control-corporal.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Protector Solar Corporal Oil Control FPS50 200ml'
+    }
+  },
+  {
+    id: 'isdin-gel-cream-250',
+    brand: 'ISDIN',
+    name: 'Fotoprotector Gel Cream SPF50 250ml',
+    price: 16933,
+    listPrice: 24190,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'cuerpo'
+    ],
+    img: {
+      src: 'assets/img/products/isdin-gel-cream-250.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'ISDIN Fotoprotector Gel Cream SPF50 250ml'
+    }
+  },
+  {
+    id: 'eucerin-sun-trigger-ninos',
+    brand: 'EUCERIN',
+    name: 'Protector Solar Para Niños Spray Sun Trigger 250Ml',
+    price: 16093,
+    listPrice: 22990,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'ninos'
+    ],
+    img: {
+      src: 'assets/img/products/eucerin-sun-trigger-ninos.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Protector Solar para Niños Spray Sun Trigger 250 ml'
+    }
+  },
+  {
+    id: 'eucerin-hydro-protect-fluid',
+    brand: 'EUCERIN',
+    name: 'Protector Solar Sun Face Hydro Protect Ultra-Light Fluid SPF 50+',
+    price: 16793,
+    listPrice: 23990,
+    inStock: true,
+    isNew: false,
+    delivery: {
+      despacho: true,
+      retiro: true
+    },
+    categories: [
+      'deportistas'
+    ],
+    img: {
+      src: 'assets/img/products/eucerin-hydro-protect-fluid.jpg',
+      width: 1000,
+      height: 1000,
+      alt: 'Eucerin Protector Solar Sun Face Hydro Protect Ultra-Light Fluid SPF 50+'
+    }
+  }
 ];
 
 const VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
@@ -216,7 +411,10 @@ function initShowcase() {
 
   const state = { category: 'todos', index: 0, expanded: false, run: 0 };
 
-  /* Los números de los tabs son texto del diseño (index.html), no se calculan */
+  /* Conteos calculados desde los datos (Todos 12 · Rostro 5 · Cuerpo 3 · Niños 2 · Deportistas 2) */
+  tabs.forEach((tab) => {
+    tab.querySelector('.tab__count').textContent = byCategory(tab.dataset.category).length;
+  });
 
   const current = () => byCategory(state.category);
   const hasMore = () => current().length > VISIBLE;

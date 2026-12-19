@@ -61,7 +61,7 @@
     <!-- ================================================================
          VITRINA «Protección para cada necesidad»
          Textos: inventario de Figma (guía, sección 0).
-         Productos: las 4 cards del frame Desktop (PRODUCTS en javascript.js).
+         Productos: PRODUCTS en javascript.js (4 de Figma + 8 de cruzverde.cl).
          ================================================================ -->
     <section class="showcase" id="mas-vendidos" aria-labelledby="showcase-title">
       <div class="showcase__inner">
@@ -72,13 +72,13 @@
         </header>
 
         <!-- Tabs WAI-ARIA: un solo panel, cuyo nombre es el tab activo.
-             Los números son texto del diseño de Figma, no se calculan. -->
+             El número de cada tab se calcula desde los datos. -->
         <div class="tabs showcase__tabs" role="tablist" aria-label="Filtrar productos">
-          <button class="tab" type="button" role="tab" id="tab-todos" data-category="todos" data-label="Todos" aria-selected="true" aria-controls="showcase-panel" tabindex="0">Todos <span class="tab__count">12</span></button>
-          <button class="tab" type="button" role="tab" id="tab-rostro" data-category="rostro" data-label="Rostro" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Rostro <span class="tab__count">5</span></button>
-          <button class="tab" type="button" role="tab" id="tab-cuerpo" data-category="cuerpo" data-label="Cuerpo" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Cuerpo <span class="tab__count">3</span></button>
-          <button class="tab" type="button" role="tab" id="tab-ninos" data-category="ninos" data-label="Niños" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Niños <span class="tab__count">2</span></button>
-          <button class="tab" type="button" role="tab" id="tab-deportistas" data-category="deportistas" data-label="Deportistas" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Deportistas <span class="tab__count">2</span></button>
+          <button class="tab" type="button" role="tab" id="tab-todos" data-category="todos" data-label="Todos" aria-selected="true" aria-controls="showcase-panel" tabindex="0">Todos <span class="tab__count"></span></button>
+          <button class="tab" type="button" role="tab" id="tab-rostro" data-category="rostro" data-label="Rostro" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Rostro <span class="tab__count"></span></button>
+          <button class="tab" type="button" role="tab" id="tab-cuerpo" data-category="cuerpo" data-label="Cuerpo" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Cuerpo <span class="tab__count"></span></button>
+          <button class="tab" type="button" role="tab" id="tab-ninos" data-category="ninos" data-label="Niños" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Niños <span class="tab__count"></span></button>
+          <button class="tab" type="button" role="tab" id="tab-deportistas" data-category="deportistas" data-label="Deportistas" aria-selected="false" aria-controls="showcase-panel" tabindex="-1">Deportistas <span class="tab__count"></span></button>
         </div>
 
         <div class="showcase__panel" id="showcase-panel" role="tabpanel" aria-labelledby="tab-todos">

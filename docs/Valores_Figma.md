@@ -220,7 +220,7 @@ Marca / nombre / precio / precio de lista / descuento (todos con Despacho y Reti
 
 **Rostro (+4)**, página `/dermocosmetica/proteccion-solar/rostro/`
 1. EUCERIN · Protector Solar Facial Gel Crema Oil Control FPS 50+ 50ml · $14.990 · $21.990 · −31 %
-2. AVENE · Solar Reflexe SPF 50+ con TriasorB 30ml · $7.203 · $10.290 · −30 %
+2. ISDIN · Fotoprotector Fusion Water Magic Repair Spf50 50ml · $17.493 · $24.990 · −30 % (reemplaza al Avène Solar Reflexe, que ya no está en la página Rostro)
 3. LA ROCHE POSAY · Anthelios Uv Mune 400 Fluido Anti-Manchas Spf 50+ 50 ml · $18.790 · $25.290 · −25 %
 4. EUCERIN · Sun Oil Control Tinted Facial Tono Medio FPS50+ 50ml · $14.990 · $23.990 · −37 %
 
@@ -262,3 +262,9 @@ Las 8 imágenes de los productos 1–8 no existen en el proyecto; hay que guarda
 
 ### Nombres de variables de color/sombra vistos en Figma
 `color/surface/normal` = `#FFFFFF`, `color/text/inverse` = `#FFFFFF`, `color/icon/inverse` = `#FFFFFF`, `shadow/base` = `0 2 6 #000000 4 %`.
+
+### Header: pendientes resueltos
+- Dentro de la etiqueta «Verano protegido» el ícono y el texto van separados por **10px** (el grupo mide 186 × 32). El gap de 8px es entre el logo y esa etiqueta.
+- Borde superior de 6px del header inicial: en Figma **no tiene color** (no hay trazo), es solo espacio. Dejarlo transparente es correcto.
+- Header compacto (sticky): alto 56, sin padding vertical en la fila; cada enlace mide 56px de alto y ocupa todo el alto del header.
+- Ítem activo del menú: texto Poppins 500 14px en `#009739` (los inactivos `#4B5652`) y una barra de subrayado de **3px de alto**, ancho igual al del enlace, color `#009739`, radio 3px solo en las esquinas superiores, pegada al borde inferior del enlace (queda a unos 14px bajo el texto, que va centrado en los 56px).
