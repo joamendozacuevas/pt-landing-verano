@@ -280,7 +280,7 @@ const PRODUCTS = [
   }
 ];
 
-const VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
+let VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
 
 /* Mobile (< 1024): el carrusel usa scroll nativo con scroll-snap; sin flechas.
    Debe coincidir con el @media (max-width: 1023px) de style.css. */
@@ -524,7 +524,7 @@ function initShowcase() {
     status.textContent = `Mostrando ${n} ${n === 1 ? 'producto' : 'productos'} de ${tab.dataset.label}`;
   }
 
-  render();
+  render(); MOBILE.addEventListener('change', render);
 }
 
 /* --------------------------------------------------------------------------
@@ -800,3 +800,78 @@ document.addEventListener('DOMContentLoaded', () => {
   initFaq();
   initReveal();
 });
+
+
+/* ==========================================================================
+   Mobile: carrusel con puntos indicadores
+      En mobile el carrusel lleva todas las cards de la tab (sin «Ver más»);
+         en desktop vuelve a 4 cards + «Ver más productos».
+            ========================================================================== */
+const syncVisible = () => { VISIBLE = MOBILE.matches ? Infinity : 4; };
+syncVisible();
+MOBILE.addEventListener('change', syncVisible);
+
+function initCarouselDots() {
+   const viewport = document.querySelector('.carousel__viewport');
+   const track = document.getElementById('showcase-track');
+   if (!viewport || !track) return;
+
+   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+   const dots = document.createElement('div');
+   dots.className = 'carousel__dots';
+   dots.setAttribute('role', 'group');
+   dots.setAttribute('aria-label', 'Elegir producto');
+   viewport.after(dots);
+
+   let items = [];
+
+   const setActive = (index) => {
+      dots.querySelectorAll('.carousel__dot').forEach((dot, k) => {
+         dot.setAttribute('aria-current', k === index ? 'true' : 'false');
+      });
+   };
+
+   /* Punto activo: la card más cercana al borde izquierdo; al llegar al final, el último */
+   const update = () => {
+      if (!items.length) return;
+      const max = viewport.scrollWidth - viewport.clientWidth;
+      if (max > 2 && viewport.scrollLeft >= max - 2) return setActive(items.length - 1);
+      const padLeft = parseFloat(getComputedStyle(viewport).paddingLeft) || 0;
+      const base = viewport.getBoundingClientRect().left + padLeft;
+      let best = 0;
+      let dist = Infinity;
+      items.forEach((el, k) => {
+         const d = Math.abs(el.getBoundingClientRect().left - base);
+         if (d < dist) { dist = d; best = k; }
+      });
+      setActive(best);
+   };
+
+   const build = () => {
+      items = Array.from(track.children);
+      dots.replaceChildren(...items.map((el, k) => {
+         const dot = document.createElement('button');
+         dot.type = 'button';
+         dot.className = 'carousel__dot';
+         dot.setAttribute('aria-label', `Ir al producto ${k + 1} de ${items.length}`);
+         dot.addEventListener('click', () => {
+            el.scrollIntoView({ behavior: reduce.matches ? 'auto' : 'smooth', inline: 'start', block: 'nearest' });
+         });
+         return dot;
+      }));
+      viewport.scrollLeft = 0;
+      update();
+   };
+
+   let ticking = false;
+   viewport.addEventListener('scroll', () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; update(); });
+   }, { passive: true });
+
+   new MutationObserver(build).observe(track, { childList: true });
+   build();
+}
+
+document.addEventListener('DOMContentLoaded', initCarouselDots);
