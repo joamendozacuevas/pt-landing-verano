@@ -26,6 +26,7 @@
    7. Card de producto ............... .card
    8. Vitrina ........................ .showcase, .carousel, «Ver más»
    9. Barra de anuncio y header ...... .skip-link, .announcement, .site-header, .site-nav
+  10. Mobile (< 1024 y ≤ 480) ........ toast, header y vitrina (criterio mobile)
 
    Fuente de valores: docs/Valores_Figma.md (leído en Figma el 18-12-2026)
    y los SVG exportados de Figma (assets/img).
@@ -151,8 +152,8 @@
   --color-announcement-fg: var(--color-text-inverse);
   /* Mismo degradado en el banner del hero (4:93) y en la sección del quiz (4:802).
      Paradas listadas por Figma: #F8DCC8, #7F91E8, #7F91E8, #F8DCC8. */
-  --gradient-hero: initial;         /* TODO figma: ángulo y posiciones de las paradas */
-  --gradient-quiz: initial;         /* TODO figma: ángulo y posiciones de las paradas */
+  --gradient-hero: linear-gradient(120deg, #7F91E8 0%, #7F91E8 55%, #F8DCC8 100%);  /* TODO figma: ángulo, orden y posiciones de las paradas (PROVISORIO: Figma lista #F8DCC8, #7F91E8, #7F91E8, #F8DCC8) */
+  --gradient-quiz: linear-gradient(135deg, #F8DCC8 0%, #7F91E8 35%, #7F91E8 65%, #F8DCC8 100%);  /* TODO figma: colores y orden de paradas de Figma; ángulo y posiciones PROVISORIOS (no leídos) */
 
   /* ---------- 1.3 Tipografía -------------------------------------------- */
   --font-display: "Poppins", sans-serif;   /* títulos, botones, etiquetas, precios */
@@ -291,7 +292,7 @@
   --btn-light-fg-hover: var(--btn-light-fg);  /* TODO figma: hover (la hoja de estados no lo define; sin cambio) */
 
   /* Outline claro sobre color (hero, secundario) */
-  --btn-outline-light-fg: initial;  /* TODO figma: texto del botón secundario del hero */
+  --btn-outline-light-fg: var(--color-white);  /* TODO figma: color de texto no leído; en el diseño se ve blanco */
   --btn-outline-light-border: var(--color-white);
   --btn-outline-light-fg-hover: var(--btn-outline-light-fg);         /* TODO figma: hover (la hoja no lo define; sin cambio) */
   --btn-outline-light-border-hover: var(--btn-outline-light-border); /* TODO figma: hover (la hoja no lo define; sin cambio) */
@@ -419,17 +420,7 @@
   --showcase-actions-align: center; /* botón centrado */
   --showcase-grid-row-gap: 24px;    /* filas que se despliegan en «Ver más» */
   --showcase-columns: 4;
-  /* Flechas y steps: no existen en Figma (forma tomada de cruzverde.cl, guía) */
-  --carousel-arrow-size: initial;   /* TODO figma */
-  --carousel-arrow-offset: initial; /* TODO figma: distancia de la flecha al borde de la fila */
-  --carousel-arrow-bg: initial;     /* TODO figma */
-  --carousel-arrow-border: initial; /* TODO figma */
-  --carousel-arrow-disabled-opacity: initial; /* TODO figma: flecha sin acción al inicio y al final */
-  --carousel-steps-gap: initial;    /* TODO figma: fila de cards → steps y entre steps */
-  --carousel-step-size: initial;    /* TODO figma */
-  --carousel-step-active-width: initial; /* TODO figma: step activo alargado */
-  --carousel-step-color: initial;   /* TODO figma */
-  --carousel-step-active-color: initial; /* TODO figma */
+
   --carousel-filter-shift: 8px;     /* entrada al filtrar: desplazamiento (guía, criterio NN/g) */
 
   /* ---------- 1.14 Barra de anuncio y header ---------------------------- */
@@ -1083,68 +1074,6 @@ button {
   flex: 0 0 calc((100% - (var(--showcase-columns) - 1) * var(--grid-gap)) / var(--showcase-columns));
 }
 
-.carousel__arrow {
-  position: absolute;
-  top: 50%;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--carousel-arrow-size);
-  height: var(--carousel-arrow-size);
-  padding: 0;
-  border: var(--btn-border-width) solid var(--carousel-arrow-border);
-  border-radius: var(--radius-pill);
-  background-color: var(--carousel-arrow-bg);
-  cursor: pointer;
-  transform: translateY(-50%);
-  transition:
-    opacity var(--motion-feedback) var(--ease-out),
-    border-color var(--motion-feedback) var(--ease-out),
-    background-color var(--motion-feedback) var(--ease-out);
-}
-
-.carousel__arrow--prev {
-  right: calc(100% + var(--carousel-arrow-offset));
-}
-
-/* icon-chevron apunta hacia arriba: se gira hacia el lado de avance */
-.carousel__arrow--prev img {
-  transform: rotate(-90deg);
-}
-
-.carousel__arrow--next {
-  left: calc(100% + var(--carousel-arrow-offset));
-}
-
-.carousel__arrow--next img {
-  transform: rotate(90deg);
-}
-
-.carousel__arrow[aria-disabled="true"] {
-  cursor: default;
-  opacity: var(--carousel-arrow-disabled-opacity);
-}
-
-.carousel__steps {
-  display: flex;
-  justify-content: center;
-  gap: var(--carousel-steps-gap);
-  margin-block-start: var(--carousel-steps-gap);
-}
-
-.carousel__step {
-  width: var(--carousel-step-size);
-  height: var(--carousel-step-size);
-  border-radius: var(--radius-pill);
-  background-color: var(--carousel-step-color);
-  transition: background-color var(--motion-carousel) var(--ease-out);
-}
-
-.carousel__step[data-active] {
-  width: var(--carousel-step-active-width);
-  background-color: var(--carousel-step-active-color);
-}
-
 /* ---- «Ver más productos» ---- */
 .showcase__more {
   display: grid;
@@ -1370,4 +1299,818 @@ html {
   text-decoration-color: var(--nav-active-color);
   text-decoration-thickness: var(--nav-active-thickness);
   text-underline-offset: var(--nav-active-offset);
+}
+
+
+/* ==========================================================================
+   10. MOBILE · toast, header y vitrina
+   Figma no tiene diseño mobile: cada valor propio de esta sección está
+   marcado «criterio mobile»; el resto reutiliza tokens de Figma.
+   El diseño desktop (≥ 1024 px) no cambia: todo va dentro de estos @media.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  :root {
+    --mobile-padding-x: 16px;        /* criterio mobile */
+    --touch-target: 44px;            /* criterio mobile: área táctil mínima */
+    --header-brand-row: 56px;        /* criterio mobile: fila de logo y etiqueta */
+    --header-height: calc(var(--header-brand-row) + var(--touch-target));  /* criterio mobile: 2 filas = 100 */
+    --header-sticky-height: var(--header-height);  /* criterio mobile: el compacto conserva las 2 filas (el menú sigue visible) */
+    --header-padding-x: var(--mobile-padding-x);
+    --header-sticky-padding-x: var(--mobile-padding-x);
+    --nav-gap: 24px;                 /* criterio mobile */
+    --btn-md-height: var(--touch-target);  /* criterio mobile: «Agregar» ≥ 44 (la card pasa de 440 a 444) */
+    --mobile-card-width: var(--card-width);  /* criterio mobile: la card de Figma (282) conserva alto y proporciones; en 360 es el 86 % y asoma la siguiente */
+    --mobile-card-gap: 16px;         /* criterio mobile */
+    /* Steps: no existen en Figma; en mobile son la única guía del carrusel */
+    --showcase-columns-mobile: 2;    /* criterio mobile: grilla de «Ver más» */
+  }
+
+  /* Filas con scroll horizontal sin barra visible */
+  .site-nav,
+  .showcase__tabs,
+  .carousel__viewport {
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar,
+  .showcase__tabs::-webkit-scrollbar,
+  .carousel__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---- Toast: 2–3 líneas, X con área táctil de 44 ---- */
+  .announcement {
+    height: auto;
+    padding-inline: var(--mobile-padding-x);
+  }
+
+  .announcement__close {
+    width: var(--touch-target);
+    height: var(--touch-target);
+    /* criterio mobile: el área de 44 crece hacia afuera y no agranda la barra */
+    margin-block: calc((var(--icon-size-xl) - var(--touch-target)) / 2);
+    margin-inline-end: calc((var(--icon-size-xl) - var(--touch-target)) / 2);
+  }
+
+  /* ---- Header: logo y etiqueta arriba; menú en una segunda fila desplazable ---- */
+  .site-header__row {
+    display: grid;
+    grid-template-rows: var(--header-brand-row) var(--touch-target);
+    padding-block: 0;
+    border-top-width: 0;
+  }
+
+  .site-header__brand {
+    min-width: 0;
+  }
+
+  .site-nav {
+    position: relative;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x proximity;
+  }
+
+  .site-nav__list {
+    width: max-content;
+  }
+
+  .site-nav__list > li {
+    scroll-snap-align: start;
+  }
+
+  .site-nav__link {
+    min-height: var(--touch-target);
+    white-space: nowrap;
+  }
+
+  /* ---- Vitrina ---- */
+  .showcase__inner {
+    padding-inline: var(--mobile-padding-x);
+  }
+
+  .showcase__tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase__tabs .tab {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  .carousel__viewport {
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    /* criterio mobile: deja ver la sombra y el foco de la card dentro del scroll */
+    padding-block: var(--focus-ring-offset) calc(var(--focus-ring-offset) * 5);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .carousel__track {
+    gap: var(--mobile-card-gap);
+    transform: none;
+  }
+
+  .carousel__track > .showcase__item {
+    flex: 0 0 var(--mobile-card-width);
+    scroll-snap-align: start;
+  }
+
+  .showcase__grid {
+    grid-template-columns: repeat(var(--showcase-columns-mobile), var(--card-width));
+    justify-content: center;
+    column-gap: var(--mobile-card-gap);
+  }
+
+  .showcase__more-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --logo-width: 150px;             /* criterio mobile: logo + etiqueta caben en 328 */
+    --logo-height: auto;             /* criterio mobile: mantiene la proporción del SVG */
+    --header-tag-icon-size: 28px;    /* criterio mobile */
+    --header-tag-font-size: 14px;    /* criterio mobile */
+    --showcase-columns-mobile: 1;    /* criterio mobile */
+  }
+}
+
+
+/* ==========================================================================
+   11. QUIZ · FAQ · FOOTER
+   Valores de Figma: docs/Valores_Figma.md (secciones Quiz, FAQ, Footer).
+   Lo marcado «propuesta» o «TODO figma» no está leído en el diseño.
+   ========================================================================== */
+:root {
+  --split-card-width: 708px;           /* tarjeta del quiz 628 + padding 40 × 2; también la lista del FAQ (x = 612 a 1320) */
+  --quiz-card-radius: 20px;
+  --quiz-card-padding: 40px;
+  --quiz-card-shadow: 0 24px 48px rgb(0 0 0 / 22%);
+  --quiz-option-radius: 14px;
+  --quiz-option-padding: 18px;
+  --quiz-option-gap: 14px;
+  --quiz-grid-gap: 16px;               /* grilla de opciones: 2 × 2, gap 16 */
+  --quiz-option-selected-bg: var(--color-primary-soft);      /* propuesta: estado seleccionado no definido en Figma */
+  --quiz-option-selected-border: var(--color-primary);       /* propuesta */
+  --quiz-nav-border: var(--color-gray-200);                  /* TODO figma: color de la línea sobre «Volver» (leído a ojo) */
+  --faq-header-height: 64px;
+  --faq-header-padding-x: 24px;
+  --footer-bg: var(--color-teal-900);  /* TODO figma: color del footer (no leído; «verde oscuro») */
+  --footer-fg: var(--color-white);     /* TODO figma: color del texto del footer */
+}
+
+/* ---------- Quiz ------------------------------------------------------- */
+.quiz__inner {
+  display: grid;
+  grid-template-columns: 1fr var(--split-card-width);
+  align-items: center;
+  gap: 48px;                           /* TODO figma: separación entre columnas */
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.quiz__kicker {
+  margin: 0 0 12px;
+  font: var(--font-weight-semibold) 13px/18px var(--font-display);
+  letter-spacing: 1.04px;
+  text-transform: uppercase;
+  color: var(--color-sun-500);
+}
+
+.quiz__heading {
+  margin: 0 0 16px;                    /* TODO figma: separaciones del bloque de texto */
+  font: var(--font-weight-bold) 38px/46px var(--font-display);
+  color: var(--color-text-inverse);
+}
+
+.quiz__lead {
+  margin: 0 0 28px;                    /* TODO figma */
+  max-width: 420px;                    /* TODO figma */
+  font: var(--font-weight-regular) 17px/27px var(--font-body);
+  color: var(--color-text-inverse);
+}
+
+.quiz__points {
+  display: grid;
+  gap: 16px;                           /* TODO figma */
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.quiz__points li { display: grid; gap: 2px; }
+
+.quiz__point-title {
+  font: var(--font-weight-semibold) 16px/22px var(--font-display);   /* TODO figma: tamaño */
+  color: var(--color-text-inverse);
+}
+
+.quiz__point-text {
+  font: var(--font-weight-regular) 13px/18px var(--font-body);       /* TODO figma: tamaño y opacidad del texto */
+  color: var(--color-text-inverse);
+  opacity: .8;
+}
+
+.quiz__card {
+  position: relative;
+  min-height: 460px;                   /* propuesta: evita saltos entre pasos */
+  padding: var(--quiz-card-padding);
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--quiz-card-radius);
+  background-color: var(--color-surface);
+  box-shadow: var(--quiz-card-shadow);
+}
+
+/* Progreso: 3 segmentos (propuesta, no está en Figma) */
+.quiz__progress {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 20px;
+}
+
+.quiz__progress-seg {
+  height: 4px;
+  border-radius: 2px;
+  background-color: var(--color-gray-150);
+  transition: background-color var(--motion-enter) var(--ease-out);
+}
+
+.quiz__progress-seg.is-done { background-color: var(--color-teal-700); }
+
+.quiz__steps { flex: 1; }
+
+.quiz-step__kicker {
+  margin: 0 0 8px;                     /* TODO figma */
+  font: var(--font-weight-semibold) 12px/16px var(--font-display);   /* TODO figma: tamaño */
+  letter-spacing: .6px;                /* TODO figma */
+  text-transform: uppercase;
+  color: var(--color-teal-700);        /* TODO figma: color */
+}
+
+.quiz-step__title {
+  margin: 0 0 8px;
+  font: var(--font-weight-bold) 24px/32px var(--font-display);       /* TODO figma: tamaño */
+  color: var(--color-ink-900);
+}
+
+.quiz-step__title:focus { outline: none; }
+.quiz-step__title:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+.quiz-step__sub {
+  margin: 0 0 20px;                    /* TODO figma */
+  font: var(--font-weight-regular) 14px/20px var(--font-body);       /* TODO figma: tamaño */
+  color: var(--color-gray-700);
+}
+
+.quiz-step__options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--quiz-grid-gap);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+.quiz-step__options--3 .quiz-option:last-child:nth-child(odd) { grid-column: 1 / -1; }   /* TODO figma: disposición de la pregunta 3 */
+
+.quiz-option { position: relative; display: block; cursor: pointer; }
+
+.quiz-option__input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  margin: 0;
+  cursor: pointer;
+}
+
+.quiz-option__body {
+  display: flex;
+  align-items: center;
+  gap: var(--quiz-option-gap);
+  height: 100%;
+  padding: var(--quiz-option-padding);
+  border: 1px solid var(--color-border);
+  border-radius: var(--quiz-option-radius);
+  background-color: var(--color-surface);
+  transition:
+    background-color var(--motion-feedback) var(--ease-out),
+    border-color var(--motion-feedback) var(--ease-out),
+    box-shadow var(--motion-feedback) var(--ease-out);
+}
+
+.quiz-option__icon { flex: none; width: var(--icon-size-quiz); height: var(--icon-size-quiz); }
+.quiz-option__text { display: grid; gap: 2px; }
+
+.quiz-option__title {
+  font: var(--font-weight-semibold) 16px/22px var(--font-display);
+  color: var(--color-ink-800);
+}
+
+.quiz-option__desc {
+  font: var(--font-weight-regular) 12px/16px var(--font-body);       /* TODO figma: tamaño */
+  color: var(--color-gray-700);
+}
+
+@media (hover: hover) {
+  .quiz-option__input:not(:checked):hover + .quiz-option__body {
+    border-color: var(--color-primary);                              /* propuesta: hover no definido */
+  }
+}
+
+.quiz-option__input:checked + .quiz-option__body {
+  background-color: var(--quiz-option-selected-bg);
+  border-color: var(--quiz-option-selected-border);
+  box-shadow: inset 0 0 0 1px var(--quiz-option-selected-border);    /* 2 px visuales sin mover el layout */
+}
+
+.quiz-option__input:focus-visible + .quiz-option__body {
+  outline: var(--focus-ring);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Navegación: línea, «Volver» a la izquierda, «Siguiente» a la derecha */
+.quiz__nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;                    /* TODO figma */
+  padding-top: 20px;                   /* TODO figma */
+  border-top: 1px solid var(--quiz-nav-border);
+}
+
+.quiz__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;                            /* TODO figma */
+  padding: 8px 0;
+  border: 0;
+  background: none;
+  font: var(--font-weight-semibold) 15px/1 var(--font-display);      /* TODO figma: tamaño */
+  color: var(--color-gray-700);        /* TODO figma: color activo de «Volver» (no leído) */
+  cursor: pointer;
+  transition: color var(--motion-feedback) var(--ease-out);
+}
+
+.quiz__back img { filter: none; }
+.quiz__back:disabled { color: var(--color-gray-450); cursor: default; }   /* Figma: gris del estado inicial */
+.quiz__back:disabled img { opacity: 1; }
+.quiz__back:not(:disabled) img { opacity: .6; }
+
+.quiz__next {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-fg);
+}
+
+.quiz__next:disabled {                 /* hoja de estados: deshabilitado */
+  background-color: var(--btn-disabled-bg);
+  color: var(--btn-disabled-fg);
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .quiz__next:hover:not(:disabled) { background-color: var(--btn-primary-bg-hover); }
+}
+
+.quiz__next:not(:disabled) .btn__icon { filter: brightness(0) invert(1); }   /* flecha blanca sobre verde */
+
+/* Resultado (el diseño de Figma no lo define: estructura de la guía) */
+.quiz-result { flex: 1; display: flex; flex-direction: column; gap: 16px; }
+.quiz-result__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+
+.quiz-result__chips li {
+  padding: 6px 12px;                   /* TODO figma: chips no leídos */
+  border-radius: var(--radius-pill);
+  background-color: var(--color-primary-soft);
+  font: var(--font-weight-semibold) 13px/18px var(--font-display);
+  color: var(--color-teal-700);
+}
+
+.quiz-result__product { display: flex; justify-content: center; margin: 0; padding: 0; list-style: none; }
+.quiz-result__restart { align-self: flex-start; }
+.quiz-result__restart .btn__icon { filter: none; }
+
+/* Transición entre pasos: la anima JS con WAAPI (150 ms salida / 250 ms entrada) */
+
+/* ---------- FAQ -------------------------------------------------------- */
+.faq__inner {
+  display: grid;
+  grid-template-columns: 1fr var(--split-card-width);
+  align-items: center;
+  gap: 48px;                           /* TODO figma */
+  max-width: var(--container-width);
+  margin-inline: auto;
+}
+
+.faq__intro { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 12px; }
+.faq__art { width: 220px; height: 200px; }
+
+.faq__heading {
+  margin: 0;
+  max-width: 320px;                    /* TODO figma: ancho del título (corta en 3 líneas) */
+  font: var(--font-weight-bold) 30px/38px var(--font-display);
+  color: var(--color-teal-900);
+}
+
+.faq__help {
+  margin: 0;
+  font: var(--font-weight-regular) 13px/18px var(--font-body);       /* TODO figma: tamaño y color */
+  color: var(--color-gray-700);
+}
+
+.faq__list { display: grid; gap: 12px; }  /* TODO figma: separación entre preguntas */
+
+.faq-item {
+  border-radius: var(--radius-lg);     /* TODO figma: radio y borde del ítem */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-gray-200);
+}
+
+.faq-item__heading { margin: 0; }
+
+.faq-item__button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  height: var(--faq-header-height);
+  padding-inline: var(--faq-header-padding-x);
+  border: 0;
+  border-radius: inherit;
+  background: none;
+  text-align: left;
+  font: var(--font-weight-semibold) 16px/1 var(--font-display);
+  color: var(--color-ink-800);
+  cursor: pointer;
+}
+
+.faq-item__chevron {
+  flex: none;
+  width: var(--icon-size-lg);
+  height: var(--icon-size-lg);
+  transform: rotate(90deg);            /* TODO figma: dirección del chevron cerrado (icon-chevron apunta a la derecha) */
+  transition: transform var(--motion-exit) var(--ease-out);
+}
+
+.faq-item.is-open .faq-item__chevron { transform: rotate(-90deg); }
+
+.faq-item__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows var(--motion-enter) var(--ease-out),
+    opacity var(--motion-enter) var(--ease-out);
+}
+
+.faq-item.is-open .faq-item__panel { grid-template-rows: 1fr; opacity: 1; }
+.faq-item__panel-inner { overflow: hidden; min-height: 0; }
+
+.faq-item__answer {
+  margin: 0;
+  padding: 0 var(--faq-header-padding-x) 20px;    /* TODO figma: padding inferior de la respuesta */
+  font: var(--font-weight-regular) 15px/24px var(--font-body);
+  color: var(--color-gray-700);
+}
+
+/* ---------- Footer ----------------------------------------------------- */
+.site-footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--footer-height);
+  background-color: var(--footer-bg);
+}
+
+.site-footer__text {
+  margin: 0;
+  font: var(--font-weight-regular) 12px/16px var(--font-body);      /* TODO figma: tamaño del texto del footer */
+  color: var(--footer-fg);
+}
+
+@media (max-width: 1023px) {
+  .quiz__inner, .faq__inner { grid-template-columns: 1fr; gap: 32px; }   /* criterio mobile */
+  .quiz { padding-inline: var(--mobile-padding-x, 16px); }
+  .quiz { padding-block: 48px; min-height: 0; }                            /* criterio mobile */
+  .quiz__card { padding: 24px 16px; }                                      /* criterio mobile */
+  .quiz-step__options { grid-template-columns: 1fr; }                      /* criterio mobile */
+  .quiz-step__options--3 .quiz-option:last-child:nth-child(odd) { grid-column: auto; }
+  .quiz__nav .btn { min-height: 44px; }
+  .faq { padding-inline: var(--mobile-padding-x, 16px); }                  /* criterio mobile */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz__progress-seg, .faq-item__panel, .faq-item__chevron { transition: none; }
+}
+
+/* Vitrina sin slider (mobile): las 4 primeras cards en la misma grilla de 2 columnas que «Ver más» */
+@media (max-width: 1023px) {
+  .carousel__viewport { overflow: visible; margin-inline: 0; padding: 0; scroll-snap-type: none; }
+  .carousel__track {
+    display: grid;
+    grid-template-columns: repeat(var(--showcase-columns-mobile), var(--card-width));
+    justify-content: center;
+    column-gap: var(--mobile-card-gap);
+  }
+  .carousel__track > .showcase__item { flex: none; }
+}
+
+
+/* ==========================================================================
+   12. HERO · MARCAS · BANNER SKIN ANALYZER
+   Medidas leídas en Figma (panel de propiedades). Lo marcado TODO figma no
+   se leyó; los valores puestos ahí son aproximaciones tomadas de la vista.
+   ========================================================================== */
+:root {
+  /* Hero */
+  --hero-content-padding-left: 64px;     /* TODO figma: medido a ojo sobre el frame */
+  --hero-art-width: 600px;               /* frame «Icon» 600 × 520 */
+  --hero-art-height: 520px;
+  --hero-art-right: 52px;                /* TODO figma: posición del frame (medida a ojo) */
+  --hero-art-top: -80px;                 /* TODO figma: igual; la imagen sobresale del banner por arriba */
+  --hero-stamp-size: 124px;
+  --hero-stamp-rotation: 8deg;
+  --hero-stamp-top: -36px;               /* TODO figma: medido a ojo */
+  --hero-stamp-right: 25px;              /* TODO figma: medido a ojo */
+  --hero-shadow-stamp: 0 8px 20px rgb(3 54 58 / 25%);
+  /* Marcas */
+  --brand-card-height: 171px;
+  --brand-card-radius: 8px;
+  --brand-card-gap: 16px;
+  --brand-card-gradient: linear-gradient(135deg, #F8F2C8 0%, #FFD292 100%);   /* tarjeta 1 leída; TODO figma: las otras 4 (se usa la misma) */
+  /* Skin Analyzer */
+  --skin-box-height: 208px;
+  --skin-box-radius: 12px;
+  --skin-box-gradient: linear-gradient(90deg, #FB51BD 0%, #FB7FCF 55%, #F4D182 100%);  /* TODO figma: Figma lista #FB7FCF, #FB51BD, #F4D182 y #EDB2D1; orden y ángulo PROVISORIOS */
+}
+
+/* ---------- Hero ------------------------------------------------------- */
+.hero__banner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding-left: var(--hero-content-padding-left);
+}
+
+.hero__content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  max-width: 560px;                    /* TODO figma */
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 18px;                    /* TODO figma: separaciones del bloque de texto */
+  padding: 6px 14px 6px 10px;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-sun-500);
+  font: var(--font-weight-semibold) 13px/18px var(--font-display);
+  color: var(--color-sun-ink);
+}
+
+.hero__title {
+  margin: 0 0 14px;                    /* TODO figma */
+  max-width: 460px;                    /* TODO figma: corta tras «sol» */
+  font: var(--font-weight-bold) var(--text-h1-size)/var(--text-h1-line) var(--font-display);
+  letter-spacing: var(--text-h1-tracking);
+  color: var(--color-text-inverse);
+}
+
+.hero__lead {
+  margin: 0 0 28px;                    /* TODO figma */
+  max-width: 540px;                    /* TODO figma */
+  font: var(--font-weight-regular) 18px/28px var(--font-display);
+  color: var(--color-text-inverse);
+}
+
+.hero__actions { display: flex; gap: 16px; margin-bottom: 16px; }   /* TODO figma: gap y separaciones */
+
+.hero__note {
+  margin: 0;
+  font: var(--font-weight-regular) var(--text-small-size)/var(--text-small-line) var(--font-body);
+  color: var(--color-text-inverse);
+}
+
+.hero__art {
+  position: absolute;
+  z-index: 1;
+  top: var(--hero-art-top);
+  right: var(--hero-art-right);
+  width: var(--hero-art-width);
+  height: var(--hero-art-height);
+  pointer-events: none;
+}
+
+.hero__art > img, .hero__products { position: absolute; }
+.hero__halo  { left: 38px;  top: -10px; width: 424px; height: 424px; }
+.hero__sun   { left: 82px;  top: 34px;  width: 336px; height: 336px; }
+.hero__spark--28 { left: 82px;  top: 106px; }
+.hero__spark--16 { left: 142px; top: 52px; }
+.hero__spark--22 { left: 549px; top: 109px; }
+.hero__spark--14 { left: 533px; top: 293px; }
+
+.hero__products { left: 118px; top: 52px; width: 482px; height: 456px; }
+
+.hero__product {
+  position: absolute;
+  object-fit: contain;                 /* TODO figma: en Figma son recortes («Crop») de la imagen; aquí se ajustan al recuadro */
+  object-position: bottom;
+}
+.hero__product--isdin   { left: 0;       top: 30px; width: 107px; height: 410px; z-index: 1; }
+.hero__product--eucerin { left: 79px;    top: 0;    width: 274px; height: 456px; z-index: 2; }
+.hero__product--lrp     { left: 316px;   top: 66px; width: 167px; height: 369px; z-index: 3; }
+
+.hero__stamp {
+  position: absolute;
+  z-index: 3;
+  top: var(--hero-stamp-top);
+  right: var(--hero-stamp-right);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: var(--hero-stamp-size);
+  height: var(--hero-stamp-size);
+  margin: 0;
+  border: 4px solid var(--color-white);
+  border-radius: 50%;
+  background-color: var(--color-red-500);
+  box-shadow: var(--hero-shadow-stamp);
+  transform: rotate(var(--hero-stamp-rotation));
+  font-family: var(--font-display);
+  color: var(--color-white);
+  text-align: center;
+}
+
+.hero__stamp-small { font: var(--font-weight-semibold) 12px/16px var(--font-display); }   /* TODO figma: tamaño de «Hasta» y «DCTO» */
+.hero__stamp-big { font: var(--font-weight-bold) 34px/40px var(--font-display); }          /* «30%»: caja de 81 × 40; TODO figma: tamaño */
+
+/* Entrada del hero (propuesta, una vez por carga): 250 ms, escalonada de 60 ms */
+@media (prefers-reduced-motion: no-preference) {
+  .hero__content > * {
+    animation: hero-in var(--motion-enter) var(--ease-out) both;
+  }
+  .hero__content > :nth-child(2) { animation-delay: 60ms; }
+  .hero__content > :nth-child(3) { animation-delay: 120ms; }
+  .hero__content > :nth-child(4) { animation-delay: 180ms; }
+  .hero__content > :nth-child(5) { animation-delay: 240ms; }
+  .hero__art { animation: hero-art-in var(--motion-enter) var(--ease-out) both; }
+  .hero__stamp { animation: hero-stamp-in var(--motion-enter) var(--ease-out) both; }
+}
+
+@keyframes hero-in { from { opacity: 0; transform: translateY(12px); } }
+@keyframes hero-art-in { from { opacity: 0; transform: translateX(16px); } }
+@keyframes hero-stamp-in { from { opacity: 0; transform: rotate(var(--hero-stamp-rotation)) scale(.9); } }
+
+/* ---------- Marcas ----------------------------------------------------- */
+.brands__title {
+  max-width: var(--container-width);
+  height: 48px;
+  margin: 0 auto;
+  font: var(--font-weight-bold) 32px/48px var(--font-display);       /* Figma: font/heading/md */
+  text-align: center;
+  color: var(--color-heading);         /* TODO figma: color del título */
+}
+
+.brands__grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: var(--brand-card-gap);
+  width: 100%;
+  max-width: var(--container-width);
+  margin: 0 auto;
+  padding: 0;
+  list-style: none;
+}
+
+.brand-card { grid-column: span 2; height: var(--brand-card-height); }
+.brand-card--1, .brand-card--2 { grid-column: span 3; }
+
+.brand-card__link {
+  position: relative;
+  display: block;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--brand-card-radius);
+  background-image: var(--brand-card-gradient);
+  text-decoration: none;
+}
+
+.brand-card__logo {
+  position: absolute;
+  z-index: 1;
+  top: 24px;                           /* TODO figma: caja del logo (posición, tamaño, radio) */
+  left: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 112px;
+  height: 64px;
+  padding: 8px;
+  box-sizing: border-box;
+  border-radius: 8px;
+  background-color: var(--color-white);
+}
+
+.brand-card__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+
+.brand-card__products {
+  position: absolute;
+  inset: 0 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  max-width: 70%;
+}
+
+.brand-card__product { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom right; }   /* TODO figma: tamaños de las imágenes de producto */
+
+.brand-card__link:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
+
+.brands__actions { display: flex; justify-content: center; }
+
+/* ---------- Banner Skin Analyzer -------------------------------------- */
+.skin-banner__box {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: var(--container-width);
+  height: var(--skin-box-height);
+  margin-inline: auto;
+  border-radius: var(--skin-box-radius);
+  background-image: var(--skin-box-gradient);
+}
+
+.skin-banner__content {
+  position: absolute;
+  top: 50%;
+  left: 42px;
+  width: 594px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  transform: translateY(-50%);
+}
+
+.skin-banner__title {
+  margin: 0;
+  font: var(--font-weight-medium) 36px/43px var(--font-display);     /* TODO figma: tamaño y pesos del titular (medido a ojo) */
+  color: var(--color-text-inverse);
+}
+
+.skin-banner__title strong { font-weight: var(--font-weight-bold); }
+
+.skin-banner__phone { position: absolute; object-fit: contain; }
+.skin-banner__phone--back  { left: 694px; top: -8px;  width: 172px; height: 235px; }   /* TODO figma: en Figma van con rotación propia (20,29° y 6,63°) */
+.skin-banner__phone--mid   { left: 801px; top: -50px; width: 179px; height: 248px; }
+.skin-banner__phone--front { left: 930px; top: -67px; width: 212px; height: 275px; }
+.skin-banner__spark { position: absolute; left: 1090px; top: 150px; }   /* TODO figma: posición del destello */
+
+@media (max-width: 1023px) {
+  .hero { padding-block: 32px 24px; padding-inline: var(--mobile-padding-x, 16px); }          /* criterio mobile */
+  .hero__banner { flex-direction: column; align-items: stretch; min-height: 0; padding: 32px 20px 0; }
+  .hero__title { font-size: 34px; line-height: 40px; max-width: none; }                        /* criterio mobile */
+  .hero__actions { flex-direction: column; }
+  .hero__art {
+    position: relative; top: auto; right: auto; align-self: center;
+    width: var(--hero-art-width); height: var(--hero-art-height);
+    transform: scale(.55); transform-origin: top center; margin-bottom: -230px;               /* criterio mobile */
+  }
+  .hero__stamp { top: -24px; right: 16px; }
+  .brands { padding-inline: var(--mobile-padding-x, 16px); }
+  .brands__grid { grid-template-columns: 1fr; }
+  .brand-card, .brand-card--1, .brand-card--2 { grid-column: auto; }
+  .skin-banner { padding-inline: var(--mobile-padding-x, 16px); }
+  .skin-banner__box { height: auto; min-height: var(--skin-box-height); padding: 24px 20px 0; display: flex; flex-direction: column; }
+  .skin-banner__content { position: static; width: auto; transform: none; }
+  .skin-banner__title { font-size: 26px; line-height: 32px; }
+  .skin-banner__art { position: relative; height: 180px; overflow: hidden; }
+  .skin-banner__phone--back  { left: 5%;  top: 20px; }
+  .skin-banner__phone--mid   { left: 30%; top: 10px; }
+  .skin-banner__phone--front { left: 55%; top: 0; }
+  .skin-banner__spark { display: none; }
 }

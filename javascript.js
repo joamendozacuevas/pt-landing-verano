@@ -282,6 +282,10 @@ const PRODUCTS = [
 
 const VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
 
+/* Mobile (< 1024): el carrusel usa scroll nativo con scroll-snap; sin flechas.
+   Debe coincidir con el @media (max-width: 1023px) de style.css. */
+const MOBILE = window.matchMedia('(max-width: 1023px)');
+
 
 /* --------------------------------------------------------------------------
    2. UTILIDADES
@@ -401,9 +405,6 @@ function initShowcase() {
   const tabs = [...root.querySelectorAll('[role="tab"]')];
   const panel = root.querySelector('#showcase-panel');
   const track = root.querySelector('#showcase-track');
-  const prev = root.querySelector('.carousel__arrow--prev');
-  const next = root.querySelector('.carousel__arrow--next');
-  const steps = root.querySelector('.carousel__steps');
   const more = root.querySelector('#showcase-more');
   const moreGrid = more.querySelector('.showcase__grid');
   const moreBtn = root.querySelector('.showcase__more-btn');
@@ -419,71 +420,19 @@ function initShowcase() {
   const current = () => byCategory(state.category);
   const hasMore = () => current().length > VISIBLE;
 
-  /* ---- Carrusel ---- */
-  const stepSize = () => {
-    const first = track.firstElementChild;
-    if (!first) return 0;
-    return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
-  };
-
-  function updateCarousel() {
-    const items = [...track.children];
-    const active = items.length > VISIBLE;
-    const maxIndex = Math.max(0, items.length - VISIBLE);
-    state.index = Math.min(state.index, maxIndex);
-
-    prev.hidden = !active;
-    next.hidden = !active;
-    steps.hidden = !active;
-
-    track.style.transform = state.index ? `translateX(${-state.index * stepSize()}px)` : '';
-    prev.setAttribute('aria-disabled', String(state.index === 0));
-    next.setAttribute('aria-disabled', String(state.index === maxIndex));
-
-    /* Lo que no se ve no recibe foco */
-    items.forEach((item, i) => {
-      item.inert = i < state.index || i >= state.index + VISIBLE;
-    });
-
-    /* Steps: una posición por cada índice posible (N − 3) */
-    if (active) {
-      if (steps.children.length !== maxIndex + 1) {
-        steps.replaceChildren(...Array.from({ length: maxIndex + 1 }, () => {
-          const dot = document.createElement('span');
-          dot.className = 'carousel__step';
-          return dot;
-        }));
-      }
-      [...steps.children].forEach((dot, i) => dot.toggleAttribute('data-active', i === state.index));
-    } else {
-      steps.replaceChildren();
-    }
-  }
-
-  function move(delta) {
-    const maxIndex = Math.max(0, track.children.length - VISIBLE);
-    const target = Math.min(maxIndex, Math.max(0, state.index + delta));
-    if (target === state.index) return;
-    state.index = target;
-    updateCarousel();
-    const total = track.children.length;
-    status.textContent = `Productos ${state.index + 1} a ${state.index + VISIBLE} de ${total}`;
-  }
-
-  prev.addEventListener('click', () => move(-1));
-  next.addEventListener('click', () => move(1));
+  const viewport = track.parentElement; /* sin slider: solo 4 cards; el resto con «Ver más productos» */
 
   /* ---- Render de la tab activa ---- */
   function render() {
     const list = current();
     const expanded = state.expanded && hasMore();
-    const inTrack = expanded ? list.slice(0, VISIBLE) : list;
+    const inTrack = list.slice(0, VISIBLE); /* sin slider: siempre las primeras 4 */
     const inMore = expanded ? list.slice(VISIBLE) : [];
 
     track.replaceChildren(...inTrack.map(renderCard));
     moreGrid.replaceChildren(...inMore.map(renderCard));
     setMore(expanded);
-    updateCarousel();
+    root.querySelector('.showcase__actions').hidden = !hasMore(); /* sin más productos, no hay botón */
   }
 
   /* ---- «Ver más productos» ----
@@ -498,7 +447,6 @@ function initShowcase() {
   moreBtn.addEventListener('click', () => {
     if (!hasMore()) return;
     state.expanded = !state.expanded;
-    state.index = 0;
     render();
     const extra = current().length - VISIBLE;
     status.textContent = state.expanded
@@ -576,9 +524,6 @@ function initShowcase() {
     status.textContent = `Mostrando ${n} ${n === 1 ? 'producto' : 'productos'} de ${tab.dataset.label}`;
   }
 
-  /* Si cambia el ancho, recalcula el desplazamiento del carrusel */
-  new ResizeObserver(() => updateCarousel()).observe(track.parentElement);
-
   render();
 }
 
@@ -640,6 +585,12 @@ function initHeader() {
       if (current && link === current.link) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    /* Mobile: el menú se desplaza en horizontal; se lleva el enlace activo a la vista */
+    if (current && MOBILE.matches) {
+      const nav = header.querySelector('.site-nav');
+      const padding = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart) || 0;
+      nav.scrollTo({ left: current.link.parentElement.offsetLeft - padding });
+    }
   }
 
   new IntersectionObserver(([entry]) => {
@@ -661,8 +612,170 @@ function initHeader() {
 }
 
 
+/* --------------------------------------------------------------------------
+   7. QUIZ
+   Pasos 1 a 3 (Figma). Progreso, transición y resultado: propuestas
+   (docs/Guia_landing_completa, Fase 6); no están definidas en Figma.
+   -------------------------------------------------------------------------- */
+const QUIZ_LABELS = {
+  skin: { seca: 'Piel seca', mixta: 'Piel mixta', grasa: 'Piel grasa', sensible: 'Piel sensible' },
+  activity: { ciudad: 'Ciudad', playa: 'Playa o piscina', deporte: 'Deporte', montana: 'Montaña' },
+  zone: { rostro: 'Rostro', cuerpo: 'Cuerpo', 'rostro-cuerpo': 'Rostro y cuerpo' },
+};
+
+/* TODO contenido: reglas de ejemplo para la prueba (no es asesoría médica).
+   Se elige entre los productos de la vitrina con stock: primero por zona
+   (la tab de la vitrina), luego por preferencia de piel / actividad. */
+const QUIZ_RULES = {
+  zoneCategory: { rostro: 'rostro', cuerpo: 'cuerpo', 'rostro-cuerpo': 'rostro' },
+  skinPrefers: { grasa: 'oil-control', mixta: 'oil-control', seca: 'hydro', sensible: null },
+  activityCategory: { deporte: 'deportistas' },
+};
+
+function quizRecommend(answers) {
+  const stock = PRODUCTS.filter((p) => p.inStock);
+  const inZone = stock.filter((p) => p.categories.includes(QUIZ_RULES.zoneCategory[answers.zone]));
+  const pool = inZone.length ? inZone : stock;
+  const score = (p) => {
+    let n = 0;
+    const key = QUIZ_RULES.skinPrefers[answers.skin];
+    if (key && p.id.includes(key)) n += 2;
+    const cat = QUIZ_RULES.activityCategory[answers.activity];
+    if (cat && p.categories.includes(cat)) n += 1;
+    return n;
+  };
+  return pool.reduce((best, p) => (score(p) > score(best) ? p : best), pool[0]);
+}
+
+function initQuiz() {
+  const card = document.getElementById('quiz-card');
+  if (!card) return;
+
+  const steps = [...card.querySelectorAll('.quiz-step')];
+  const names = ['skin', 'activity', 'zone'];
+  const result = document.getElementById('quiz-result');
+  const nav = document.getElementById('quiz-nav');
+  const back = document.getElementById('quiz-back');
+  const next = document.getElementById('quiz-next');
+  const nextLabel = document.getElementById('quiz-next-label');
+  const progress = card.querySelector('.quiz__progress');
+  const segs = [...card.querySelectorAll('.quiz__progress-seg')];
+  const status = document.getElementById('quiz-status');
+  const answers = { skin: null, activity: null, zone: null };
+  let step = 1;
+  let busy = false;
+
+  const selected = (name) => card.querySelector(`input[name="${name}"]:checked`)?.value ?? null;
+
+  function sync() {
+    next.disabled = answers[names[step - 1]] === null;     /* «Siguiente» deshabilitado hasta elegir */
+    back.disabled = step === 1;
+    nextLabel.textContent = step === 3 ? 'Ver mi resultado' : 'Siguiente';
+    segs.forEach((s, i) => s.classList.toggle('is-done', i < step));
+    progress.setAttribute('aria-valuenow', String(step));
+    progress.setAttribute('aria-valuetext', `Pregunta ${step} de 3`);
+  }
+
+  async function swap(from, to, dir, focusEl) {
+    const out = motion('--motion-exit');
+    const inn = motion('--motion-enter');
+    busy = true;
+    if (out > 0 && from) {
+      const a = from.animate(
+        [{ opacity: 1, transform: 'translateX(0)' }, { opacity: 0, transform: `translateX(${-16 * dir}px)` }],
+        { duration: out, easing: easing('--ease-in'), fill: 'forwards' },
+      );
+      await Promise.race([a.finished.catch(() => {}), new Promise((r) => setTimeout(r, out))]);
+    }
+    if (from) { from.hidden = true; from.getAnimations().forEach((x) => x.cancel()); }
+    to.hidden = false;
+    if (inn > 0) {
+      to.animate(
+        [{ opacity: 0, transform: `translateX(${16 * dir}px)` }, { opacity: 1, transform: 'translateX(0)' }],
+        { duration: inn, easing: easing('--ease-out') },
+      );
+    }
+    focusEl?.focus({ preventScroll: true });
+    busy = false;
+  }
+
+  function go(to, dir) {
+    if (busy) return;
+    const from = steps[step - 1];
+    step = to;
+    sync();
+    const target = steps[step - 1];
+    status.textContent = `Pregunta ${step} de 3`;
+    swap(from, target, dir, target.querySelector('.quiz-step__title'));
+  }
+
+  function showResult() {
+    const p = quizRecommend(answers);
+    document.getElementById('quiz-chips').replaceChildren(
+      ...names.map((n) => {
+        const li = document.createElement('li');
+        li.textContent = QUIZ_LABELS[n][answers[n]];
+        return li;
+      }),
+    );
+    document.getElementById('quiz-product').replaceChildren(renderCard(p));
+    nav.hidden = true;
+    progress.hidden = true;
+    status.textContent = 'Resultado listo';
+    swap(steps[2], result, 1, document.getElementById('quiz-result-title'));
+  }
+
+  function restart() {
+    if (busy) return;
+    card.querySelectorAll('input[type="radio"]').forEach((r) => { r.checked = false; });
+    names.forEach((n) => { answers[n] = null; });
+    step = 1;
+    nav.hidden = false;
+    progress.hidden = false;
+    sync();
+    status.textContent = 'Pregunta 1 de 3';
+    swap(result, steps[0], -1, steps[0].querySelector('.quiz-step__title'));
+  }
+
+  card.addEventListener('change', (e) => {
+    if (!e.target.matches('input[type="radio"]')) return;
+    answers[e.target.name] = selected(e.target.name);
+    sync();
+  });
+  next.addEventListener('click', () => (step === 3 ? showResult() : go(step + 1, 1)));
+  back.addEventListener('click', () => go(step - 1, -1));
+  document.getElementById('quiz-restart').addEventListener('click', restart);
+  sync();
+}
+
+
+/* --------------------------------------------------------------------------
+   8. FAQ (acordeón: una pregunta abierta a la vez; la primera, al cargar)
+   -------------------------------------------------------------------------- */
+function initFaq() {
+  const items = [...document.querySelectorAll('.faq-item')];
+  if (!items.length) return;
+
+  const setOpen = (item, open) => {
+    item.classList.toggle('is-open', open);
+    item.querySelector('.faq-item__button').setAttribute('aria-expanded', String(open));
+    item.querySelector('.faq-item__panel').inert = !open;
+  };
+
+  items.forEach((item) => {
+    item.querySelector('.faq-item__button').addEventListener('click', () => {
+      const open = !item.classList.contains('is-open');
+      items.forEach((other) => { if (other !== item) setOpen(other, false); });
+      setOpen(item, open);
+    });
+  });
+}
+
+
 document.addEventListener('DOMContentLoaded', () => {
   initAnnouncement();
   initHeader();
   initShowcase();
+  initQuiz();
+  initFaq();
 });
