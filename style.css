@@ -26,6 +26,7 @@
    7. Card de producto ............... .card
    8. Vitrina ........................ .showcase, .carousel, «Ver más»
    9. Barra de anuncio y header ...... .skip-link, .announcement, .site-header, .site-nav
+  10. Mobile (< 1024 y ≤ 480) ........ toast, header y vitrina (criterio mobile)
 
    Fuente de valores: docs/Valores_Figma.md (leído en Figma el 18-12-2026)
    y los SVG exportados de Figma (assets/img).
@@ -1370,4 +1371,161 @@ html {
   text-decoration-color: var(--nav-active-color);
   text-decoration-thickness: var(--nav-active-thickness);
   text-underline-offset: var(--nav-active-offset);
+}
+
+
+/* ==========================================================================
+   10. MOBILE · toast, header y vitrina
+   Figma no tiene diseño mobile: cada valor propio de esta sección está
+   marcado «criterio mobile»; el resto reutiliza tokens de Figma.
+   El diseño desktop (≥ 1024 px) no cambia: todo va dentro de estos @media.
+   ========================================================================== */
+@media (max-width: 1023px) {
+  :root {
+    --mobile-padding-x: 16px;        /* criterio mobile */
+    --touch-target: 44px;            /* criterio mobile: área táctil mínima */
+    --header-brand-row: 56px;        /* criterio mobile: fila de logo y etiqueta */
+    --header-height: calc(var(--header-brand-row) + var(--touch-target));  /* criterio mobile: 2 filas = 100 */
+    --header-sticky-height: var(--header-height);  /* criterio mobile: el compacto conserva las 2 filas (el menú sigue visible) */
+    --header-padding-x: var(--mobile-padding-x);
+    --header-sticky-padding-x: var(--mobile-padding-x);
+    --nav-gap: 24px;                 /* criterio mobile */
+    --btn-md-height: var(--touch-target);  /* criterio mobile: «Agregar» ≥ 44 (la card pasa de 440 a 444) */
+    --mobile-card-width: var(--card-width);  /* criterio mobile: la card de Figma (282) conserva alto y proporciones; en 360 es el 86 % y asoma la siguiente */
+    --mobile-card-gap: 16px;         /* criterio mobile */
+    /* Steps: no existen en Figma; en mobile son la única guía del carrusel */
+    --carousel-steps-gap: 8px;       /* criterio mobile */
+    --carousel-step-size: 8px;       /* criterio mobile */
+    --carousel-step-active-width: 24px;  /* criterio mobile */
+    --carousel-step-color: var(--color-gray-300);        /* criterio mobile (token de Figma) */
+    --carousel-step-active-color: var(--color-teal-700); /* criterio mobile (token de Figma) */
+    --showcase-columns-mobile: 2;    /* criterio mobile: grilla de «Ver más» */
+  }
+
+  /* Filas con scroll horizontal sin barra visible */
+  .site-nav,
+  .showcase__tabs,
+  .carousel__viewport {
+    scrollbar-width: none;
+  }
+
+  .site-nav::-webkit-scrollbar,
+  .showcase__tabs::-webkit-scrollbar,
+  .carousel__viewport::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ---- Toast: 2–3 líneas, X con área táctil de 44 ---- */
+  .announcement {
+    height: auto;
+    padding-inline: var(--mobile-padding-x);
+  }
+
+  .announcement__close {
+    width: var(--touch-target);
+    height: var(--touch-target);
+    /* criterio mobile: el área de 44 crece hacia afuera y no agranda la barra */
+    margin-block: calc((var(--icon-size-xl) - var(--touch-target)) / 2);
+    margin-inline-end: calc((var(--icon-size-xl) - var(--touch-target)) / 2);
+  }
+
+  /* ---- Header: logo y etiqueta arriba; menú en una segunda fila desplazable ---- */
+  .site-header__row {
+    display: grid;
+    grid-template-rows: var(--header-brand-row) var(--touch-target);
+    padding-block: 0;
+    border-top-width: 0;
+  }
+
+  .site-header__brand {
+    min-width: 0;
+  }
+
+  .site-nav {
+    position: relative;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x proximity;
+  }
+
+  .site-nav__list {
+    width: max-content;
+  }
+
+  .site-nav__list > li {
+    scroll-snap-align: start;
+  }
+
+  .site-nav__link {
+    min-height: var(--touch-target);
+    white-space: nowrap;
+  }
+
+  /* ---- Vitrina ---- */
+  .showcase__inner {
+    padding-inline: var(--mobile-padding-x);
+  }
+
+  .showcase__tabs {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x proximity;
+  }
+
+  .showcase__tabs .tab {
+    flex: none;
+    scroll-snap-align: start;
+  }
+
+  /* Carrusel nativo: se arrastra; sin flechas; los steps se mantienen */
+  .carousel__arrow {
+    display: none;
+  }
+
+  .carousel__viewport {
+    overflow-x: auto;
+    margin-inline: calc(-1 * var(--mobile-padding-x));
+    padding-inline: var(--mobile-padding-x);
+    /* criterio mobile: deja ver la sombra y el foco de la card dentro del scroll */
+    padding-block: var(--focus-ring-offset) calc(var(--focus-ring-offset) * 5);
+    scroll-padding-inline: var(--mobile-padding-x);
+    scroll-snap-type: x mandatory;
+    overscroll-behavior-x: contain;
+  }
+
+  .carousel__track {
+    gap: var(--mobile-card-gap);
+    transform: none;
+  }
+
+  .carousel__track > .showcase__item {
+    flex: 0 0 var(--mobile-card-width);
+    scroll-snap-align: start;
+  }
+
+  .showcase__grid {
+    grid-template-columns: repeat(var(--showcase-columns-mobile), var(--card-width));
+    justify-content: center;
+    column-gap: var(--mobile-card-gap);
+  }
+
+  .showcase__more-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  :root {
+    --logo-width: 150px;             /* criterio mobile: logo + etiqueta caben en 328 */
+    --logo-height: auto;             /* criterio mobile: mantiene la proporción del SVG */
+    --header-tag-icon-size: 28px;    /* criterio mobile */
+    --header-tag-font-size: 14px;    /* criterio mobile */
+    --showcase-columns-mobile: 1;    /* criterio mobile */
+  }
 }

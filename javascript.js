@@ -282,6 +282,10 @@ const PRODUCTS = [
 
 const VISIBLE = 4; // cards que caben en una fila de 1200 (4 × 282 + 3 × 24)
 
+/* Mobile (< 1024): el carrusel usa scroll nativo con scroll-snap; sin flechas.
+   Debe coincidir con el @media (max-width: 1023px) de style.css. */
+const MOBILE = window.matchMedia('(max-width: 1023px)');
+
 
 /* --------------------------------------------------------------------------
    2. UTILIDADES
@@ -426,7 +430,39 @@ function initShowcase() {
     return first.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 0);
   };
 
+  const viewport = track.parentElement;
+
+  function setSteps(count, active) {
+    if (steps.children.length !== count) {
+      steps.replaceChildren(...Array.from({ length: count }, () => {
+        const dot = document.createElement('span');
+        dot.className = 'carousel__step';
+        return dot;
+      }));
+    }
+    [...steps.children].forEach((dot, i) => dot.toggleAttribute('data-active', i === active));
+  }
+
+  /* Mobile: una posición por card; la activa sale del scroll */
+  function updateMobileCarousel() {
+    const items = [...track.children];
+    const active = items.length > 1;
+    prev.hidden = true;
+    next.hidden = true;
+    steps.hidden = !active;
+    track.style.transform = '';
+    items.forEach((item) => { item.inert = false; });
+    const size = stepSize();
+    const index = size ? Math.min(items.length - 1, Math.round(viewport.scrollLeft / size)) : 0;
+    if (active) setSteps(items.length, index);
+    else steps.replaceChildren();
+  }
+
   function updateCarousel() {
+    if (MOBILE.matches) {
+      updateMobileCarousel();
+      return;
+    }
     const items = [...track.children];
     const active = items.length > VISIBLE;
     const maxIndex = Math.max(0, items.length - VISIBLE);
@@ -446,19 +482,25 @@ function initShowcase() {
     });
 
     /* Steps: una posición por cada índice posible (N − 3) */
-    if (active) {
-      if (steps.children.length !== maxIndex + 1) {
-        steps.replaceChildren(...Array.from({ length: maxIndex + 1 }, () => {
-          const dot = document.createElement('span');
-          dot.className = 'carousel__step';
-          return dot;
-        }));
-      }
-      [...steps.children].forEach((dot, i) => dot.toggleAttribute('data-active', i === state.index));
-    } else {
-      steps.replaceChildren();
-    }
+    if (active) setSteps(maxIndex + 1, state.index);
+    else steps.replaceChildren();
   }
+
+  /* Mobile: los steps siguen el arrastre */
+  let scrollFrame = 0;
+  viewport.addEventListener('scroll', () => {
+    if (!MOBILE.matches || scrollFrame) return;
+    scrollFrame = requestAnimationFrame(() => {
+      scrollFrame = 0;
+      updateMobileCarousel();
+    });
+  }, { passive: true });
+
+  MOBILE.addEventListener('change', () => {
+    state.index = 0;
+    viewport.scrollLeft = 0;
+    updateCarousel();
+  });
 
   function move(delta) {
     const maxIndex = Math.max(0, track.children.length - VISIBLE);
@@ -481,6 +523,7 @@ function initShowcase() {
     const inMore = expanded ? list.slice(VISIBLE) : [];
 
     track.replaceChildren(...inTrack.map(renderCard));
+    viewport.scrollLeft = 0;
     moreGrid.replaceChildren(...inMore.map(renderCard));
     setMore(expanded);
     updateCarousel();
@@ -640,6 +683,12 @@ function initHeader() {
       if (current && link === current.link) link.setAttribute('aria-current', 'true');
       else link.removeAttribute('aria-current');
     });
+    /* Mobile: el menú se desplaza en horizontal; se lleva el enlace activo a la vista */
+    if (current && MOBILE.matches) {
+      const nav = header.querySelector('.site-nav');
+      const padding = parseFloat(getComputedStyle(nav).scrollPaddingInlineStart) || 0;
+      nav.scrollTo({ left: current.link.parentElement.offsetLeft - padding });
+    }
   }
 
   new IntersectionObserver(([entry]) => {
