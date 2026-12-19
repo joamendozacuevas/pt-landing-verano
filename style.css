@@ -2150,3 +2150,7 @@ html {
 
 /* Sol: giro lento y suave, con la propiedad rotate para no pisar la flotacion */
 @media (prefers-reduced-motion: no-preference) { .hero__sun { animation: sun-float 7s ease-in-out infinite alternate, sun-spin 80s linear infinite; } } @keyframes sun-spin { to { rotate: 360deg; } }
+
+
+/* Mobile: titulo de marcas con aire y sticker de descuento mas chico */
+@media (max-width: 1023px) { .brands__title { height: auto; margin-bottom: 16px; } .hero__stamp { --hero-stamp-size: 88px; border-width: 3px; } .hero__stamp-small { font-size: 9px; line-height: 12px; } .hero__stamp-big { font-size: 24px; line-height: 28px; } }
