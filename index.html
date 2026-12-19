@@ -42,21 +42,66 @@
         </div>
         <nav class="site-nav" aria-label="Principal">
           <ul class="site-nav__list">
-            <li><a class="site-nav__link" href="#">Productos</a></li>              <!-- TODO: sección «Marcas» (fase 5) -->
+            <li><a class="site-nav__link" href="#marcas">Productos</a></li>
             <li><a class="site-nav__link" href="#mas-vendidos">Más vendidos</a></li>
-            <li><a class="site-nav__link" href="#">Encuentra tu protector</a></li> <!-- TODO: sección «Quiz» (fase 6) -->
-            <li><a class="site-nav__link" href="#">Preguntas frecuentes</a></li>   <!-- TODO: sección «FAQ» (fase 7) -->
+            <li><a class="site-nav__link" href="#quiz">Encuentra tu protector</a></li>
+            <li><a class="site-nav__link" href="#faq">Preguntas frecuentes</a></li>
           </ul>
         </nav>
       </div>
     </header>
   </div>
 
-  <!-- Centinela: cuando sale de la pantalla por arriba, el header se compacta.
-       Fase 4: moverlo al final del hero («al pasar el hero», hoja de estados). -->
-  <div class="header-sentinel" id="header-sentinel" aria-hidden="true"></div>
 
   <main id="contenido" tabindex="-1">
+
+    <!-- ================================================================
+         HERO (Figma 4:90 / banner 4:93)
+         Textos y medidas de Figma. Lo no leído lleva TODO figma en el CSS.
+         «Ver productos» y «Encuentra tu protector» van con href="#"
+         (los destinos se completan a mano).
+         ================================================================ -->
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__banner">
+        <div class="hero__content">
+          <p class="hero__badge">
+            <img src="assets/img/icon-sol.svg" alt="" width="16" height="16">
+            Temporada de verano
+          </p>
+          <h1 class="hero__title" id="hero-title">Protégete del sol todo el verano</h1>
+          <p class="hero__lead">Hasta 30% de descuento en protectores solares, after sun y cuidado de la piel.</p>
+          <div class="hero__actions">
+            <a class="btn btn--light" href="#">Ver productos</a>
+            <a class="btn btn--outline-light" href="#">Encuentra tu protector</a>
+          </div>
+          <p class="hero__note">Válido hasta el 28 de febrero de 2027 o hasta agotar stock.</p>
+        </div>
+
+        <div class="hero__art">
+          <img class="hero__halo" src="assets/img/hero-sol-halo.svg" alt="" width="424" height="424">
+          <img class="hero__sun" src="assets/img/hero-sol.svg" alt="" width="336" height="336">
+          <img class="hero__spark hero__spark--28" src="assets/img/hero-destello-28.svg" alt="" width="28" height="28">
+          <img class="hero__spark hero__spark--16" src="assets/img/hero-destello-16.svg" alt="" width="16" height="16">
+          <img class="hero__spark hero__spark--22" src="assets/img/hero-destello-22.svg" alt="" width="22" height="22">
+          <img class="hero__spark hero__spark--14" src="assets/img/hero-destello-14.svg" alt="" width="14" height="14">
+          <div class="hero__products">
+            <img class="hero__product hero__product--isdin" src="assets/img/hero-isdin-after-sun.png" alt="ISDIN After Sun en spray" width="1000" height="1000" fetchpriority="high">
+            <img class="hero__product hero__product--eucerin" src="assets/img/hero-eucerin-photoaging-control.png" alt="Eucerin Photoaging Control, fluido facial solar" width="1000" height="1000" fetchpriority="high">
+            <img class="hero__product hero__product--lrp" src="assets/img/hero-la-roche-posay-anthelios.png" alt="La Roche-Posay Anthelios UVMune 400 Dermo-Pediatrics" width="1000" height="1000" fetchpriority="high">
+          </div>
+        </div>
+
+        <p class="hero__stamp" aria-label="Hasta 30% de descuento">
+          <span class="hero__stamp-small" aria-hidden="true">Hasta</span>
+          <span class="hero__stamp-big" aria-hidden="true">30%</span>
+          <span class="hero__stamp-small" aria-hidden="true">DCTO</span>
+        </p>
+      </div>
+    </section>
+
+    <!-- Centinela: cuando sale de la pantalla por arriba, el header se compacta
+         («al pasar el hero», hoja de estados). -->
+    <div class="header-sentinel" id="header-sentinel" aria-hidden="true"></div>
 
     <!-- ================================================================
          VITRINA «Protección para cada necesidad»
@@ -85,16 +130,9 @@
 
           <!-- Carrusel de una fila: solo se activa con más de 4 cards en la tab -->
           <div class="carousel" role="region" aria-roledescription="carrusel" aria-label="Productos">
-            <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Productos anteriores" aria-controls="showcase-track" aria-disabled="true" hidden>
-              <img src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
-            </button>
             <div class="carousel__viewport">
               <ul class="carousel__track" id="showcase-track"></ul>
             </div>
-            <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Productos siguientes" aria-controls="showcase-track" aria-disabled="true" hidden>
-              <img src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
-            </button>
-            <div class="carousel__steps" aria-hidden="true" hidden></div>
           </div>
 
           <!-- Panel «Ver más»: recibe las cards 5..N de la tab -->
@@ -116,7 +154,342 @@
       </div>
     </section>
 
+    <!-- ================================================================
+         MARCAS «Nuestras marcas destacadas» (Figma, Frame 1321314818)
+         Grilla 2 + 3. Destinos: href="#" (por definir).
+         ================================================================ -->
+    <section class="brands" id="marcas" aria-labelledby="brands-title">
+      <h2 class="brands__title" id="brands-title">Nuestras marcas destacadas</h2>
+      <ul class="brands__grid">
+        <li class="brand-card brand-card--1">
+          <a class="brand-card__link" href="#">
+            <span class="brand-card__logo"><img src="assets/img/brand/logo-the-purest-solutions.png" alt="The Purest Solutions" width="1487" height="854" loading="lazy" decoding="async"></span>
+            <span class="brand-card__products">
+            <img class="brand-card__product" src="assets/img/brand/marca-the-purest-solutions-crema.png" alt="Crema The Purest Solutions" width="1000" height="1000" loading="lazy" decoding="async">
+            <img class="brand-card__product" src="assets/img/brand/marca-the-purest-solutions-tonico.png" alt="Tónico The Purest Solutions" width="1000" height="1000" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+        <li class="brand-card brand-card--2">
+          <a class="brand-card__link" href="#">
+            <span class="brand-card__logo"><img src="assets/img/brand/logo-institut-esthederm.png" alt="Institut Esthederm" width="610" height="225" loading="lazy" decoding="async"></span>
+            <span class="brand-card__products">
+            <img class="brand-card__product" src="assets/img/brand/marca-institut-esthederm-lift-repair.png" alt="Institut Esthederm Lift & Repair" width="478" height="248" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+        <li class="brand-card brand-card--3">
+          <a class="brand-card__link" href="#">
+            <span class="brand-card__logo"><img src="assets/img/brand/logo-empirica-serums.png" alt="Empírica Serums" width="235" height="92" loading="lazy" decoding="async"></span>
+            <span class="brand-card__products">
+            <img class="brand-card__product" src="assets/img/brand/marca-empirica-serums.png" alt="Sérums Empírica" width="512" height="512" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+        <li class="brand-card brand-card--4">
+          <a class="brand-card__link" href="#">
+            <span class="brand-card__logo"><img src="assets/img/brand/logo-bioderma-sebium.png" alt="Bioderma" width="219" height="167" loading="lazy" decoding="async"></span>
+            <span class="brand-card__products">
+            <img class="brand-card__product" src="assets/img/brand/marca-bioderma-sebium.png" alt="Bioderma Sebium" width="306" height="342" loading="lazy" decoding="async">
+            <img class="brand-card__product" src="assets/img/brand/marca-bioderma-photoderm.png" alt="Bioderma Photoderm" width="500" height="500" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+        <li class="brand-card brand-card--5">
+          <a class="brand-card__link" href="#">
+            <span class="brand-card__logo"><img src="assets/img/brand/logo-martiderm.png" alt="MartiDerm" width="186" height="122" loading="lazy" decoding="async"></span>
+            <span class="brand-card__products">
+            <img class="brand-card__product" src="assets/img/brand/marca-marti-derm.png" alt="Productos MartiDerm" width="504" height="478" loading="lazy" decoding="async">
+            </span>
+          </a>
+        </li>
+      </ul>
+      <div class="brands__actions">
+        <a class="btn btn--secondary" href="#">Ver todas las marcas</a>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         BANNER SKIN ANALYZER (Figma «Virales»)
+         Titular y botón son texto real; las pantallas, imágenes sueltas.
+         ================================================================ -->
+    <section class="skin-banner" id="skin-analyzer" aria-labelledby="skin-banner-title">
+      <div class="skin-banner__box">
+        <div class="skin-banner__content">
+          <h2 class="skin-banner__title" id="skin-banner-title">Encuentra la <strong>rutina perfecta</strong> para tu piel con Skin Analyzer</h2>
+          <a class="btn btn--outline-light skin-banner__cta" href="#">Analizar mi piel</a>
+        </div>
+        <div class="skin-banner__art" aria-hidden="true">
+          <img class="skin-banner__phone skin-banner__phone--back" src="assets/img/skin-analyzer-pantalla-analizando.png" alt="" width="2725" height="3337" loading="lazy" decoding="async">
+          <img class="skin-banner__phone skin-banner__phone--mid" src="assets/img/skin-analyzer-pantalla-resultado.png" alt="" width="2725" height="3337" loading="lazy" decoding="async">
+          <img class="skin-banner__phone skin-banner__phone--front" src="assets/img/skin-analyzer-pantalla-inicio.png" alt="" width="1350" height="2440" loading="lazy" decoding="async">
+          <img class="skin-banner__spark" src="assets/img/hero-destello-22.svg" alt="" width="22" height="22">
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         QUIZ «Encuentra tu protector ideal» (Figma 4:802)
+         Preguntas 1 a 3 con los textos de Figma. Lo que Figma no define
+         (descripciones de las opciones 2 y 3, estado seleccionado,
+         progreso, resultado) queda marcado TODO figma en el CSS/JS.
+         ================================================================ -->
+    <section class="quiz" id="quiz" aria-labelledby="quiz-heading">
+      <div class="quiz__inner">
+        <div class="quiz__intro">
+          <p class="quiz__kicker">Test de 1 minuto</p>
+          <h2 class="quiz__heading" id="quiz-heading">Encuentra tu protector ideal</h2>
+          <p class="quiz__lead">Responde 3 preguntas y te recomendamos el protector para tu piel y tu rutina.</p>
+          <ul class="quiz__points">
+            <li><span class="quiz__point-title">Tu tipo de piel</span><span class="quiz__point-text">Seca, mixta, grasa o sensible</span></li>
+            <li><span class="quiz__point-title">Tu actividad</span><span class="quiz__point-text">Ciudad, playa, deporte o montaña</span></li>
+            <li><span class="quiz__point-title">Zona del cuerpo</span><span class="quiz__point-text">Rostro, cuerpo o ambos</span></li>
+          </ul>
+        </div>
+
+        <div class="quiz__card" id="quiz-card">
+          <div class="quiz__progress" role="progressbar" aria-label="Progreso del test" aria-valuemin="1" aria-valuemax="3" aria-valuenow="1" aria-valuetext="Pregunta 1 de 3">
+            <span class="quiz__progress-seg is-done"></span><span class="quiz__progress-seg"></span><span class="quiz__progress-seg"></span>
+          </div>
+
+          <div class="quiz__steps" id="quiz-steps">
+        <div class="quiz-step" data-step="1">
+          <p class="quiz-step__kicker">Pregunta 1 de 3</p>
+          <h3 class="quiz-step__title" id="quiz-title-1" tabindex="-1">¿Cómo es tu piel?</h3>
+          <p class="quiz-step__sub" id="quiz-sub-1">Elige la opción que más se parezca a tu piel en un día normal.</p>
+          <fieldset class="quiz-step__options" aria-labelledby="quiz-title-1">
+            <legend class="sr-only">¿Cómo es tu piel?</legend>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="skin" value="seca">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-piel-seca.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Seca</span>
+                  <span class="quiz-option__desc">Se siente tirante</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="skin" value="mixta">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-piel-mixta.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Mixta</span>
+                  <span class="quiz-option__desc">Brillo en la zona T</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="skin" value="grasa">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-piel-grasa.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Grasa</span>
+                  <span class="quiz-option__desc">Brillo en todo el rostro</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="skin" value="sensible">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-piel-sensible.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Sensible</span>
+                  <span class="quiz-option__desc">Se enrojece con facilidad</span>
+                </span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+        <div class="quiz-step" data-step="2" hidden>
+          <p class="quiz-step__kicker">Pregunta 2 de 3</p>
+          <h3 class="quiz-step__title" id="quiz-title-2" tabindex="-1">¿Dónde vas a estar al sol?</h3>
+          <!-- TODO figma: texto de apoyo de la pregunta 2 (no leído) -->
+          <fieldset class="quiz-step__options" aria-labelledby="quiz-title-2">
+            <legend class="sr-only">¿Dónde vas a estar al sol?</legend>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="activity" value="ciudad">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-ciudad.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Ciudad</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="activity" value="playa">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-playa.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Playa o piscina</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="activity" value="deporte">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-deporte.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Deporte</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="activity" value="montana">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-montana.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Montaña</span>
+                </span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+        <div class="quiz-step" data-step="3" hidden>
+          <p class="quiz-step__kicker">Pregunta 3 de 3</p>
+          <h3 class="quiz-step__title" id="quiz-title-3" tabindex="-1">¿Dónde lo vas a aplicar?</h3>
+          <!-- TODO figma: texto de apoyo de la pregunta 3 (no leído) -->
+          <fieldset class="quiz-step__options quiz-step__options--3" aria-labelledby="quiz-title-3">
+            <legend class="sr-only">¿Dónde lo vas a aplicar?</legend>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="zone" value="rostro">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-rostro.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Rostro</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="zone" value="cuerpo">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-cuerpo.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Cuerpo</span>
+                </span>
+              </span>
+            </label>
+            <label class="quiz-option">
+              <input class="quiz-option__input" type="radio" name="zone" value="rostro-cuerpo">
+              <span class="quiz-option__body">
+                <img class="quiz-option__icon" src="assets/img/icon-quiz-rostro-cuerpo.svg" alt="" width="44" height="44">
+                <span class="quiz-option__text">
+                  <span class="quiz-option__title">Rostro y cuerpo</span>
+                </span>
+              </span>
+            </label>
+          </fieldset>
+        </div>
+          </div>
+
+          <div class="quiz-result" id="quiz-result" hidden>
+            <p class="quiz-step__kicker">Tu resultado</p>
+            <h3 class="quiz-step__title" id="quiz-result-title" tabindex="-1">Te recomendamos este protector</h3>
+            <ul class="quiz-result__chips" id="quiz-chips" aria-label="Tus respuestas"></ul>
+            <ul class="quiz-result__product" id="quiz-product"></ul>
+            <!-- TODO contenido: la recomendación es un ejemplo (tabla QUIZ_RULES en javascript.js), no asesoría médica -->
+            <button class="btn btn--secondary quiz-result__restart" type="button" id="quiz-restart">
+              <img class="btn__icon" src="assets/img/icon-volver.svg" alt="" width="18" height="18">
+              Volver a empezar
+            </button>
+          </div>
+
+          <div class="quiz__nav" id="quiz-nav">
+            <button class="quiz__back" type="button" id="quiz-back" disabled>
+              <img src="assets/img/icon-volver.svg" alt="" width="18" height="18">
+              Volver
+            </button>
+            <button class="btn quiz__next" type="button" id="quiz-next" disabled>
+              <span id="quiz-next-label">Siguiente</span>
+              <img class="btn__icon" src="assets/img/icon-siguiente.svg" alt="" width="18" height="18">
+            </button>
+          </div>
+          <p class="sr-only" id="quiz-status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         FAQ «Preguntas frecuentes sobre protección solar»
+         Respuesta 1: Figma 4:951. Respuestas 2 a 5: BORRADOR (docs/Contenido_FAQ.md),
+         pendientes de validación. Una sola abierta a la vez; la primera, al cargar.
+         ================================================================ -->
+    <section class="faq" id="faq" aria-labelledby="faq-heading">
+      <div class="faq__inner">
+        <div class="faq__intro">
+          <img class="faq__art" src="assets/img/ilustracion-faq.svg" alt="" width="220" height="200">
+          <h2 class="faq__heading" id="faq-heading">Preguntas frecuentes sobre protección solar</h2>
+          <p class="faq__help">¿Tienes otra duda? Escríbenos y te ayudamos a elegir.</p> <!-- TODO figma: texto exacto y destino de «Escríbenos» -->
+        </div>
+        <div class="faq__list">
+        <div class="faq-item is-open">
+          <h3 class="faq-item__heading">
+            <button class="faq-item__button" type="button" id="faq-btn-1" aria-expanded="true" aria-controls="faq-panel-1">
+              <span>¿Qué FPS necesito?</span>
+              <img class="faq-item__chevron" src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+          </h3>
+          <div class="faq-item__panel" id="faq-panel-1" role="region" aria-labelledby="faq-btn-1">
+            <div class="faq-item__panel-inner"><p class="faq-item__answer">Usa al menos FPS 30 todos los días. Si vas a estar al aire libre o tienes la piel clara, elige FPS 50 o más. Revisa también que el envase indique protección UVA.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <!-- TODO validar: respuesta en BORRADOR (docs/Contenido_FAQ.md); el enunciado no está en Figma salvo P1 -->
+          <h3 class="faq-item__heading">
+            <button class="faq-item__button" type="button" id="faq-btn-2" aria-expanded="false" aria-controls="faq-panel-2">
+              <span>¿Cada cuánto tengo que volver a aplicarlo?</span>
+              <img class="faq-item__chevron" src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+          </h3>
+          <div class="faq-item__panel" id="faq-panel-2" role="region" aria-labelledby="faq-btn-2" inert>
+            <div class="faq-item__panel-inner"><p class="faq-item__answer">Cuando estés al aire libre, reaplica más o menos cada dos horas. Vuelve a ponértelo también después de nadar, sudar o secarte con una toalla. Que sea resistente al agua no significa que la protección dure para siempre: el roce, el sudor y el agua la van reduciendo. Los formatos en barra sirven para retoques en zonas puntuales.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <!-- TODO validar: respuesta en BORRADOR (docs/Contenido_FAQ.md); el enunciado no está en Figma salvo P1 -->
+          <h3 class="faq-item__heading">
+            <button class="faq-item__button" type="button" id="faq-btn-3" aria-expanded="false" aria-controls="faq-panel-3">
+              <span>¿Puedo usar el mismo protector en el rostro y el cuerpo?</span>
+              <img class="faq-item__chevron" src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+          </h3>
+          <div class="faq-item__panel" id="faq-panel-3" role="region" aria-labelledby="faq-btn-3" inert>
+            <div class="faq-item__panel-inner"><p class="faq-item__answer">Depende del producto. Revisa en la etiqueta si indica uso facial y corporal. Si no lo dice, elige uno para el rostro y otro para el cuerpo, porque la textura que se siente cómoda en la cara no siempre sirve para una zona grande.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <!-- TODO validar: respuesta en BORRADOR (docs/Contenido_FAQ.md); el enunciado no está en Figma salvo P1 -->
+          <h3 class="faq-item__heading">
+            <button class="faq-item__button" type="button" id="faq-btn-4" aria-expanded="false" aria-controls="faq-panel-4">
+              <span>¿Desde qué edad pueden usar protector los niños?</span>
+              <img class="faq-item__chevron" src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+          </h3>
+          <div class="faq-item__panel" id="faq-panel-4" role="region" aria-labelledby="faq-btn-4" inert>
+            <div class="faq-item__panel-inner"><p class="faq-item__answer">Los bebés menores de 6 meses no deben usar protector solar: lo recomendado es mantenerlos a la sombra y protegerlos con ropa y sombrero. Desde los 6 meses se puede usar un protector pensado para niños. Revisa siempre la edad indicada en la etiqueta y, ante dudas, consulta al pediatra.</p></div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <!-- TODO validar: respuesta en BORRADOR (docs/Contenido_FAQ.md); el enunciado no está en Figma salvo P1 -->
+          <h3 class="faq-item__heading">
+            <button class="faq-item__button" type="button" id="faq-btn-5" aria-expanded="false" aria-controls="faq-panel-5">
+              <span>¿Cómo aprovecho el descuento de la campaña?</span>
+              <img class="faq-item__chevron" src="assets/img/icon-chevron.svg" alt="" width="20" height="20">
+            </button>
+          </h3>
+          <div class="faq-item__panel" id="faq-panel-5" role="region" aria-labelledby="faq-btn-5" inert>
+            <div class="faq-item__panel-inner"><p class="faq-item__answer">Busca los productos con la etiqueta «Oferta»: el precio ya muestra el descuento. La campaña ofrece hasta 30% de descuento y es válida hasta el 28 de febrero de 2027 o hasta agotar stock. Con compras sobre $45.000, el envío es gratis.</p></div>
+          </div>
+        </div>
+        </div>
+      </div>
+    </section>
+
   </main>
+  <footer class="site-footer">
+    <p class="site-footer__text">© 2025 Cruz Verde. Todos los derechos reservados.</p>
+  </footer>
+
 
   <!-- Card de producto: una sola markup para grilla, carrusel y quiz -->
   <template id="card-template">
