@@ -2230,3 +2230,39 @@ html {
       background-color: var(--color-teal-700);
    }
 }
+
+
+/* ==========================================================================
+   15. HERO MOBILE · orden: título + bajada → imagen (sol y productos) → CTAs
+   .hero__content pasa a display: contents para que sus hijos se ordenen
+   junto a .hero__art con la propiedad order. Solo mobile; desktop no cambia.
+   ========================================================================== */
+@media (max-width: 1023px) {
+   .hero__banner {
+      padding-bottom: 24px;
+   }
+
+   .hero__content {
+      display: contents;
+   }
+
+   .hero__badge {
+      align-self: flex-start;
+   }
+
+   .hero__art {
+      order: 1;
+      margin-bottom: -230px;
+   }
+
+   .hero__actions {
+      order: 2;
+      position: relative;
+      z-index: 2;
+      margin-top: 8px;
+   }
+
+   .hero__note {
+      order: 3;
+   }
+}
