@@ -2146,3 +2146,7 @@ html {
 @keyframes sun-float { to { transform: translateY(-10px); } }
 @keyframes sun-halo { from { transform: scale(1); } to { transform: scale(1.05); } }
 @keyframes spark-twinkle { from { opacity: .25; transform: scale(.85); } to { opacity: 1; transform: scale(1.1); } }
+
+
+/* Sol: giro lento y suave, con la propiedad rotate para no pisar la flotacion */
+@media (prefers-reduced-motion: no-preference) { .hero__sun { animation: sun-float 7s ease-in-out infinite alternate, sun-spin 80s linear infinite; } } @keyframes sun-spin { to { rotate: 360deg; } }
