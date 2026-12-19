@@ -1505,13 +1505,21 @@ html {
 
 .quiz__points {
   display: grid;
-  gap: 16px;                           /* TODO figma */
+  gap: 20px;                           /* TODO figma: separación entre filas (medida sobre captura) */
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.quiz__points li { display: grid; gap: 2px; }
+.quiz__points li {
+  display: grid;
+  grid-template-columns: var(--icon-size-quiz) 1fr;     /* ícono de 44 + texto */
+  align-items: center;
+  column-gap: 14px;                    /* TODO figma: separación ícono → texto (medida sobre captura) */
+}
+
+.quiz__point-icon { width: var(--icon-size-quiz); height: var(--icon-size-quiz); }
+.quiz__point-body { display: grid; gap: 2px; }
 
 .quiz__point-title {
   font: var(--font-weight-semibold) 16px/22px var(--font-display);   /* TODO figma: tamaño */
@@ -2265,4 +2273,19 @@ html {
    .hero__note {
       order: 3;
    }
+}
+
+
+/* Quiz: bloque de texto en mobile (criterio mobile) */
+@media (max-width: 1023px) {
+  .quiz__heading { font-size: 30px; line-height: 38px; }
+  .quiz__lead { max-width: none; font-size: 16px; line-height: 24px; margin-bottom: 24px; }
+  .quiz__points { gap: 16px; }
+  .quiz__points li { column-gap: 12px; }
+  .quiz__point-title { font-size: 15px; line-height: 20px; }
+  .quiz__point-text { font-size: 13px; line-height: 18px; }
+}
+@media (max-width: 360px) {
+  .quiz__point-icon { width: 36px; height: 36px; }
+  .quiz__points li { grid-template-columns: 36px 1fr; }
 }
