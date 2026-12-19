@@ -2154,3 +2154,79 @@ html {
 
 /* Mobile: titulo de marcas con aire y sticker de descuento mas chico */
 @media (max-width: 1023px) { .brands__title { height: auto; margin-bottom: 16px; } .hero__stamp { --hero-stamp-size: 88px; border-width: 3px; } .hero__stamp-small { font-size: 9px; line-height: 12px; } .hero__stamp-big { font-size: 24px; line-height: 28px; } }
+
+
+/* ==========================================================================
+   14. VITRINA MOBILE · carrusel con puntos indicadores
+   Mobile (< 1024): todas las cards de la tab van en una sola fila con
+   scroll-snap. Cada card ocupa el 80 % del ancho útil: se ve 1 completa y
+   1/4 de la siguiente, que avisa que se puede seguir deslizando.
+   Los puntos los crea javascript.js (initCarouselDots).
+   ========================================================================== */
+.carousel__dots {
+   display: none;
+}
+
+@media (max-width: 1023px) {
+   .carousel__viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      margin-inline: calc(-1 * var(--mobile-padding-x));
+      padding: 4px var(--mobile-padding-x) 16px;
+      scroll-padding-inline: var(--mobile-padding-x);
+      scroll-snap-type: x mandatory;
+      overscroll-behavior-x: contain;
+   }
+
+   .carousel__track {
+      display: flex;
+      grid-template-columns: none;
+      justify-content: flex-start;
+      gap: var(--mobile-card-gap);
+   }
+
+   /* Espacio final: con el gap del track queda aire tras la última card */
+   .carousel__track::after {
+      content: "";
+      flex: none;
+   }
+
+   .carousel__track > .showcase__item {
+      flex: 0 0 min(80%, var(--card-width));
+      scroll-snap-align: start;
+   }
+
+   .carousel__dots {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+   }
+
+   /* Área táctil de 24 × 24; el punto visible es de 8 px */
+   .carousel__dot {
+      display: inline-grid;
+      place-items: center;
+      width: 24px;
+      height: 24px;
+      padding: 0;
+      border: 0;
+      background: none;
+      cursor: pointer;
+   }
+
+   .carousel__dot::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: var(--radius-pill);
+      background-color: var(--color-gray-300);
+      transition:
+      width var(--motion-feedback) var(--ease-out),
+         background-color var(--motion-feedback) var(--ease-out);
+   }
+
+   .carousel__dot[aria-current="true"]::before {
+      width: 20px;
+      background-color: var(--color-teal-700);
+   }
+}
