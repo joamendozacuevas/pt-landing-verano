@@ -2132,6 +2132,15 @@ html {
   .brands { padding-inline: var(--mobile-padding-x, 16px); }
   .brands__grid { grid-template-columns: 1fr; }
   .brand-card, .brand-card--1, .brand-card--2 { grid-column: auto; }
+  /* Mobile: las 5 tarjetas con la misma proporción (la de las de fila 2: 389,33 × 171) para que
+     las cajas de logo se vean idénticas; los productos de las dos tarjetas anchas se reacomodan al ancho menor. */
+  .brand-card--1, .brand-card--2 { --card-w: 389.33; }
+  .brand-card__link { max-width: 480px; margin-inline: auto; }
+  .brand-card--1 { --lx: 20; --ly: 35; --lh: 95; --iy: 29.8; }
+  .brand-card--2 { --lx: 20; --ly: 35; --lh: 95; }
+  .brand-card__product--tonico    { --x: 56; }
+  .brand-card__product--crema     { --x: 147; }
+  .brand-card__product--esthederm { --x: 144.8; --y: 40; --w: 286.8; }
   .skin-banner { padding-inline: var(--mobile-padding-x, 16px); }
   .skin-banner__box { height: auto; min-height: var(--skin-box-height); padding: 24px 20px 0; display: flex; flex-direction: column; }
   .skin-banner__content { position: static; width: auto; transform: none; }
