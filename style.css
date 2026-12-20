@@ -2372,3 +2372,12 @@ html {
     100% { clip-path: inset(-10% 100% -10% 0); opacity: 0; }
   }
 }
+
+/* ---------- Hero · icono del sol del badge «Temporada de verano»: giro lento y continuo ----------
+   Microinteracción sutil: una vuelta cada 12 s, sin acelerar ni frenar (linear), solo transform.
+   Con prefers-reduced-motion el icono queda quieto. */
+.hero__badge img { flex: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero__badge img { animation: badge-sun-spin 12s linear infinite; }
+  @keyframes badge-sun-spin { to { transform: rotate(360deg); } }
+}
