@@ -565,7 +565,25 @@ button {
   min-height: var(--quiz-height);
   padding-block: var(--quiz-padding-top) var(--quiz-padding-bottom);
   background-image: var(--quiz-bg);
+  position: relative;
+  overflow: clip;
 }
+
+/* Círculo decorativo de Figma (frame 420×420, radio 210, relleno #FCF9ED al 8 %) en x −140 / y −160 de la sección:
+   aclara el fondo detrás del texto «Test de 1 minuto» para mejorar su lectura. Igual en desktop y mobile. */
+.quiz::before {
+  content: "";
+  position: absolute;
+  left: -140px;
+  top: -160px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background-color: #FCF9ED;
+  opacity: 0.08;
+  pointer-events: none;
+}
+.quiz__inner { position: relative; z-index: 1; }
 
 .faq {
   padding-block: var(--faq-padding-top) var(--faq-padding-bottom);
