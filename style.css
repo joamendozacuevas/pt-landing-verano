@@ -2136,8 +2136,8 @@ html {
      las cajas de logo se vean idénticas; los productos de las dos tarjetas anchas se reacomodan al ancho menor. */
   .brand-card--1, .brand-card--2 { --card-w: 389.33; }
   .brand-card__link { max-width: 480px; margin-inline: auto; }
-  .brand-card--1 { --lx: 20; --ly: 35; --lh: 95; --iy: 29.8; }
-  .brand-card--2 { --lx: 20; --ly: 35; --lh: 95; }
+  .brand-card { --lx: 20; --ly: 38; --lh: 95; }          /* misma caja, misma posición en las 5 (centrada en el alto 171) */
+  .brand-card--1 { --iy: 29.8; }
   .brand-card__product--tonico    { --x: 56; }
   .brand-card__product--crema     { --x: 147; }
   .brand-card__product--esthederm { --x: 144.8; --y: 40; --w: 286.8; }
