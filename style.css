@@ -2105,9 +2105,19 @@ html {
 
 .skin-banner__title strong { font-weight: var(--font-weight-bold); }
 
-.skin-banner__phone { position: absolute; object-fit: contain; }
-.skin-banner__phone--back  { left: 694px; top: -8px;  width: 172px; height: 235px; }   /* TODO figma: en Figma van con rotación propia (20,29° y 6,63°) */
-.skin-banner__phone--mid   { left: 801px; top: -50px; width: 179px; height: 248px; }
+/* Teléfonos de atrás = marcos «Black» de Figma: giran sobre su esquina superior izquierda y recortan su contenido;
+   dentro van el cuerpo del iPhone y la pantalla (medidas en px de diseño, relativas al marco) */
+.skin-banner__tilt { position: absolute; overflow: hidden; transform-origin: 0 0; transform: rotate(calc(var(--rot) * -1deg)); }
+.skin-banner__tilt img { position: absolute; max-width: none; transform-origin: 0 0; transform: rotate(calc(var(--irot, 0) * -1deg)); }
+.skin-banner__body { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
+.skin-banner__face { left: var(--fx); top: var(--fy); width: var(--fw); height: var(--fh); }
+.skin-banner__tilt--back { --rot: 20.29; left: 694.5px; top: -7.57px;  width: 172.53px; height: 234.94px;
+  --bx: 0px; --by: -5.83px; --bw: 189.33px; --bh: 237.32px;
+  --fx: 4.82px; --fy: -4.8px; --fw: 186.26px; --fh: 228.09px; }
+.skin-banner__tilt--mid  { --rot: 6.63;  left: 800.8px; top: -50.38px; width: 178.69px; height: 248.24px;
+  --bx: 0px; --by: -2.26px; --bw: 198.26px; --bh: 248.51px;
+  --fx: 5.05px; --fy: -1.2px; --fw: 195.05px; --fh: 238.8px; }     /* TODO figma: pantalla del teléfono central (estimada por proporción con el de atrás) */
+
 /* Teléfono frontal = marco «Artboard» de Figma (211,55 × 275, recorta contenido): mano debajo + pantalla encima */
 .skin-banner__device { position: absolute; left: 930.5px; top: -67px; width: 211.55px; height: 275px; overflow: hidden; }
 .skin-banner__hand   { position: absolute; left: 0.05px;  top: 0.17px; width: 398.24px; height: 373.11px; max-width: none; }
@@ -2146,8 +2156,8 @@ html {
   .skin-banner__content { position: static; width: auto; transform: none; }
   .skin-banner__title { font-size: 26px; line-height: 32px; }
   .skin-banner__art { position: relative; height: 180px; overflow: hidden; }
-  .skin-banner__phone--back  { left: 5%;  top: 20px; }
-  .skin-banner__phone--mid   { left: 30%; top: 10px; }
+  .skin-banner__tilt--back { left: 5%;  top: 20px; }
+  .skin-banner__tilt--mid  { left: 30%; top: 10px; }
   .skin-banner__device { left: 55%; top: 0; }
   .skin-banner__spark { display: none; }
 }
