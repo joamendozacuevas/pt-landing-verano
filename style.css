@@ -1931,24 +1931,17 @@ html {
   pointer-events: none;
 }
 
-.hero__art > img, .hero__products { position: absolute; }
-.hero__halo  { left: 38px;  top: -10px; width: 424px; height: 424px; }
-.hero__sun   { left: 82px;  top: 34px;  width: 336px; height: 336px; }
-.hero__spark--28 { left: 82px;  top: 106px; }
-.hero__spark--16 { left: 142px; top: 52px; }
-.hero__spark--22 { left: 549px; top: 109px; }
-.hero__spark--14 { left: 533px; top: 293px; }
+/* Todo en % del frame «Icon» (600 × 520): el conjunto escala de forma fluida */
+.hero__art > img { position: absolute; height: auto; }
+.hero__halo  { left: 6.333%;  top: -1.923%; width: 70.667%; }   /* 38, -10, 424 */
+.hero__sun   { left: 13.667%; top: 6.538%;  width: 56%; }       /* 82, 34, 336 */
+.hero__spark--28 { left: 13.667%; top: 20.385%; width: 28px; height: 28px; }
+.hero__spark--16 { left: 23.667%; top: 10%;     width: 16px; height: 16px; }
+.hero__spark--22 { left: 91.5%;   top: 20.962%; width: 22px; height: 22px; }
+.hero__spark--14 { left: 88.833%; top: 56.346%; width: 14px; height: 14px; }
 
-.hero__products { left: 118px; top: 52px; width: 482px; height: 456px; }
-
-.hero__product {
-  position: absolute;
-  object-fit: contain;                 /* TODO figma: en Figma son recortes («Crop») de la imagen; aquí se ajustan al recuadro */
-  object-position: bottom;
-}
-.hero__product--isdin   { left: 0;       top: 30px; width: 107px; height: 410px; z-index: 1; }
-.hero__product--eucerin { left: 79px;    top: 0;    width: 274px; height: 456px; z-index: 2; }
-.hero__product--lrp     { left: 316px;   top: 66px; width: 167px; height: 369px; z-index: 3; }
+/* Imagen única de los 3 productos (964 × 913 = el doble del recuadro de Figma, 482 × 456) */
+.hero__products { left: 19.667%; top: 10%; width: 80.333%; }    /* 118, 52, 482 */
 
 .hero__stamp {
   position: absolute;
@@ -2105,8 +2098,8 @@ html {
   .hero__actions { flex-direction: column; }
   .hero__art {
     position: relative; top: auto; right: auto; align-self: center;
-    width: var(--hero-art-width); height: var(--hero-art-height);
-    transform: scale(.55); transform-origin: top center; margin-bottom: -230px;               /* criterio mobile */
+    width: 100%; max-width: var(--hero-art-width); height: auto; aspect-ratio: 600 / 520;
+    margin-top: 24px;                                                                         /* criterio mobile: deja espacio al halo */
   }
   .hero__stamp { top: -24px; right: 16px; }
   .brands { padding-inline: var(--mobile-padding-x, 16px); }
@@ -2260,7 +2253,7 @@ html {
 
    .hero__art {
       order: 1;
-      margin-bottom: -230px;
+      margin-bottom: 0;                /* el conjunto ya es fluido (ancho 100 %), sin compensar escala */
    }
 
    .hero__actions {
