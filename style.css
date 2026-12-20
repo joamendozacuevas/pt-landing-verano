@@ -2348,3 +2348,31 @@ html {
   .quiz__point-icon { width: 36px; height: 36px; }
   .quiz__points li { grid-template-columns: 36px 1fr; }
 }
+
+
+/* ---------- Hero · H1 «todo el verano» con barra que va cargando en bucle ----------
+   Barra solar bajo la frase: se llena de izquierda a derecha (2 s, ease-out), se mantiene, se desvanece (150 ms+) y repite.
+   Solo transform y opacity. Con prefers-reduced-motion la barra queda estática y llena. */
+.hero__title-accent { position: relative; display: inline-block; white-space: nowrap; }
+.hero__title-accent::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 5px;
+  border-radius: 999px;
+  background-color: var(--color-sun-500);
+  transform-origin: left center;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__title-accent::after { transform: scaleX(0); animation: hero-accent-load 4s cubic-bezier(.22, .61, .36, 1) infinite; }
+  @keyframes hero-accent-load {
+    0%   { transform: scaleX(0); opacity: 1; }
+    55%  { transform: scaleX(1); opacity: 1; }
+    85%  { transform: scaleX(1); opacity: 1; }
+    95%  { transform: scaleX(1); opacity: 0; }
+    100% { transform: scaleX(0); opacity: 0; }
+  }
+}
