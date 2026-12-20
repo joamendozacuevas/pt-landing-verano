@@ -1858,10 +1858,9 @@ html {
   --hero-stamp-right: 25px;              /* TODO figma: medido a ojo */
   --hero-shadow-stamp: 0 8px 20px rgb(3 54 58 / 25%);
   /* Marcas */
-  --brand-card-height: 171px;
   --brand-card-radius: 8px;
   --brand-card-gap: 16px;
-  --brand-card-gradient: linear-gradient(135deg, #F8F2C8 0%, #FFD292 100%);   /* tarjeta 1 leída; TODO figma: las otras 4 (se usa la misma) */
+  --brand-card-gradient: linear-gradient(90deg, #FFD293 0%, #F8F2C7 100%);   /* Figma: horizontal; colores muestreados */
   /* Skin Analyzer */
   --skin-box-height: 208px;
   --skin-box-radius: 12px;
@@ -2007,47 +2006,68 @@ html {
   list-style: none;
 }
 
-.brand-card { grid-column: span 2; height: var(--brand-card-height); }
-.brand-card--1, .brand-card--2 { grid-column: span 3; }
+/* Las tarjetas se dibujan con las medidas de Figma (px de diseño) y escalan con su ancho:
+   --card-w = ancho de diseño (592 o 389,33) y --u = 1 px de diseño en el ancho real de la tarjeta. */
+.brand-card { grid-column: span 2; --card-w: 389.33; }
+.brand-card--1, .brand-card--2 { grid-column: span 3; --card-w: 592; }
 
 .brand-card__link {
+  --u: calc(100cqw / var(--card-w));
   position: relative;
   display: block;
-  height: 100%;
+  width: 100%;
+  aspect-ratio: var(--card-w) / 171;             /* alto de diseño: 171 */
+  container-type: inline-size;
   overflow: hidden;
   border-radius: var(--brand-card-radius);
   background-image: var(--brand-card-gradient);
   text-decoration: none;
 }
 
+/* Caja blanca del logo */
 .brand-card__logo {
   position: absolute;
   z-index: 1;
-  top: 24px;                           /* TODO figma: caja del logo (posición, tamaño, radio) */
-  left: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 112px;
-  height: 64px;
-  padding: 8px;
-  box-sizing: border-box;
-  border-radius: 8px;
+  left: calc(var(--lx) * var(--u));
+  top: calc(var(--ly) * var(--u));
+  width: calc(150 * var(--u));
+  height: calc(var(--lh) * var(--u));
+  overflow: hidden;
+  border-radius: calc(12 * var(--u));
   background-color: var(--color-white);
 }
-
-.brand-card__logo img { max-width: 100%; max-height: 100%; object-fit: contain; }
-
-.brand-card__products {
+.brand-card__logo img {
   position: absolute;
-  inset: 0 0 0 auto;
-  display: flex;
-  align-items: flex-end;
-  justify-content: flex-end;
-  max-width: 70%;
+  left: calc(var(--ix) * var(--u));
+  top: calc(var(--iy) * var(--u));
+  width: calc(var(--iw) * var(--u));
+  height: auto;
+  max-width: none;
 }
 
-.brand-card__product { height: 100%; width: auto; max-width: 100%; object-fit: contain; object-position: bottom right; }   /* TODO figma: tamaños de las imágenes de producto */
+/* Productos: posición y ancho en px de diseño, relativos a la tarjeta (se recortan con ella) */
+.brand-card__product {
+  position: absolute;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: auto;
+  max-width: none;
+}
+
+/* Datos medidos en Figma (tarjeta: --lx/--ly/--lh caja del logo; --ix/--iy/--iw logo dentro de la caja) */
+.brand-card--1 { --lx: 20;   --ly: 35;   --lh: 85; --ix: 44.8; --iy: 24.8; --iw: 62.5; }
+.brand-card--2 { --lx: 20.5; --ly: 35.5; --lh: 95; --ix: 23;   --iy: 28.6; --iw: 103.7; }
+.brand-card--3 { --lx: 32;   --ly: 35;   --lh: 95; --ix: 16.6; --iy: 24.6; --iw: 117.5; --brand-card-gradient: linear-gradient(90deg, #E8B7AD 0%, #F0C595 100%); }
+.brand-card--4 { --lx: 20;   --ly: 35;   --lh: 95; --ix: 20.1; --iy: 5.5;  --iw: 109.5; }
+.brand-card--5 { --lx: 20;   --ly: 35;   --lh: 95; --ix: 28.7; --iy: 17.7; --iw: 93; }
+
+.brand-card__product--tonico    { --x: 130;   --y: -72;   --w: 360;   clip-path: inset(0 30% 0 0); }   /* recorta el sello «30 ml» que Figma no muestra */
+.brand-card__product--crema     { --x: 221;   --y: -52.5; --w: 360;   clip-path: inset(0 30% 0 0); }
+.brand-card__product--esthederm { --x: 162.4; --y: -11.5; --w: 401.5; }
+.brand-card__product--empirica  { --x: 118.6; --y: -72;   --w: 317.4; }
+.brand-card__product--bioderma  { --x: 201;   --y: 0;     --w: 153; }
+.brand-card__product--martiderm { --x: 195;   --y: 13.3;  --w: 166.3; }
 
 .brand-card__link:focus-visible { outline: var(--focus-ring); outline-offset: var(--focus-ring-offset); }
 
@@ -2088,8 +2108,15 @@ html {
 .skin-banner__phone { position: absolute; object-fit: contain; }
 .skin-banner__phone--back  { left: 694px; top: -8px;  width: 172px; height: 235px; }   /* TODO figma: en Figma van con rotación propia (20,29° y 6,63°) */
 .skin-banner__phone--mid   { left: 801px; top: -50px; width: 179px; height: 248px; }
-.skin-banner__phone--front { left: 930px; top: -67px; width: 212px; height: 275px; }
-.skin-banner__spark { position: absolute; left: 1090px; top: 150px; }   /* TODO figma: posición del destello */
+/* Teléfono frontal = marco «Artboard» de Figma (211,55 × 275, recorta contenido): mano debajo + pantalla encima */
+.skin-banner__device { position: absolute; left: 930.5px; top: -67px; width: 211.55px; height: 275px; overflow: hidden; }
+.skin-banner__hand   { position: absolute; left: 0.05px;  top: 0.17px; width: 398.24px; height: 373.11px; max-width: none; }
+.skin-banner__screen { position: absolute; left: 19.71px; top: 3.38px; width: 139.64px; height: 252.39px; max-width: none; }
+
+/* Brillos: en Figma son texto con el emoji ✨ (Poppins Bold 68,27 y 52,21 px) */
+.skin-banner__spark { position: absolute; font-family: var(--font-display); font-weight: var(--font-weight-bold); line-height: 1; pointer-events: none; }
+.skin-banner__spark--lg { left: 661.6px;  top: 125.8px; font-size: 68.27px; }
+.skin-banner__spark--sm { left: 1129.4px; top: 18.5px;  font-size: 52.21px; }
 
 @media (max-width: 1023px) {
   .hero { padding-block: 32px 24px; padding-inline: var(--mobile-padding-x, 16px); }          /* criterio mobile */
@@ -2112,7 +2139,7 @@ html {
   .skin-banner__art { position: relative; height: 180px; overflow: hidden; }
   .skin-banner__phone--back  { left: 5%;  top: 20px; }
   .skin-banner__phone--mid   { left: 30%; top: 10px; }
-  .skin-banner__phone--front { left: 55%; top: 0; }
+  .skin-banner__device { left: 55%; top: 0; }
   .skin-banner__spark { display: none; }
 }
 
