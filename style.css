@@ -2107,7 +2107,7 @@ html {
 
 /* Teléfonos de atrás = marcos «Black» de Figma: giran sobre su esquina superior izquierda y recortan su contenido;
    dentro van el cuerpo del iPhone y la pantalla (medidas en px de diseño, relativas al marco) */
-.skin-banner__tilt { position: absolute; overflow: hidden; transform-origin: 0 0; transform: rotate(calc(var(--rot) * -1deg)); }
+.skin-banner__tilt { position: absolute; overflow: visible; transform-origin: 0 0; transform: rotate(calc(var(--rot) * -1deg)); }
 .skin-banner__tilt img { position: absolute; max-width: none; transform-origin: 0 0; transform: rotate(calc(var(--irot, 0) * -1deg)); }
 .skin-banner__body { left: var(--bx); top: var(--by); width: var(--bw); height: var(--bh); }
 .skin-banner__face { left: var(--fx); top: var(--fy); width: var(--fw); height: var(--fh); }
