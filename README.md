@@ -1,12 +1,12 @@
 # Verano protegido · Cruz Verde
 
-Esta es mi prueba técnica para el cargo de Diseñador Web Master en Femsa Salud. Es una landing de verano para Cruz Verde, hecha con HTML, CSS y JavaScript, sin frameworks.
+Ejercicio técnico de maquetación: una emulación de una landing de verano para Cruz Verde, hecha con HTML, CSS y JavaScript, sin frameworks. Es un ejercicio de práctica; las marcas, imágenes y productos pertenecen a sus dueños y se usan solo como referencia.
 
 Landing publicada: https://joamendozacuevas.github.io/pt-landing-verano/
 
 ## Cómo lo hice
 
-Partí desde el diseño en Figma y fui maquetando por fases con Claude Code en VS Code, conectado a Figma con un MCP. Después revisé y ajusté a mano los textos, los espaciados, los enlaces y los productos de cada tab, para que quedara fiel al diseño y sin contenido inventado.
+Partí desde un diseño en Figma y fui maquetando por fases con Claude Code en VS Code, conectado a Figma con un MCP. Después revisé y ajusté a mano los textos, los espaciados, los enlaces y los productos de cada tab, para que quedara fiel al diseño y sin contenido inventado.
 
 ## Qué tiene
 
@@ -34,4 +34,4 @@ Abre `index.html` en el navegador. No hay que instalar nada.
 
 ## Sobre los productos
 
-Las 4 primeras cards vienen del Figma. Las otras 8 las tomé de cruzverde.cl (consultadas el 18-12-2026), con los precios de la tienda. En el Figma no se define a qué tab va cada producto, así que esa asignación es una propuesta mía.
+Las 4 primeras cards vienen del diseño en Figma. Las otras 8 las tomé de cruzverde.cl (consultadas el 18-12-2026), con los precios de la tienda. El diseño no define a qué tab va cada producto, así que esa asignación es una propuesta mía.
